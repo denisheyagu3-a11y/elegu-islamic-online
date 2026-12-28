@@ -74,6 +74,12 @@ canvas{width:100%;background:white;border:1px solid #e5e7eb;border-radius:14px}
 <p>Parents: use same phone number you gave school during registration/admission.</p>
 <hr><button onclick="toggleNewAdmission()">🎒 New Parent? Apply for Admission</button></div>
 
+<div id="generalInfoBox" class="box"><h3>ℹ️ General Information</h3>
+<div id="generalInfo"></div>
+<h4>📢 General Notices</h4><div id="generalNoticesLogin"></div>
+<h4>📅 Upcoming Events</h4><div id="generalEventsLogin"></div>
+</div>
+
 <div id="feesStructureBox" class="box"><h3>💰 Fees Structure - All Categories</h3>
 <div id="feesStructureTable"></div>
 <div class="item">
@@ -434,10 +440,11 @@ Optional: T-shirt 15,000, Sport wear 30,000, Sweater 30,000, Ream of papers 25,0
 <input id="bankAccountNumber" placeholder="Account number"><input id="bankBranch" placeholder="Branch">
 <button onclick="saveBank()">Save Bank Account</button>
 <h4>🕌 School Information + Logo</h4>
-<p>Saved information remains. Edit only what you want to change.</p>
+<p>Saved information remains. Edit only what you want to change. This information shows on login page.</p>
 <input id="schoolNameInput" placeholder="School name"><input id="schoolMotto" placeholder="Motto">
 <input id="schoolAddress" placeholder="Address"><input id="schoolPhone" placeholder="School phone">
 <input id="schoolEmail" placeholder="School email">
+<input id="schoolAbout" placeholder="General information about school">
 <button onclick="saveSchoolInfo()">Save School Information</button>
 <input id="logoFile" type="file" accept="image/*"><button onclick="saveLogo()">Save Logo</button></div>
 <div id="passwordSettings"><h4>🔐 Reset Passwords</h4>
@@ -515,6 +522,23 @@ document.querySelectorAll(".section").forEach(s=>{
 function setIfNotFocused(id,value){
  let el=document.getElementById(id);
  if(el&&document.activeElement!==el)el.value=value||""}
+function renderGeneralInfo(payment,bank,prayer){
+ let p=payment||{},b=bank||{},pr=prayer||{};
+ generalInfo.innerHTML=
+ '<div class="item"><b>'+(SCHOOL.name||"Elegu Islamic Nursery & Primary School")+'</b>'+
+ (SCHOOL.motto?"<br>Motto: "+SCHOOL.motto:"")+
+ (SCHOOL.address?"<br>📍 Address: "+SCHOOL.address:"")+
+ (SCHOOL.phone?"<br>📞 Phone: "+SCHOOL.phone:"")+
+ (SCHOOL.email?"<br>✉️ Email: "+SCHOOL.email:"")+
+ (SCHOOL.about?"<br><br>"+SCHOOL.about:"")+"</div>"+
+ '<div class="item"><b>Classes:</b> Baby, Middle, Top, P.1 - P.7<br><b>Theology:</b> P.1 Theology - P.6 Theology<br><b>Day and Boarding available</b> (No boarding for Nursery)</div>'+
+ '<div class="item"><b>💳 Payment Information</b>'+
+ (p.mtnNumber?"<br>MTN MoMo: "+p.mtnNumber+" ("+(p.mtnName||"")+")":"")+
+ (p.airtelNumber?"<br>Airtel Money: "+p.airtelNumber+" ("+(p.airtelName||"")+")":"")+
+ (b.accountNumber?"<br>Bank: "+(b.bankName||"")+"<br>Account Name: "+(b.accountName||"")+"<br>Account No: "+b.accountNumber+"<br>Branch: "+(b.branch||""):"")+
+ (!p.mtnNumber&&!p.airtelNumber&&!b.accountNumber?"<br>Payment numbers not added yet":"")+"</div>"+
+ '<div class="item"><b>🕌 Prayer Times</b><br>Fajr: '+(pr.fajr||"-")+" | Dhuhr: "+(pr.dhuhr||"-")+" | Asr: "+(pr.asr||"-")+"<br>Maghrib: "+(pr.maghrib||"-")+" | Isha: "+(pr.isha||"-")+
+ (pr.note?"<br>"+pr.note:"")+"</div>"}
 function applySchoolInfo(){
  if(SCHOOL.name)schoolName.innerText=SCHOOL.name;
  if(SCHOOL.motto)schoolMottoTop.innerText=SCHOOL.motto;
@@ -524,7 +548,9 @@ function applySchoolInfo(){
  setIfNotFocused("schoolAddress",SCHOOL.address);
  setIfNotFocused("schoolPhone",SCHOOL.phone);
  setIfNotFocused("schoolEmail",SCHOOL.email);
- syncLogoEverywhere()}
+ setIfNotFocused("schoolAbout",SCHOOL.about);
+ syncLogoEverywhere();
+ renderGeneralInfo(window._payment,window._bank,window._prayer)}
 function cacheSchoolLogo(){
  try{
   if(SCHOOL&&Object.keys(SCHOOL).length)localStorage.setItem("eleguSchool",JSON.stringify(SCHOOL));
@@ -827,7 +853,7 @@ welcomeRole.innerText=myRole+(myClass?" • "+myClass:"");
 welcomeDate.innerText=new Date().toDateString();
 if(!LOGO)avatar.innerText=myName.charAt(0).toUpperCase();
 applySchoolInfo();
-loginBox.style.display="none";newAdmissionBox.style.display="none";feesStructureBox.style.display="none";app.style.display="block";
+loginBox.style.display="none";generalInfoBox.style.display="none";newAdmissionBox.style.display="none";feesStructureBox.style.display="none";app.style.display="block";
 homeGrid.innerHTML=TABS[myRole].map(t=>{
  let parts=t[1].split(" "),icon=parts[0],label=parts.slice(1).join(" ");
  return '<button onclick="showSection(\''+t[0]+'\')"><span class="icon">'+icon+"</span>"+label+"</button>"}).join("");
@@ -875,7 +901,8 @@ function saveSchoolInfo(){
   motto:val("schoolMotto")||SCHOOL.motto||"",
   address:val("schoolAddress")||SCHOOL.address||"",
   phone:val("schoolPhone")||SCHOOL.phone||"",
-  email:val("schoolEmail")||SCHOOL.email||""};
+  email:val("schoolEmail")||SCHOOL.email||"",
+  about:val("schoolAbout")||SCHOOL.about||""};
  cacheSchoolLogo();applySchoolInfo();
  put("settings/school",SCHOOL)}
 function saveTheologyGrading(){if(!can(["Head of Theology","Headteacher","Admin"]))return;
@@ -1021,6 +1048,7 @@ renderFeesStructure();
 if(document.activeElement&&!document.activeElement.id.startsWith("f"))fillFeesInputs();
 if(st.school&&(st.school.name||st.school.motto||st.school.address))SCHOOL=st.school;
 if(st.logo)LOGO=st.logo;
+window._payment=st.payment||{};window._bank=st.bank||{};window._prayer=st.prayer||{};
 cacheSchoolLogo();applySchoolInfo();
 theologyGrading.innerHTML="ممتاز "+TG.excellent+"+ | جيد جدا "+TG.veryGood+"+ | جيد "+TG.good+"+ | مقبول "+TG.acceptable+"+";
 let pr=st.prayer||{};
@@ -1103,7 +1131,9 @@ let today=new Date(),md=String(today.getMonth()+1).padStart(2,"0")+"-"+String(to
 let bdays=visible.filter(([id,s])=>s.dob);
 birthdayList.innerHTML=bdays.map(([id,s])=>'<div class="item">🎂 <b>'+s.name+"</b> "+s.class+"<br>"+s.dob+(s.dob.slice(5)==md?" <b>🎉 TODAY!</b>":"")+"</div>").join("")||"No birthdays added. Add date of birth when registering learner.";
 let cal=await get("calendar");
-calendarList.innerHTML=Object.entries(cal).sort((a,b)=>(a[1].date||"").localeCompare(b[1].date||"")).map(([id,x])=>'<div class="item">📅 <b>'+x.date+" - "+x.title+"</b><br>"+(x.desc||"")+(isAdmin()?'<br><button class="red small" onclick="deleteItem(\'calendar\',\''+id+'\')">Delete</button>':"")+"</div>").join("")||"No events yet";
+let calHTML=Object.entries(cal).sort((a,b)=>(a[1].date||"").localeCompare(b[1].date||"")).map(([id,x])=>'<div class="item">📅 <b>'+x.date+" - "+x.title+"</b><br>"+(x.desc||"")+(isAdmin()?'<br><button class="red small" onclick="deleteItem(\'calendar\',\''+id+'\')">Delete</button>':"")+"</div>").join("")||"No events yet";
+calendarList.innerHTML=calHTML;
+generalEventsLogin.innerHTML=Object.values(cal).sort((a,b)=>(a.date||"").localeCompare(b.date||"")).slice(0,5).map(x=>'<div class="item">📅 <b>'+x.date+" - "+x.title+"</b><br>"+(x.desc||"")+"</div>").join("")||"No events yet";
 let tt=await get("timetable");
 timetableList.innerHTML=Object.entries(tt).filter(([id,x])=>x.class==val("ttFilter")).map(([id,x])=>'<div class="item"><b>'+x.day+" "+x.time+"</b><br>"+x.class+" - "+x.subject+"<br>Teacher: "+(x.teacher||"")+(isAdmin()?'<br><button class="red small" onclick="deleteItem(\'timetable\',\''+id+'\')">Delete</button>':"")+"</div>").join("")||"No timetable for "+val("ttFilter");
 staffList.innerHTML=Object.entries(STAFFLIST).map(([id,x])=>'<div class="item"><b>'+x.name+"</b><br>"+x.role+" "+(x.class||"")+"<br>"+(x.phone||"")+(isAdmin()?'<br><button class="red small" onclick="deleteItem(\'staffList\',\''+id+'\')">Delete</button>':"")+"</div>").join("")||"No staff added yet";
@@ -1114,7 +1144,9 @@ clockList.innerHTML=clockEntries.slice(0,50).map(([id,x])=>'<div class="item"><b
 expTotal.innerText=money(Object.values(EXPENSES).reduce((a,x)=>a+ +x.amount,0));
 expenseList.innerHTML=Object.entries(EXPENSES).reverse().map(([id,x])=>'<div class="item"><b>'+x.item+"</b> "+money(x.amount)+"<br>"+x.date+" | "+x.category+(isAdmin()?'<br><button class="red small" onclick="deleteItem(\'expenses\',\''+id+'\')">Delete</button>':"")+"</div>").join("")||"No expenses yet";
 let allNotices=Object.values(await get("notices")).reverse();
-generalNotices.innerHTML=allNotices.filter(x=>(x.audience||"General")=="General").map(x=>'<div class="item"><b>'+x.name+" ("+x.role+"):</b> "+x.text+"</div>").join("")||"No general notices";
+let genNotices=allNotices.filter(x=>(x.audience||"General")=="General");
+generalNotices.innerHTML=genNotices.map(x=>'<div class="item"><b>'+x.name+" ("+x.role+"):</b> "+x.text+"</div>").join("")||"No general notices";
+generalNoticesLogin.innerHTML=genNotices.slice(0,5).map(x=>'<div class="item"><b>'+x.name+" ("+x.role+"):</b> "+x.text+"</div>").join("")||"No general notices yet";
 staffNotices.innerHTML=allNotices.filter(x=>x.audience=="Staff Only").map(x=>'<div class="item"><b>'+x.name+" ("+x.role+"):</b> "+x.text+"</div>").join("")||"No staff notices";
 let msgs=Object.values(await get("chat")).filter(x=>!x.class||x.class==val("chatClass"));
 chat.innerHTML=msgs.map(x=>'<div class="item"><b>'+x.name+" ("+x.role+(x.class?" "+x.class:"")+ "):</b> "+x.text+"</div>").join("")||"No messages for this class";
