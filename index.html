@@ -2,26 +2,27 @@
 <html><head><meta name="viewport" content="width=device-width,initial-scale=1">
 <title>Elegu Islamic</title>
 <style>
-body{font-family:Arial;margin:0;background:#f2f2f2}.header{background:green;color:white;padding:18px;text-align:center}
-.box{background:white;margin:12px;padding:15px;border-radius:10px}
-input,button,select{width:100%;padding:12px;margin:5px 0;font-size:16px;box-sizing:border-box;border:1px solid #ccc;border-radius:8px}
-button{background:green;color:white;border:0}.red{background:#c62828}
-a.wa{display:block;background:#25D366;color:white;text-align:center;padding:12px;border-radius:8px;text-decoration:none;margin:5px 0}
-.item{background:#e8f5e9;padding:9px;border-radius:8px;margin:6px 0}
+*{box-sizing:border-box}body{font-family:Arial;margin:0;background:#f4f6f4;color:#222}
+.header{background:linear-gradient(135deg,#0b6b2f,#16a34a);color:white;padding:22px 16px 28px;text-align:center;border-radius:0 0 24px 24px}
+.header h2{margin:6px 0;font-size:26px}.header p{margin:3px;opacity:.95}
+.box{background:white;margin:14px;padding:16px;border-radius:18px;box-shadow:0 3px 12px rgba(0,0,0,.08)}
+.box h3{margin-top:0;color:#0b6b2f}
+input,button,select{width:100%;padding:13px;margin:6px 0;font-size:16px;border:1px solid #d1d5db;border-radius:12px;background:white}
+button{background:#16a34a;color:white;border:0;font-weight:bold;border-radius:12px}
+button:active{transform:scale(.99)}.red{background:#c62828}
+a.wa{display:block;background:#25D366;color:white;text-align:center;padding:12px;border-radius:12px;text-decoration:none;margin:6px 0;font-weight:bold}
+.item{background:#f0fdf4;border:1px solid #dcfce7;padding:11px;border-radius:12px;margin:7px 0}
 table{width:100%;border-collapse:collapse}td,th{padding:8px;border:1px solid #999;text-align:left}
-img.logo{width:90px;height:90px;object-fit:contain;background:white;border-radius:50%}
-img.photo{width:55px;height:55px;object-fit:cover;border-radius:50%}
+img.logo{width:90px;height:90px;object-fit:contain;background:white;border-radius:50%;padding:5px}
+img.photo{width:55px;height:55px;object-fit:cover;border-radius:50%;vertical-align:middle}
 .report{background:white;border:2px solid #333;padding:15px;border-radius:12px}
 #app{display:none}#newAdmissionBox{display:none}
-#sidebar{position:fixed;left:0;right:0;bottom:0;width:100%;background:#14532d;color:white;padding:8px;box-sizing:border-box;z-index:10;overflow-x:auto;white-space:nowrap}
-#sidebar h3,#sideWho{display:none}
-#nav{display:inline}
-#sidebar button{display:inline-block;width:auto;background:transparent;text-align:center;border:1px solid rgba(255,255,255,.4);border-radius:20px;padding:10px 14px;margin:3px;font-size:14px}
-#main{margin-left:0;padding-bottom:95px}
-#menuBtn{display:none}
-.section{display:none}
-.markRow{display:flex;gap:8px;align-items:center;background:#e8f5e9;padding:8px;border-radius:8px;margin:6px 0}
-.markRow label{flex:1}.markRow input{width:90px;text-align:center;font-size:18px}
+#sidebar{position:fixed;left:10px;right:10px;bottom:10px;background:white;color:#14532d;padding:8px;border-radius:20px;box-shadow:0 4px 18px rgba(0,0,0,.18);z-index:10;overflow-x:auto;white-space:nowrap}
+#sidebar button{display:inline-block;width:auto;background:#f0fdf4;color:#14532d;text-align:center;border:0;border-radius:16px;padding:11px 14px;margin:3px;font-size:14px}
+#main{padding-bottom:105px}.section{display:none}
+.markRow{display:flex;gap:10px;align-items:center;background:white;border:1px solid #e5e7eb;padding:12px;border-radius:14px;margin:8px 0;box-shadow:0 1px 5px rgba(0,0,0,.05)}
+.markRow label{flex:1;font-weight:bold}.markRow input{width:92px;text-align:center;font-size:19px;font-weight:bold;margin:0;border:2px solid #bbf7d0}
+label{font-weight:bold;color:#374151}
 </style></head><body>
 <div class="header">
 <img id="logo" class="logo" style="display:none"><h2 id="schoolName">🕌 Elegu Islamic</h2>
@@ -52,8 +53,7 @@ Optional: T-shirt 15,000, Sport wear 30,000, Sweater 30,000, Ream of papers 25,0
 <p>After school approves, login as Parents with this same phone number.</p></div>
 
 <div id="app">
-<div id="sidebar"><h3>🕌 Elegu Islamic</h3><p id="sideWho"></p><div id="nav"></div>
-<button onclick="location.reload()">🚪 Logout</button></div>
+<div id="sidebar"><div id="nav"></div><button onclick="location.reload()">🚪 Logout</button></div>
 <div id="main">
 
 <div id="sec-register" class="box section"><h3>📝 Register Learner (once)</h3>
@@ -105,11 +105,12 @@ Optional: T-shirt 15,000, Sport wear 30,000, Sweater 30,000, Ream of papers 25,0
 <button onclick="saveEdit()">Save Changes</button>
 <button class="red" onclick="deleteStudent()">Delete Learner</button></div>
 
-<div id="sec-marks" class="box section"><h3>📊 Enter Marks - All Subjects</h3>
-<select id="markType" onchange="updateSubjects()"><option>Secular</option><option>Theology</option></select>
-<select id="exam" onchange="updateSubjects()"><option>Beginning of Term</option><option>Mid Term</option><option>End of Term</option></select>
-<select id="term" onchange="updateSubjects()"><option>Term One</option><option>Term Two</option><option>Term Three</option></select>
-<select id="markStudent" onchange="updateSubjects()"></select>
+<div id="sec-marks" class="box section"><h3>📊 Enter Marks - Whole Class</h3>
+<select id="markType" onchange="updateMarkClass()"><option>Secular</option><option>Theology</option></select>
+<label>Class</label><select id="markClass" onchange="updateSubjects()"></select>
+<select id="exam" onchange="renderMarkLearners()"><option>Beginning of Term</option><option>Mid Term</option><option>End of Term</option></select>
+<select id="term" onchange="renderMarkLearners()"><option>Term One</option><option>Term Two</option><option>Term Three</option></select>
+<label>Subject</label><select id="markSubject" onchange="renderMarkLearners()"></select>
 <input id="initial" placeholder="Teacher Initial">
 <div id="marksInputs"></div>
 <button onclick="saveAllMarks()">💾 Save All Marks</button>
@@ -123,19 +124,18 @@ Optional: T-shirt 15,000, Sport wear 30,000, Sweater 30,000, Ream of papers 25,0
 <button onclick="window.print()">Print / Save PDF</button><div id="report"></div></div>
 
 <div id="sec-fees" class="box section"><h3>💰 Fees</h3>
-<div id="defaultersBox"><h4>⚠️ Fees Defaulters - Weekly WhatsApp Reminder</h4><div id="defaultersList"></div></div>
+<div id="defaultersBox"><h4>⚠️ Fees Defaulters</h4><div id="defaultersList"></div></div>
 <div id="claimsBox"><h4>Payments to Confirm</h4><div id="claimsList"></div></div>
 <div id="bursarForm"><select id="feeStudent"></select>
 <input id="amount" type="number" placeholder="Amount paid">
 <button onclick="savePayment()">Record Payment</button></div>
 <div id="feesList"></div></div>
 
-<div id="sec-notices" class="box section"><h3>📢 Notices / Notifications</h3>
+<div id="sec-notices" class="box section"><h3>📢 Notices</h3>
 <h4>General Notices</h4><div id="generalNotices"></div>
 <div id="staffNoticesBox"><h4>Staff Only Notices</h4><div id="staffNotices"></div></div>
 <div id="noticeForm"><select id="noticeAudience"><option>General</option><option>Staff Only</option></select>
-<input id="notice" placeholder="Write notice">
-<button onclick="postNotice()">Post Notice</button></div></div>
+<input id="notice" placeholder="Write notice"><button onclick="postNotice()">Post Notice</button></div></div>
 
 <div id="sec-chat" class="box section"><h3>💬 Parent - Class Teacher Messages</h3>
 <label>Class</label><select id="chatClass" onchange="load()"></select>
@@ -150,15 +150,15 @@ Optional: T-shirt 15,000, Sport wear 30,000, Sweater 30,000, Ream of papers 25,0
 <button onclick="saveTheologyGrading()">Save Theology Grading</button><div id="theologyGrading"></div></div>
 
 <div id="sec-settings" class="box section"><h3>⚙️ Settings</h3>
-<div id="paymentSettings"><h4>📱 Payment Numbers (Admin / Bursar)</h4>
+<div id="paymentSettings"><h4>📱 Payment Numbers</h4>
 <input id="mtnNumber" placeholder="MTN MoMo number"><input id="mtnName" placeholder="MTN name">
 <input id="airtelNumber" placeholder="Airtel Money number"><input id="airtelName" placeholder="Airtel name">
 <button onclick="savePaymentNumbers()">Save Payment Numbers</button></div>
-<div id="adminSettings"><h4>🏦 School Bank Account (Admin)</h4>
+<div id="adminSettings"><h4>🏦 School Bank Account</h4>
 <input id="bankName" placeholder="Bank name"><input id="bankAccountName" placeholder="Account name">
 <input id="bankAccountNumber" placeholder="Account number"><input id="bankBranch" placeholder="Branch">
 <button onclick="saveBank()">Save Bank Account</button>
-<h4>🕌 School Information + Logo (Admin)</h4>
+<h4>🕌 School Information + Logo</h4>
 <input id="schoolNameInput" placeholder="School name"><input id="schoolMotto" placeholder="Motto">
 <input id="schoolAddress" placeholder="Address"><input id="schoolPhone" placeholder="School phone">
 <input id="schoolEmail" placeholder="School email">
@@ -186,8 +186,8 @@ Admin:[["register","📝 Register"],["admissions","✅ Admissions"],["edit","✏
 Headteacher:[["register","📝 Register"],["admissions","✅ Admissions"],["edit","✏️ Edit"],["report","🎓 Reports"],["fees","💰 Fees"],["notices","📢 Notices"],["chat","💬 Messages"],["theology","🕌 Theology"],["settings","⚙️ Settings"]],
 DOS:[["register","📝 Register"],["edit","✏️ Edit"],["marks","📊 Marks"],["report","🎓 Reports"],["notices","📢 Notices"],["chat","💬 Messages"]],
 "Head of Theology":[["register","📝 Register"],["edit","✏️ Edit"],["marks","📊 Marks"],["report","🎓 Reports"],["notices","📢 Notices"],["chat","💬 Messages"],["theology","🕌 Theology"]],
-"Class Teacher":[["register","📝 Register"],["edit","✏️ Edit"],["marks","📊 Marks"],["report","🎓 Reports"],["notices","📢 Notices"],["chat","💬 Messages"]],
-"Theology Teacher":[["register","📝 Register"],["edit","✏️ Edit"],["marks","📊 Marks"],["report","🎓 Reports"],["notices","📢 Notices"],["chat","💬 Messages"]],
+"Class Teacher":[["register","📝 My Class"],["marks","📊 Marks"],["report","🎓 Reports"],["fees","💰 Fees"],["edit","✏️ Edit"],["notices","📢 Notices"],["chat","💬 Messages"]],
+"Theology Teacher":[["register","📝 My Class"],["marks","📊 Marks"],["report","🎓 Reports"],["edit","✏️ Edit"],["notices","📢 Notices"],["chat","💬 Messages"]],
 Bursar:[["fees","💰 Fees"],["report","🎓 Reports"],["notices","📢 Notices"],["chat","💬 Messages"],["settings","⚙️ Settings"]],
 Parents:[["admission","🎒 Admission"],["pay","💳 Pay"],["report","🎓 Reports"],["fees","💰 Fees"],["notices","📢 Notices"],["chat","💬 Teacher"]],
 Student:[["report","🎓 Reports"],["fees","💰 Fees"],["notices","📢 Notices"],["chat","💬 Messages"]]};
@@ -210,6 +210,12 @@ const val=id=>document.getElementById(id).value.trim(),money=n=>Number(n||0).toL
 CLASSES.forEach(c=>["sclass","eclass","aclass","nclass"].forEach(id=>document.getElementById(id).innerHTML+="<option>"+c+"</option>"));
 [...CLASSES,...THEOLOGY_CLASSES.slice(1)].forEach(c=>{document.getElementById("myClass").innerHTML+="<option>"+c+"</option>";chatClass.innerHTML+="<option>"+c+"</option>"});
 THEOLOGY_CLASSES.forEach(c=>["stheology","etheology","atheology","ntheology"].forEach(id=>document.getElementById(id).innerHTML+="<option>"+c+"</option>"));
+function myLearners(){
+ let list=Object.entries(STUDENTS);
+ if(myRole=="Class Teacher")return list.filter(([id,s])=>s.class===myClass);
+ if(myRole=="Theology Teacher")return list.filter(([id,s])=>s.theologyClass===myClass);
+ if(["Parents","Student"].includes(myRole))return list.filter(([id,s])=>waNumber(s.phone)===myPhone);
+ return list}
 function toggleNewAdmission(){newAdmissionBox.style.display=newAdmissionBox.style.display=="block"?"none":"block";previewNewAdmissionFees()}
 function showSection(name){document.querySelectorAll(".section").forEach(s=>s.style.display="none");
 document.getElementById("sec-"+name).style.display="block";window.scrollTo(0,0)}
@@ -226,11 +232,10 @@ function login(){let r=val("role");if(val("pass")!==PASS[r])return alert("Wrong 
 if((r=="Class Teacher"||r=="Theology Teacher")&&!val("myClass"))return alert("Select your class");
 if((r=="Parents"||r=="Student")&&!val("loginPhone"))return alert("Enter parent phone number");
 myRole=r;myName=val("myname")||r;myClass=val("myClass");myPhone=waNumber(val("loginPhone"));
-if(myRole=="Class Teacher"){sclass.value=myClass;previewFees()}
-if(myRole=="Theology Teacher")stheology.value=myClass;
-if(myClass)chatClass.value=myClass;
-if(myRole=="Parents"){aphone.value=val("loginPhone");aparent.value=myName}
-who.innerText=myName+" ("+myRole+(myClass?" "+myClass:"")+")";sideWho.innerText=who.innerText;
+if(myRole=="Class Teacher"){sclass.value=myClass;sclass.disabled=true;previewFees();markType.value="Secular"}
+if(myRole=="Theology Teacher"){stheology.value=myClass;stheology.disabled=true;markType.value="Theology"}
+if(myClass){chatClass.value=myClass;chatClass.disabled=true}
+who.innerText=myName+" ("+myRole+(myClass?" "+myClass:"")+")";
 loginBox.style.display="none";newAdmissionBox.style.display="none";app.style.display="block";
 nav.innerHTML=TABS[myRole].map(t=>'<button onclick="showSection(\''+t[0]+'\')">'+t[1]+"</button>").join("");
 if(!STAFF.includes(myRole))noticeForm.style.display="none";
@@ -240,8 +245,8 @@ adminSettings.style.display=myRole=="Admin"?"block":"none";
 passwordSettings.style.display=["Admin","Headteacher"].includes(myRole)?"block":"none";
 bursarForm.style.display=["Admin","Bursar","Headteacher"].includes(myRole)?"block":"none";
 claimsBox.style.display=["Admin","Bursar","Headteacher"].includes(myRole)?"block":"none";
-defaultersBox.style.display=["Admin","Bursar","Headteacher"].includes(myRole)?"block":"none";
-showSection(TABS[myRole][0][0]);load()}
+defaultersBox.style.display=["Admin","Bursar","Headteacher","Class Teacher"].includes(myRole)?"block":"none";
+updateMarkClass();showSection(TABS[myRole][0][0]);load()}
 function can(a){if(!myRole){alert("Login first");return false}if(!a.includes(myRole)){alert(myRole+" cannot do this");return false}return true}
 function resetPass(){if(can(["Headteacher","Admin"])&&val("newPass"))put("settings/passwords/"+encodeURIComponent(val("resetRole")),val("newPass"))}
 function fileData(id,cb){let f=document.getElementById(id).files[0];if(!f)return cb("");let r=new FileReader();r.onload=()=>cb(r.result);r.readAsDataURL(f)}
@@ -285,25 +290,49 @@ let id=val("editStudent"),old=STUDENTS[id],fees=calcFees(val("eclass"),val("elea
 if(!fees)return alert("No boarding for Nursery");
 fileData("ephotoFile",p=>patch("students/"+id,{name:val("ename"),class:val("eclass"),theologyClass:val("etheology"),learnerType:val("elearnerType"),boarding:val("eboarding"),meal:val("eboarding")=="Day"?val("emeal"):"",parent:val("eparent"),phone:val("ephone"),feesTotal:fees,photo:p||old.photo||""}))}
 function deleteStudent(){if(can(["Headteacher","Admin"])&&confirm("Delete learner?"))del("students/"+val("editStudent"))}
-function subjectsFor(s,type){return type=="Theology"?SUBJECTS.Theology:SUBJECTS[section(s.class)]}
-function updateSubjects(){let s=STUDENTS[val("markStudent")];
-if(!s){marksInputs.innerHTML="Select learner";return}
-let subs=subjectsFor(s,val("markType"));
-marksInputs.innerHTML=subs.map((sub,i)=>{
- let m=markFor(val("markStudent"),sub,val("markType"));
- return '<div class="markRow"><label>'+sub+'</label><input id="mark_'+i+'" type="number" min="0" max="100" placeholder="/100" value="'+(m?m.mark:"")+'"></div>'}).join("")}
-async function saveAllMarks(){let type=val("markType"),id=val("markStudent"),s=STUDENTS[id];if(!s)return alert("Select learner");
-if(type=="Theology"){if(!can(["Admin","Head of Theology","Theology Teacher"]))return;
-if(myRole=="Theology Teacher"&&s.theologyClass!==myClass)return alert("Only your theology class")}
-else{if(!can(["Admin","DOS","Class Teacher"]))return;
-if(myRole=="Class Teacher"&&s.class!==myClass)return alert("Only your class")}
-let subs=subjectsFor(s,type),saved=0;
-for(let i=0;i<subs.length;i++){
- let v=document.getElementById("mark_"+i).value;
- if(v==="")continue;
- await fetch(BASE+"marks.json",{method:"POST",body:JSON.stringify({studentId:id,name:s.name,type,class:type=="Theology"?s.theologyClass:s.class,exam:val("exam"),term:val("term"),subject:subs[i],mark:+v,initial:val("initial")})});
- saved++}
-alert(saved+" marks saved for "+s.name);load()}
+function subjectsForClass(cls,type){return type=="Theology"?SUBJECTS.Theology:SUBJECTS[section(cls)]}
+function subjectsFor(s,type){return subjectsForClass(s.class,type)}
+function updateMarkClass(){
+ let type=val("markType");
+ let classes=type=="Theology"?THEOLOGY_CLASSES.slice(1):CLASSES;
+ if(myRole=="Class Teacher"){classes=[myClass];markType.value="Secular";type="Secular"}
+ if(myRole=="Theology Teacher"){classes=[myClass];markType.value="Theology";type="Theology"}
+ let old=val("markClass");
+ markClass.innerHTML=classes.map(c=>"<option>"+c+"</option>").join("");
+ if(classes.includes(old))markClass.value=old;
+ markClass.disabled=["Class Teacher","Theology Teacher"].includes(myRole);
+ markType.disabled=["Class Teacher","Theology Teacher"].includes(myRole);
+ updateSubjects()}
+function updateSubjects(){
+ let subs=subjectsForClass(val("markClass")||"P.1",val("markType")),old=val("markSubject");
+ markSubject.innerHTML=subs.map(s=>"<option>"+s+"</option>").join("");
+ if(subs.includes(old))markSubject.value=old;
+ renderMarkLearners()}
+function classLearners(){
+ let type=val("markType"),cls=val("markClass");
+ return Object.entries(STUDENTS)
+  .filter(([id,s])=>type=="Theology"?s.theologyClass===cls:s.class===cls)
+  .sort((a,b)=>a[1].name.localeCompare(b[1].name))}
+function renderMarkLearners(){
+ let learners=classLearners(),sub=val("markSubject"),type=val("markType");
+ if(!learners.length){marksInputs.innerHTML='<div class="item">No learners in '+val("markClass")+"</div>";return}
+ marksInputs.innerHTML="<p><b>"+val("markClass")+" - "+sub+" ("+learners.length+" learners)</b></p>"+
+ learners.map(([id,s])=>{
+  let m=markFor(id,sub,type);
+  return '<div class="markRow"><label>'+s.name+'</label><input data-id="'+id+'" class="markInput" type="number" min="0" max="100" placeholder="/100" value="'+(m?m.mark:"")+'"></div>'}).join("")}
+async function saveAllMarks(){
+ let type=val("markType"),cls=val("markClass"),sub=val("markSubject");
+ if(type=="Theology"){if(!can(["Admin","Head of Theology","Theology Teacher"]))return;
+  if(myRole=="Theology Teacher"&&cls!==myClass)return alert("Only your theology class")}
+ else{if(!can(["Admin","DOS","Class Teacher"]))return;
+  if(myRole=="Class Teacher"&&cls!==myClass)return alert("Only your class")}
+ let inputs=document.querySelectorAll(".markInput"),saved=0;
+ for(let inp of inputs){
+  if(inp.value==="")continue;
+  let id=inp.dataset.id,s=STUDENTS[id];
+  await fetch(BASE+"marks.json",{method:"POST",body:JSON.stringify({studentId:id,name:s.name,type,class:cls,exam:val("exam"),term:val("term"),subject:sub,mark:+inp.value,initial:val("initial")})});
+  saved++}
+ alert(saved+" marks saved for "+cls+" "+sub);load()}
 function savePayment(){if(!can(["Admin","Bursar","Headteacher"]))return;let id=val("feeStudent");
 send("payments",{studentId:id,name:STUDENTS[id].name,amount:+val("amount"),purpose:"Fees",by:myName})}
 function postNotice(){if(!can(STAFF))return;
@@ -320,7 +349,9 @@ function totalFor(id,type){let s=STUDENTS[id],subs=subjectsFor(s,type);if(type==
 return subs.reduce((a,sub)=>{let m=markFor(id,sub,type);return a+(m?+m.mark:0)},0)}
 function paidFor(id){return Object.values(PAYMENTS).filter(x=>x.studentId==id).reduce((a,x)=>a+ +x.amount,0)}
 function showReport(){let type=val("reportType"),id=val("reportStudent"),s=STUDENTS[id];
-if(!s){report.innerHTML='<div class="item">No child found for your phone number.</div>';return}
+if(!s){report.innerHTML='<div class="item">No learner found.</div>';return}
+if(myRole=="Class Teacher"&&s.class!==myClass)return alert("Only your class");
+if(myRole=="Theology Teacher"&&s.theologyClass!==myClass)return alert("Only your theology class");
 if(["Parents","Student"].includes(myRole)&&waNumber(s.phone)!==myPhone){report.innerHTML='<div class="item">This is not your child.</div>';return}
 if(["Parents","Student"].includes(myRole)){
  let paid=paidFor(id),need=Math.ceil((s.feesTotal||0)*0.7);
@@ -376,8 +407,7 @@ paymentInfo.innerHTML="<b>Pay to:</b><br>"+
 (b.accountNumber?"Bank: "+(b.bankName||"")+"<br>Account Name: "+(b.accountName||"")+"<br>Account No: "+b.accountNumber+"<br>Branch: "+(b.branch||""):"")+
 (!p.mtnNumber&&!p.airtelNumber&&!b.accountNumber?"Payment numbers not added yet":"");
 STUDENTS=await get("students");MARKS=await get("marks");PAYMENTS=await get("payments");
-let visible=Object.entries(STUDENTS);
-if(["Parents","Student"].includes(myRole))visible=visible.filter(([id,s])=>waNumber(s.phone)===myPhone);
+let visible=myLearners().sort((a,b)=>a[1].name.localeCompare(b[1].name));
 let opts="",list="",fees="",defaulters="";
 visible.forEach(([id,s])=>{opts+='<option value="'+id+'">'+s.name+" ("+s.class+" / "+(s.theologyClass||"No Theology")+")</option>";
 list+='<div class="item">'+(s.photo?'<img class="photo" src="'+s.photo+'"> ':"")+"<b>"+s.name+"</b><br>Secular: "+s.class+" | Theology: "+(s.theologyClass||"None")+"<br>"+(s.learnerType||"")+" | "+(s.boarding||"")+" "+(s.meal||"")+"<br>Fees: "+money(s.feesTotal)+"</div>";
@@ -388,12 +418,14 @@ if(balance>0){
  defaulters+='<div class="item"><b>'+s.name+"</b> "+s.class+"<br>Balance: "+money(balance)+"<br>Parent: "+(s.parent||"")+" "+(s.phone||"")+
  (s.phone?'<a class="wa" target="_blank" href="https://wa.me/'+waNumber(s.phone)+"?text="+msg+'">💬 WhatsApp Reminder</a>':"<br>No phone number")+
  (s.phone?'<a class="wa" style="background:#555" href="sms:'+s.phone+"?&body="+msg+'">📩 SMS Reminder</a>':"")+"</div>"}});
-if(["Parents","Student"].includes(myRole)&&visible.length==0){
- opts='<option value="">No child found for your phone number</option>';
- fees='<div class="item">No child found for your phone number.</div>'}
-["markStudent","reportStudent","feeStudent","editStudent","payStudent"].forEach(id=>{let o=val(id);document.getElementById(id).innerHTML=opts;if(o)document.getElementById(id).value=o});
-students.innerHTML=list;feesList.innerHTML=fees;defaultersList.innerHTML=defaulters||"No defaulters 🎉";
-if(document.activeElement&&document.activeElement.id.startsWith("mark_")){}else updateSubjects();
+if(visible.length==0){
+ opts='<option value="">No learners found</option>';
+ if(["Parents","Student"].includes(myRole))fees='<div class="item">No child found for your phone number.</div>'}
+["reportStudent","feeStudent","editStudent","payStudent"].forEach(id=>{let o=val(id);document.getElementById(id).innerHTML=opts;if(o)document.getElementById(id).value=o});
+students.innerHTML=list||'<div class="item">No learners in your class yet</div>';
+feesList.innerHTML=fees;defaultersList.innerHTML=defaulters||"No defaulters 🎉";
+let typing=document.activeElement&&document.activeElement.classList.contains("markInput");
+if(!typing)renderMarkLearners();
 previewFees();previewAdmissionFees();previewNewAdmissionFees();
 let adm=await get("admissions");
 admissionsList.innerHTML=Object.entries(adm).map(([id,a])=>'<div class="item"><b>'+a.name+"</b> "+a.class+" / "+a.theologyClass+"<br>"+a.learnerType+" "+a.boarding+" "+(a.meal||"")+" Fees: "+money(a.feesTotal)+"<br>Parent: "+a.parent+" "+a.phone+
@@ -401,11 +433,12 @@ admissionsList.innerHTML=Object.entries(adm).map(([id,a])=>'<div class="item"><b
 let claims=await get("paymentClaims");
 claimsList.innerHTML=Object.entries(claims).map(([id,c])=>'<div class="item"><b>'+c.name+"</b> "+c.purpose+" "+money(c.amount)+"<br>"+c.method+" Txn: "+c.txn+
 '<button onclick="confirmClaim(\''+id+'\')">Confirm</button><button class="red" onclick="rejectClaim(\''+id+'\')">Reject</button></div>').join("")||"No pending payments";
-marksList.innerHTML=Object.values(MARKS).slice(-10).reverse().map(m=>'<div class="item">'+m.name+" "+(m.type||"")+" "+m.subject+": "+m.mark+"</div>").join("");
+let visibleIds=new Set(visible.map(([id])=>id));
+marksList.innerHTML=Object.values(MARKS).filter(m=>visibleIds.has(m.studentId)).slice(-10).reverse().map(m=>'<div class="item">'+m.name+" "+(m.type||"")+" "+m.subject+": "+m.mark+"</div>").join("");
 let allNotices=Object.values(await get("notices")).reverse();
 generalNotices.innerHTML=allNotices.filter(x=>(x.audience||"General")=="General").map(x=>'<div class="item"><b>'+x.name+" ("+x.role+"):</b> "+x.text+"</div>").join("")||"No general notices";
 staffNotices.innerHTML=allNotices.filter(x=>x.audience=="Staff Only").map(x=>'<div class="item"><b>'+x.name+" ("+x.role+"):</b> "+x.text+"</div>").join("")||"No staff notices";
 let msgs=Object.values(await get("chat")).filter(x=>!x.class||x.class==val("chatClass"));
 chat.innerHTML=msgs.map(x=>'<div class="item"><b>'+x.name+" ("+x.role+(x.class?" "+x.class:"")+ "):</b> "+x.text+"</div>").join("")||"No messages for this class"}
-load();setInterval(load,4000);
+updateMarkClass();load();setInterval(load,4000);
 </script></body></html>
