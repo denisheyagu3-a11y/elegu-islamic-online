@@ -1,43 +1,215 @@
 <!DOCTYPE html>
-<html>
-<head>
-<meta name="viewport" content="width=device-width, initial-scale=1">
-<title>Elegu Islamic App</title>
+<html><head><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Elegu Islamic</title>
 <style>
-body{font-family:Arial;margin:0;background:#f2f2f2}
-.header{background:green;color:white;padding:20px;text-align:center}
+body{font-family:Arial;margin:0;background:#f2f2f2}.header{background:green;color:white;padding:18px;text-align:center}
 .box{background:white;margin:12px;padding:15px;border-radius:10px}
-input,button{width:100%;padding:12px;margin:5px 0;font-size:16px;box-sizing:border-box}
-button{background:green;color:white;border:0;border-radius:8px}
-</style>
-</head>
-<body>
-<div class="header"><h2>Elegu Islamic</h2><p>Realtime School App</p></div>
+input,button,select{width:100%;padding:12px;margin:5px 0;font-size:16px;box-sizing:border-box;border:1px solid #ccc;border-radius:8px}
+button{background:green;color:white;border:0}.red{background:#c62828}
+.item{background:#e8f5e9;padding:9px;border-radius:8px;margin:6px 0}
+table{width:100%;border-collapse:collapse}td,th{padding:8px;border:1px solid #999;text-align:left}
+img.logo{width:90px;height:90px;object-fit:contain;background:white;border-radius:50%}
+img.photo{width:55px;height:55px;object-fit:cover;border-radius:50%}
+.report{background:white;border:2px solid #333;padding:15px;border-radius:12px}
+</style></head><body>
+<div class="header"><img id="logo" class="logo" style="display:none"><h2>🕌 Elegu Islamic</h2><p id="who">Login below</p></div>
 
-<div class="box">
-<h3>📢 Notices</h3>
-<div id="list">Loading...</div>
-</div>
+<div class="box"><h3>🔐 Login</h3>
+<select id="role"><option>Admin</option><option>DOS</option><option>Headteacher</option><option>Head of Theology</option><option>Class Teacher</option><option>Theology Teacher</option><option>Bursar</option><option>Parents</option><option>Student</option></select>
+<select id="myClass"><option value="">My class (teachers)</option></select>
+<input id="myname" placeholder="Your name"><input id="pass" type="password" placeholder="Password">
+<button onclick="login()">Login</button></div>
 
-<div class="box">
-<h3>Post Notice (Teacher)</h3>
-<input id="msg" placeholder="Write notice here">
-<button onclick="post()">Post Notice</button>
-</div>
+<div class="box"><h3>👑 Headteacher Controls</h3>
+<select id="resetRole"><option>Admin</option><option>DOS</option><option>Headteacher</option><option>Head of Theology</option><option>Class Teacher</option><option>Theology Teacher</option><option>Bursar</option><option>Parents</option></select>
+<input id="newPass" placeholder="New password"><button onclick="resetPass()">Reset Password</button>
+<input id="logoFile" type="file" accept="image/*"><button onclick="saveLogo()">Save Logo</button></div>
+
+<div class="box"><h3>🕌 Head of Theology - Grading التقدير</h3>
+<input id="tExcellent" type="number" placeholder="ممتاز Excellent from e.g. 90">
+<input id="tVeryGood" type="number" placeholder="جيد جدا Very Good from e.g. 80">
+<input id="tGood" type="number" placeholder="جيد Good from e.g. 70">
+<input id="tAcceptable" type="number" placeholder="مقبول Acceptable from e.g. 50">
+<button onclick="saveTheologyGrading()">Save Theology Grading</button><div id="theologyGrading"></div></div>
+
+<div class="box"><h3>📝 Register Learner (once)</h3>
+<input id="sname" placeholder="Learner name">
+<label>Secular Class</label><select id="sclass" onchange="previewFees()"></select>
+<label>Theology Class</label><select id="stheology"></select>
+<label>Learner Type</label><select id="slearnerType" onchange="previewFees()"><option>New</option><option>Continuing</option></select>
+<label>Day / Boarding</label><select id="sboarding" onchange="previewFees()"><option>Day</option><option>Boarding</option></select>
+<label>Meal (Day only)</label><select id="smeal" onchange="previewFees()"><option>With Meal</option><option>Without Meal</option></select>
+<p><b>Fees:</b> <span id="feesPreview"></span></p>
+<input id="parent" placeholder="Parent"><input id="phone" placeholder="Phone">
+<input id="photoFile" type="file" accept="image/*">
+<button onclick="registerStudent()">Register</button><div id="students"></div></div>
+
+<div class="box"><h3>✏️ Edit / Delete Learner</h3>
+<select id="editStudent" onchange="fillEdit()"></select>
+<input id="ename"><label>Secular</label><select id="eclass" onchange="previewEditFees()"></select>
+<label>Theology</label><select id="etheology"></select>
+<label>Learner Type</label><select id="elearnerType" onchange="previewEditFees()"><option>New</option><option>Continuing</option></select>
+<label>Day / Boarding</label><select id="eboarding" onchange="previewEditFees()"><option>Day</option><option>Boarding</option></select>
+<label>Meal (Day only)</label><select id="emeal" onchange="previewEditFees()"><option>With Meal</option><option>Without Meal</option></select>
+<p><b>Fees:</b> <span id="editFeesPreview"></span></p>
+<input id="eparent"><input id="ephone">
+<input id="ephotoFile" type="file" accept="image/*">
+<button onclick="saveEdit()">Save Changes</button>
+<button class="red" onclick="deleteStudent()">Delete Learner</button></div>
+
+<div class="box"><h3>📊 Enter Marks</h3>
+<select id="markType" onchange="updateSubjects()"><option>Secular</option><option>Theology</option></select>
+<select id="exam"><option>Beginning of Term</option><option>Mid Term</option><option>End of Term</option></select>
+<select id="term"><option>Term One</option><option>Term Two</option><option>Term Three</option></select>
+<select id="markStudent" onchange="updateSubjects()"></select><select id="subject"></select>
+<input id="mark" type="number" placeholder="Mark /100"><input id="initial" placeholder="Initial">
+<button onclick="saveMark()">Save Mark</button><div id="marksList"></div></div>
+
+<div class="box"><h3>🎓 Report Card</h3>
+<select id="reportType"><option>Secular</option><option>Theology</option></select>
+<select id="reportStudent"></select>
+<button onclick="showReport()">View Report Card</button>
+<button onclick="window.print()">Print / Save PDF</button><div id="report"></div></div>
+
+<div class="box"><h3>💰 Bursar</h3><select id="feeStudent"></select>
+<input id="amount" type="number" placeholder="Amount paid">
+<button onclick="savePayment()">Record Payment</button><div id="feesList"></div></div>
+
+<div class="box"><h3>📢 Notices</h3><div id="notices"></div><input id="notice">
+<button onclick="postSimple('notices','notice')">Post Notice</button></div>
+<div class="box"><h3>💬 Chat</h3><div id="chat"></div><input id="chatMsg">
+<button onclick="postSimple('chat','chatMsg')">Send</button></div>
 
 <script>
-const DB="https://elegu-islamic-online-default-rtdb.firebaseio.com/notices.json";
-async function load(){
- let r=await fetch(DB); let d=await r.json();
- let h=""; if(d){Object.values(d).reverse().forEach(x=>h+="<p>• "+x.text+"</p>")}
- document.getElementById("list").innerHTML=h||"No notices yet";
+const BASE="https://elegu-islamic-online-default-rtdb.firebaseio.com/";
+const CLASSES=["Baby","Middle","Top","P.1","P.2","P.3","P.4","P.5","P.6","P.7"];
+const THEOLOGY_CLASSES=["None","P.1 Theology","P.2 Theology","P.3 Theology","P.4 Theology","P.5 Theology","P.6 Theology"];
+const SUBJECTS={
+Nursery:["Language Development 1 (LA5)","Number Concept (LA4)","Health Habits (LA3)","Language Development 2 (LA2)","Social Development (LA1)","Drawing"],
+Lower:["English Language","Mathematics","Literacy A (SCI)","Literacy B (SST)","Reading","Writing","Religious Education"],
+Upper:["English Language","Mathematics","Science","Social Studies","Religious Education"],
+Theology:["القرآن الكريم - Quran","الفقه - Fiqh","التربية الإسلامية - Islamic Education","اللغة العربية - Arabic Language","الخط والإملاء - Handwriting and Dictation"]};
+const UNEB_SUBJECTS=["English Language","Mathematics","Science","Social Studies"];
+function section(c){return ["Baby","Middle","Top"].includes(c)?"Nursery":["P.1","P.2","P.3"].includes(c)?"Lower":"Upper"}
+function calcFees(cls,learnerType,boarding,meal){
+ let sec=section(cls),total=0,uniform=sec=="Nursery"?45000:sec=="Lower"?50000:55000;
+ if(boarding=="Boarding"){
+   if(sec=="Nursery")return 0;
+   total=sec=="Lower"?335000:360000;
+ }else{
+   if(sec=="Nursery")total=meal=="With Meal"?240000:170000;
+   else if(sec=="Lower")total=meal=="With Meal"?255000:185000;
+   else total=meal=="With Meal"?260000:190000;
+ }
+ if(learnerType=="Continuing")total-=uniform;
+ return total;
 }
-async function post(){
- let t=document.getElementById("msg").value; if(!t)return;
- await fetch(DB,{method:"POST",body:JSON.stringify({text:t})});
- document.getElementById("msg").value=""; load();
-}
-load(); setInterval(load,2000);
-</script>
-</body>
-</html>
+let PASS={Admin:"1111",DOS:"2222",Headteacher:"3333","Head of Theology":"7777","Class Teacher":"4444","Theology Teacher":"8888",Parents:"5555",Bursar:"6666",Student:""};
+let TG={excellent:90,veryGood:80,good:70,acceptable:50};
+let myRole="",myName="",myClass="",STUDENTS={},MARKS={},PAYMENTS={};
+const val=id=>document.getElementById(id).value.trim(),money=n=>Number(n||0).toLocaleString()+" UGX";
+CLASSES.forEach(c=>["sclass","eclass"].forEach(id=>document.getElementById(id).innerHTML+="<option>"+c+"</option>"));
+[...CLASSES,...THEOLOGY_CLASSES.slice(1)].forEach(c=>document.getElementById("myClass").innerHTML+="<option>"+c+"</option>");
+THEOLOGY_CLASSES.forEach(c=>["stheology","etheology"].forEach(id=>document.getElementById(id).innerHTML+="<option>"+c+"</option>"));
+function previewFees(){
+ if(section(val("sclass"))=="Nursery"&&val("sboarding")=="Boarding"){feesPreview.innerText="No boarding for Nursery";return}
+ feesPreview.innerText=money(calcFees(val("sclass"),val("slearnerType"),val("sboarding"),val("smeal")))}
+function previewEditFees(){
+ if(section(val("eclass"))=="Nursery"&&val("eboarding")=="Boarding"){editFeesPreview.innerText="No boarding for Nursery";return}
+ editFeesPreview.innerText=money(calcFees(val("eclass"),val("elearnerType"),val("eboarding"),val("emeal")))}
+async function get(p){return await (await fetch(BASE+p+".json")).json()||{}}
+async function put(p,d){await fetch(BASE+p+".json",{method:"PUT",body:JSON.stringify(d)});load()}
+async function patch(p,d){await fetch(BASE+p+".json",{method:"PATCH",body:JSON.stringify(d)});load()}
+async function send(p,d){await fetch(BASE+p+".json",{method:"POST",body:JSON.stringify(d)});load()}
+function login(){let r=val("role");if(val("pass")!==PASS[r])return alert("Wrong password");
+if((r=="Class Teacher"||r=="Theology Teacher")&&!val("myClass"))return alert("Select your class");
+myRole=r;myName=val("myname")||r;myClass=val("myClass");
+if(myRole=="Class Teacher"){sclass.value=myClass;previewFees()}
+if(myRole=="Theology Teacher")stheology.value=myClass;
+who.innerText=myName+" ("+myRole+(myClass?" "+myClass:"")+")";alert("Welcome")}
+function can(a){if(!myRole){alert("Login first");return false}if(!a.includes(myRole)){alert(myRole+" cannot do this");return false}return true}
+function headOnly(){return can(["Headteacher","Admin"])}
+function resetPass(){if(headOnly()&&val("newPass"))put("settings/passwords/"+encodeURIComponent(val("resetRole")),val("newPass"))}
+function fileData(id,cb){let f=document.getElementById(id).files[0];if(!f)return cb("");let r=new FileReader();r.onload=()=>cb(r.result);r.readAsDataURL(f)}
+function saveLogo(){if(headOnly())fileData("logoFile",d=>d&&put("settings/logo",d))}
+function saveTheologyGrading(){if(!can(["Head of Theology","Headteacher","Admin"]))return;
+put("settings/theologyGrading",{excellent:+val("tExcellent")||90,veryGood:+val("tVeryGood")||80,good:+val("tGood")||70,acceptable:+val("tAcceptable")||50})}
+function registerStudent(){if(!can(["Admin","DOS","Headteacher","Head of Theology","Class Teacher","Theology Teacher"]))return;
+if(myRole=="Class Teacher"&&val("sclass")!==myClass)return alert("Only "+myClass+" secular");
+if(myRole=="Theology Teacher"&&val("stheology")!==myClass)return alert("Only "+myClass);
+let fees=calcFees(val("sclass"),val("slearnerType"),val("sboarding"),val("smeal"));
+if(!fees)return alert("No boarding for Nursery");
+fileData("photoFile",photo=>send("students",{name:val("sname"),class:val("sclass"),theologyClass:val("stheology"),learnerType:val("slearnerType"),boarding:val("sboarding"),meal:val("sboarding")=="Day"?val("smeal"):"",parent:val("parent"),phone:val("phone"),photo,feesTotal:fees}))}
+function fillEdit(){let s=STUDENTS[val("editStudent")];if(s){ename.value=s.name;eclass.value=s.class;etheology.value=s.theologyClass||"None";
+elearnerType.value=s.learnerType||"New";eboarding.value=s.boarding||"Day";emeal.value=s.meal||"With Meal";
+eparent.value=s.parent||"";ephone.value=s.phone||"";previewEditFees()}}
+function saveEdit(){if(!can(["Admin","DOS","Headteacher","Head of Theology","Class Teacher","Theology Teacher"]))return;
+let id=val("editStudent"),old=STUDENTS[id];
+let fees=calcFees(val("eclass"),val("elearnerType"),val("eboarding"),val("emeal"));
+if(!fees)return alert("No boarding for Nursery");
+fileData("ephotoFile",p=>patch("students/"+id,{name:val("ename"),class:val("eclass"),theologyClass:val("etheology"),learnerType:val("elearnerType"),boarding:val("eboarding"),meal:val("eboarding")=="Day"?val("emeal"):"",parent:val("eparent"),phone:val("ephone"),feesTotal:fees,photo:p||old.photo||""}))}
+async function deleteStudent(){if(headOnly()&&confirm("Delete learner?")){await fetch(BASE+"students/"+val("editStudent")+".json",{method:"DELETE"});load()}}
+function subjectsFor(s,type){return type=="Theology"?SUBJECTS.Theology:SUBJECTS[section(s.class)]}
+function updateSubjects(){let s=STUDENTS[val("markStudent")];if(s)subject.innerHTML=subjectsFor(s,val("markType")).map(x=>"<option>"+x+"</option>").join("")}
+function saveMark(){let type=val("markType"),id=val("markStudent"),s=STUDENTS[id];
+if(type=="Theology"){if(!can(["Admin","Head of Theology","Theology Teacher"]))return;
+if(myRole=="Theology Teacher"&&s.theologyClass!==myClass)return alert("Only your theology class")}
+else{if(!can(["Admin","DOS","Class Teacher"]))return;
+if(myRole=="Class Teacher"&&s.class!==myClass)return alert("Only your class")}
+send("marks",{studentId:id,name:s.name,type,class:type=="Theology"?s.theologyClass:s.class,exam:val("exam"),term:val("term"),subject:val("subject"),mark:+val("mark"),initial:val("initial")})}
+function savePayment(){if(!can(["Admin","Bursar","Headteacher"]))return;let id=val("feeStudent");
+send("payments",{studentId:id,name:STUDENTS[id].name,amount:+val("amount"),by:myName})}
+function postSimple(p,id){if(!myRole)return alert("Login first");
+if(p=="notices"&&!can(["Admin","DOS","Headteacher","Head of Theology"]))return;
+send(p,{name:myName,role:myRole,text:val(id)});document.getElementById(id).value=""}
+function uneb(m){if(m>=90)return["D1",1];if(m>=80)return["D2",2];if(m>=70)return["C3",3];if(m>=60)return["C4",4];if(m>=50)return["C5",5];if(m>=45)return["C6",6];if(m>=40)return["P7",7];if(m>=35)return["P8",8];return["F9",9]}
+function division(a){return a<=12?"1":a<=23?"2":a<=29?"3":a<=34?"4":"U"}
+function nurseryGrade(t){return t>450?"A":t>=400?"B":"C"}
+function theologyGrade(m){return m>=TG.excellent?"ممتاز Excellent":m>=TG.veryGood?"جيد جدا Very Good":m>=TG.good?"جيد Good":m>=TG.acceptable?"مقبول Acceptable":"ضعيف Weak"}
+function remark(m){return m>=80?"Excellent":m>=70?"Very Good":m>=60?"Good":m>=50?"Fair":"Needs Improvement"}
+function markFor(id,sub,type){return Object.values(MARKS).filter(x=>x.studentId==id&&x.subject==sub&&(x.type||"Secular")==type&&x.exam==val("exam")&&x.term==val("term")).pop()||null}
+function totalFor(id,type){let s=STUDENTS[id],subs=subjectsFor(s,type);
+if(type=="Theology")subs=subs.slice(0,4);
+return subs.reduce((a,sub)=>{let m=markFor(id,sub,type);return a+(m?+m.mark:0)},0)}
+function showReport(){let type=val("reportType"),id=val("reportStudent"),s=STUDENTS[id];if(!s)return;
+if(type=="Theology"&&(!s.theologyClass||s.theologyClass=="None"))return alert("Learner has no theology class");
+let subs=subjectsFor(s,type),rows="",total=0,agg=0;
+subs.forEach((sub,i)=>{let m=markFor(id,sub,type),mark=m?+m.mark:0;
+let isHandwriting=type=="Theology"&&i==4;
+if(!isHandwriting)total+=mark;
+let grade="";
+if(type=="Theology"&&m)grade=theologyGrade(mark);
+if(type=="Secular"&&section(s.class)=="Upper"&&m&&UNEB_SUBJECTS.includes(sub)){let u=uneb(mark);grade=u[0];agg+=u[1]}
+rows+="<tr><td>"+sub+"</td><td>"+(isHandwriting?"-":"100")+"</td><td>"+(m&&!isHandwriting?mark:"-")+"</td><td>"+grade+"</td><td>"+(m?remark(mark):"")+"</td><td>"+(m?m.initial||"":"")+"</td></tr>"});
+let classmates=Object.entries(STUDENTS).filter(([i,x])=>type=="Theology"?x.theologyClass==s.theologyClass:x.class==s.class);
+let sorted=classmates.map(([i])=>totalFor(i,type)).sort((a,b)=>b-a),pos=sorted.indexOf(total)+1;
+let full=type=="Theology"?400:subs.length*100,summary="";
+if(type=="Secular"&&section(s.class)=="Upper")summary="<p><b>Aggregate:</b> "+agg+" <b>Division:</b> "+division(agg)+"</p>";
+if(type=="Secular"&&section(s.class)=="Nursery")summary="<p><b>Grade:</b> "+nurseryGrade(total)+"</p>";
+if(type=="Theology")summary="<p><b>التقدير Grade:</b> "+theologyGrade(total/4)+"</p>";
+let title=type=="Theology"?"بطاقة النتائج - THEOLOGY REPORT CARD<br>الفترة الأولى - First Period":val("term").toUpperCase()+"<br>"+val("exam").toUpperCase();
+report.innerHTML='<div class="report"><h3 style="text-align:center">'+title+'</h3>'+
+"<p><b>الاسم Name:</b> "+s.name+" <b>الفصل Class:</b> "+(type=="Theology"?s.theologyClass:s.class)+"</p>"+
+"<p><b>الترتيب Position:</b> "+pos+" <b>عدد التلاميذ No. of Pupils:</b> "+classmates.length+"</p>"+
+"<table><tr><th>المادة Subject</th><th>الدرجة الكاملة Full</th><th>الدرجة Marks</th><th>التقدير Grade</th><th>Remarks</th><th>Initial</th></tr>"+rows+
+"<tr><td><b>المجموع TOTAL</b></td><td><b>"+full+"</b></td><td><b>"+total+"</b></td><td colspan='3'></td></tr></table>"+summary+
+"<p>Class Teacher: ................................................ Sign: ................</p>"+
+"<p>Head Teacher / Head of Theology: ................................................ Sign: ................</p></div>"}
+async function load(){let st=await get("settings");
+if(st.passwords)Object.entries(st.passwords).forEach(([k,v])=>PASS[decodeURIComponent(k)]=v);
+if(st.theologyGrading)TG=st.theologyGrading;
+theologyGrading.innerHTML="ممتاز "+TG.excellent+"+ | جيد جدا "+TG.veryGood+"+ | جيد "+TG.good+"+ | مقبول "+TG.acceptable+"+";
+if(st.logo){logo.src=st.logo;logo.style.display="inline-block"}
+STUDENTS=await get("students");MARKS=await get("marks");PAYMENTS=await get("payments");
+let opts="",list="",fees="";
+Object.entries(STUDENTS).forEach(([id,s])=>{opts+='<option value="'+id+'">'+s.name+" ("+s.class+" / "+(s.theologyClass||"No Theology")+")</option>";
+list+='<div class="item">'+(s.photo?'<img class="photo" src="'+s.photo+'"> ':"")+"<b>"+s.name+"</b><br>Secular: "+s.class+" | Theology: "+(s.theologyClass||"None")+"<br>"+(s.learnerType||"")+" | "+(s.boarding||"")+" "+(s.meal||"")+"<br>Fees: "+money(s.feesTotal)+"</div>";
+let paid=Object.values(PAYMENTS).filter(p=>p.studentId==id).reduce((a,p)=>a+ +p.amount,0);
+fees+='<div class="item"><b>'+s.name+"</b><br>Total: "+money(s.feesTotal)+" Paid: "+money(paid)+" Balance: "+money((s.feesTotal||0)-paid)+"</div>"});
+["markStudent","reportStudent","feeStudent","editStudent"].forEach(id=>{let o=val(id);document.getElementById(id).innerHTML=opts;if(o)document.getElementById(id).value=o});
+students.innerHTML=list;feesList.innerHTML=fees;updateSubjects();previewFees();
+marksList.innerHTML=Object.values(MARKS).slice(-10).reverse().map(m=>'<div class="item">'+m.name+" "+(m.type||"")+" "+m.subject+": "+m.mark+"</div>").join("");
+notices.innerHTML=Object.values(await get("notices")).reverse().map(x=>'<div class="item"><b>'+x.name+":</b> "+x.text+"</div>").join("");
+chat.innerHTML=Object.values(await get("chat")).map(x=>'<div class="item"><b>'+x.name+":</b> "+x.text+"</div>").join("")}
+load();setInterval(load,4000);
+</script></body></html>
