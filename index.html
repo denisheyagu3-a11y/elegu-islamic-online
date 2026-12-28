@@ -3,30 +3,48 @@
 <title>Elegu Islamic</title>
 <style>
 *{box-sizing:border-box}body{font-family:Arial;margin:0;background:#f4f6f4;color:#222}
-.header{background:linear-gradient(135deg,#0b6b2f,#16a34a);color:white;padding:22px 16px 28px;text-align:center;border-radius:0 0 24px 24px}
-.header h2{margin:6px 0;font-size:26px}.header p{margin:3px;opacity:.95}
-.box{background:white;margin:14px;padding:16px;border-radius:18px;box-shadow:0 3px 12px rgba(0,0,0,.08)}
+.header{background:linear-gradient(135deg,#064e2b,#16a34a);color:white;padding:18px 16px 24px;text-align:center;border-radius:0 0 28px 28px;box-shadow:0 4px 14px rgba(0,0,0,.18)}
+.header h2{margin:6px 0;font-size:25px}.header p{margin:3px;opacity:.95}
+.box{background:white;margin:14px;padding:16px;border-radius:20px;box-shadow:0 3px 12px rgba(0,0,0,.08)}
 .box h3{margin-top:0;color:#0b6b2f}
 input,button,select{width:100%;padding:13px;margin:6px 0;font-size:16px;border:1px solid #d1d5db;border-radius:12px;background:white}
 button{background:#16a34a;color:white;border:0;font-weight:bold;border-radius:12px}
 .red{background:#c62828}.small{width:auto;padding:7px 12px;font-size:14px}
+.backBtn{width:auto;background:#e5e7eb;color:#14532d;padding:9px 16px;margin:0 0 12px}
+#sec-home{background:transparent;box-shadow:none;margin:0;padding:14px}
+.welcome{background:white;border-radius:20px;padding:16px;display:flex;gap:14px;align-items:center;box-shadow:0 3px 12px rgba(0,0,0,.08);margin-bottom:14px}
+.avatar{width:62px;height:62px;border-radius:50%;background:#16a34a;color:white;display:flex;align-items:center;justify-content:center;font-size:28px;font-weight:bold;flex-shrink:0}
+.welcome h3{margin:0;color:#111}.welcome p{margin:3px 0;color:#555}
+#homeGrid{display:grid;grid-template-columns:1fr 1fr;gap:14px}
+#homeGrid button{color:white;border:0;padding:18px 8px;font-size:16px;border-radius:20px;margin:0;min-height:112px;box-shadow:0 5px 12px rgba(0,0,0,.16)}
+#homeGrid .icon{display:block;font-size:36px;margin-bottom:8px}
+#homeGrid button:nth-child(8n+1){background:linear-gradient(135deg,#16a34a,#22c55e)}
+#homeGrid button:nth-child(8n+2){background:linear-gradient(135deg,#2563eb,#38bdf8)}
+#homeGrid button:nth-child(8n+3){background:linear-gradient(135deg,#f97316,#fbbf24)}
+#homeGrid button:nth-child(8n+4){background:linear-gradient(135deg,#7c3aed,#c084fc)}
+#homeGrid button:nth-child(8n+5){background:linear-gradient(135deg,#db2777,#fb7185)}
+#homeGrid button:nth-child(8n+6){background:linear-gradient(135deg,#0891b2,#2dd4bf)}
+#homeGrid button:nth-child(8n+7){background:linear-gradient(135deg,#65a30d,#a3e635)}
+#homeGrid button:nth-child(8n+8){background:linear-gradient(135deg,#475569,#94a3b8)}
 a.wa{display:block;background:#25D366;color:white;text-align:center;padding:12px;border-radius:12px;text-decoration:none;margin:6px 0;font-weight:bold}
 .item{background:#f0fdf4;border:1px solid #dcfce7;padding:11px;border-radius:12px;margin:7px 0}
 table{width:100%;border-collapse:collapse;font-size:14px}td,th{padding:8px;border:1px solid #999;text-align:left}
-img.logo{width:90px;height:90px;object-fit:contain;background:white;border-radius:50%;padding:5px}
+img.logo{width:86px;height:86px;object-fit:contain;background:white;border-radius:50%;padding:5px}
 img.photo{width:55px;height:55px;object-fit:cover;border-radius:50%;vertical-align:middle}
 img.gal{width:100%;border-radius:14px;margin:6px 0}
 .report{background:white;border:2px solid #333;padding:15px;border-radius:12px}
 #app{display:none}#newAdmissionBox{display:none}
-#sidebar{position:fixed;left:10px;right:10px;bottom:10px;background:white;color:#14532d;padding:8px;border-radius:20px;box-shadow:0 4px 18px rgba(0,0,0,.18);z-index:10;overflow-x:auto;white-space:nowrap}
-#sidebar button{display:inline-block;width:auto;background:#f0fdf4;color:#14532d;text-align:center;border:0;border-radius:16px;padding:11px 14px;margin:3px;font-size:14px}
-#main{padding-bottom:105px}.section{display:none}
+#sidebar{position:fixed;left:0;right:0;bottom:0;background:white;padding:7px 4px 10px;box-shadow:0 -3px 14px rgba(0,0,0,.14);z-index:10;display:flex}
+#sidebar button{flex:1;background:white;color:#14532d;border:0;border-radius:14px;padding:7px 2px;margin:0;font-size:12px}
+#sidebar .bicon{display:block;font-size:22px;margin-bottom:2px}
+#main{padding-bottom:92px}.section{display:none}
 .markRow{display:flex;gap:10px;align-items:center;background:white;border:1px solid #e5e7eb;padding:12px;border-radius:14px;margin:8px 0;box-shadow:0 1px 5px rgba(0,0,0,.05)}
 .markRow label{flex:1;font-weight:bold}.markRow input{width:92px;text-align:center;font-size:19px;font-weight:bold;margin:0;border:2px solid #bbf7d0}
 label{font-weight:bold;color:#374151}
 </style></head><body>
 <div class="header">
-<img id="logo" class="logo" style="display:none"><h2 id="schoolName">🕌 Elegu Islamic</h2>
+<img id="logo" class="logo" style="display:none"><h2 id="schoolName">🕌 Elegu Islamic Primary School</h2>
+<p id="schoolMottoTop">Knowledge • Faith • Excellence</p>
 <p id="schoolInfo"></p><p id="who">Login below</p></div>
 
 <div id="loginBox" class="box"><h3>🔐 Login</h3>
@@ -63,8 +81,21 @@ Optional: T-shirt 15,000, Sport wear 30,000, Sweater 30,000, Ream of papers 25,0
 <p>After school approves, login as Parents with this same phone number.</p></div>
 
 <div id="app">
-<div id="sidebar"><div id="nav"></div><button onclick="location.reload()">🚪 Logout</button></div>
+<div id="sidebar">
+<button onclick="showSection('home')"><span class="bicon">🏠</span>Home</button>
+<button onclick="goTab('fees')"><span class="bicon">💰</span>Fees</button>
+<button onclick="goTab('report')"><span class="bicon">🎓</span>Reports</button>
+<button onclick="goTab('chat')"><span class="bicon">💬</span>Messages</button>
+<button onclick="showSection('home')"><span class="bicon">☰</span>More</button>
+</div>
 <div id="main">
+
+<div id="sec-home" class="section">
+<div class="welcome"><div class="avatar" id="avatar">👤</div>
+<div><h3 id="welcomeName">Welcome</h3><p id="welcomeRole"></p><p id="welcomeDate"></p></div></div>
+<div id="homeGrid"></div>
+<button class="red" style="margin-top:14px" onclick="location.reload()">🚪 Logout</button>
+</div>
 
 <div id="sec-register" class="box section"><h3>📝 Register Learner (once)</h3>
 <input id="sname" placeholder="Learner name">
@@ -376,11 +407,15 @@ function fillOptionalAmount(){if(OPTIONAL[val("payPurpose")])payAmount.value=OPT
 function waNumber(phone){let p=(phone||"").replace(/[^0-9]/g,"");if(p.startsWith("0"))p="256"+p.slice(1);return p}
 let PASS={Admin:"1111",DOS:"2222",Headteacher:"3333","Head of Theology":"7777","Class Teacher":"4444","Theology Teacher":"8888",Parents:"5555",Bursar:"6666",Student:""};
 let TG={excellent:90,veryGood:80,good:70,acceptable:50},SCHOOL={},LOGO="";
-let myRole="",myName="",myClass="",myPhone="",STUDENTS={},MARKS={},PAYMENTS={};
+let myRole="",myName="",myClass="",myPhone="",STUDENTS={},MARKS={},PAYMENTS={},currentSection="home";
 const val=id=>document.getElementById(id).value.trim(),money=n=>Number(n||0).toLocaleString()+" UGX";
 CLASSES.forEach(c=>["sclass","eclass","aclass","nclass","ttClass","ttFilter","hwClass","lessonClass","analysisClass"].forEach(id=>document.getElementById(id).innerHTML+="<option>"+c+"</option>"));
 [...CLASSES,...THEOLOGY_CLASSES.slice(1)].forEach(c=>{document.getElementById("myClass").innerHTML+="<option>"+c+"</option>";chatClass.innerHTML+="<option>"+c+"</option>";staffClass.innerHTML+="<option>"+c+"</option>"});
 THEOLOGY_CLASSES.forEach(c=>["stheology","etheology","atheology","ntheology"].forEach(id=>document.getElementById(id).innerHTML+="<option>"+c+"</option>"));
+document.querySelectorAll(".section").forEach(s=>{
+ if(s.id=="sec-home")return;
+ let b=document.createElement("button");b.className="backBtn";b.innerText="⬅️ Back";b.onclick=goBack;
+ s.prepend(b)});
 function isTeacher(){return ["Class Teacher","Theology Teacher"].includes(myRole)}
 function isAdmin(){return myRole=="Admin"}
 function myThread(){return myPhone?myPhone:(myRole+"-"+myName)}
@@ -391,8 +426,17 @@ function myLearners(){
  if(["Parents","Student"].includes(myRole))return list.filter(([id,s])=>waNumber(s.phone)===myPhone);
  return list}
 function toggleNewAdmission(){newAdmissionBox.style.display=newAdmissionBox.style.display=="block"?"none":"block";previewNewAdmissionFees()}
-function showSection(name){document.querySelectorAll(".section").forEach(s=>s.style.display="none");
-document.getElementById("sec-"+name).style.display="block";window.scrollTo(0,0)}
+function showSection(name,push=true){
+ if(myRole&&name!="home"&&!TABS[myRole].some(t=>t[0]==name))name="home";
+ currentSection=name;
+ document.querySelectorAll(".section").forEach(s=>s.style.display="none");
+ document.getElementById("sec-"+name).style.display="block";window.scrollTo(0,0);
+ if(push)history.pushState({section:name},"","#"+name)}
+function goTab(name){
+ if(myRole&&TABS[myRole].some(t=>t[0]==name))showSection(name);
+ else showSection("home")}
+function goBack(){history.back()}
+window.onpopstate=function(e){showSection(e.state&&e.state.section?e.state.section:"home",false)};
 function previewFees(){feesPreview.innerText=section(val("sclass"))=="Nursery"&&val("sboarding")=="Boarding"?"No boarding for Nursery":money(calcFees(val("sclass"),val("slearnerType"),val("sboarding"),val("smeal")))}
 function previewEditFees(){editFeesPreview.innerText=section(val("eclass"))=="Nursery"&&val("eboarding")=="Boarding"?"No boarding for Nursery":money(calcFees(val("eclass"),val("elearnerType"),val("eboarding"),val("emeal")))}
 function previewAdmissionFees(){admissionFees.innerText=section(val("aclass"))=="Nursery"&&val("aboarding")=="Boarding"?"No boarding for Nursery":money(calcFees(val("aclass"),val("alearnerType"),val("aboarding"),val("ameal")))}
@@ -463,8 +507,14 @@ headThreadBox.style.display=myRole=="Headteacher"?"block":"none";
 headChatMsg.placeholder=myRole=="Headteacher"?"Write reply":"Write message to Headteacher";
 clockWho.innerText=myName+" ("+myRole+(myClass?" "+myClass:"")+")";
 who.innerText=myName+" ("+myRole+(myClass?" "+myClass:"")+")";
+welcomeName.innerText="Welcome, "+myName;
+welcomeRole.innerText=myRole+(myClass?" • "+myClass:"");
+welcomeDate.innerText=new Date().toDateString();
+avatar.innerText=myName.charAt(0).toUpperCase();
 loginBox.style.display="none";newAdmissionBox.style.display="none";feesStructureBox.style.display="none";app.style.display="block";
-nav.innerHTML=TABS[myRole].map(t=>'<button onclick="showSection(\''+t[0]+'\')">'+t[1]+"</button>").join("");
+homeGrid.innerHTML=TABS[myRole].map(t=>{
+ let parts=t[1].split(" "),icon=parts[0],label=parts.slice(1).join(" ");
+ return '<button onclick="showSection(\''+t[0]+'\')"><span class="icon">'+icon+"</span>"+label+"</button>"}).join("");
 if(!STAFF.includes(myRole))noticeForm.style.display="none";
 staffNoticesBox.style.display=STAFF.includes(myRole)?"block":"none";
 paymentSettings.style.display=["Admin","Bursar"].includes(myRole)?"block":"none";
@@ -473,7 +523,9 @@ passwordSettings.style.display=["Admin","Headteacher"].includes(myRole)?"block":
 bursarForm.style.display=["Admin","Bursar","Headteacher"].includes(myRole)?"block":"none";
 claimsBox.style.display=["Admin","Bursar","Headteacher"].includes(myRole)?"block":"none";
 defaultersBox.style.display=["Admin","Bursar","Headteacher","Class Teacher"].includes(myRole)?"block":"none";
-updateMarkClass();showSection(TABS[myRole][0][0]);load()}
+updateMarkClass();
+history.replaceState({section:"home"},"","#home");
+showSection("home",false);load()}
 function can(a){if(!myRole){alert("Login first");return false}if(!a.includes(myRole)){alert(myRole+" cannot do this");return false}return true}
 function resetPass(){if(can(["Headteacher","Admin"])&&val("newPass"))put("settings/passwords/"+encodeURIComponent(val("resetRole")),val("newPass"))}
 function fileData(id,cb){let f=document.getElementById(id).files[0];if(!f)return cb("");let r=new FileReader();r.onload=()=>cb(r.result);r.readAsDataURL(f)}
@@ -627,7 +679,8 @@ renderFeesStructure();
 if(document.activeElement&&!document.activeElement.id.startsWith("f"))fillFeesInputs();
 SCHOOL=st.school||{};LOGO=st.logo||"";
 if(SCHOOL.name)schoolName.innerText="🕌 "+SCHOOL.name;
-schoolInfo.innerText=[SCHOOL.motto,SCHOOL.address,SCHOOL.phone,SCHOOL.email].filter(Boolean).join(" | ");
+if(SCHOOL.motto)schoolMottoTop.innerText=SCHOOL.motto;
+schoolInfo.innerText=[SCHOOL.address,SCHOOL.phone,SCHOOL.email].filter(Boolean).join(" | ");
 theologyGrading.innerHTML="ممتاز "+TG.excellent+"+ | جيد جدا "+TG.veryGood+"+ | جيد "+TG.good+"+ | مقبول "+TG.acceptable+"+";
 if(LOGO){logo.src=LOGO;logo.style.display="inline-block"}
 let pr=st.prayer||{};
