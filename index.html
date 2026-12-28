@@ -12,7 +12,7 @@ button{background:#16a34a;color:white;border:0;font-weight:bold;border-radius:12
 .red{background:#c62828}.small{width:auto;padding:7px 12px;font-size:14px}
 a.wa{display:block;background:#25D366;color:white;text-align:center;padding:12px;border-radius:12px;text-decoration:none;margin:6px 0;font-weight:bold}
 .item{background:#f0fdf4;border:1px solid #dcfce7;padding:11px;border-radius:12px;margin:7px 0}
-table{width:100%;border-collapse:collapse}td,th{padding:8px;border:1px solid #999;text-align:left}
+table{width:100%;border-collapse:collapse;font-size:14px}td,th{padding:8px;border:1px solid #999;text-align:left}
 img.logo{width:90px;height:90px;object-fit:contain;background:white;border-radius:50%;padding:5px}
 img.photo{width:55px;height:55px;object-fit:cover;border-radius:50%;vertical-align:middle}
 img.gal{width:100%;border-radius:14px;margin:6px 0}
@@ -39,16 +39,11 @@ label{font-weight:bold;color:#374151}
 <p>Parents: use same phone number you gave school during registration/admission.</p>
 <hr><button onclick="toggleNewAdmission()">🎒 New Parent? Apply for Admission</button></div>
 
-<div id="feesStructureBox" class="box"><h3>💰 Fees Structure</h3>
-<table>
-<tr><th>Class</th><th>Day With Meal</th><th>Day Without Meal</th><th>Boarding</th></tr>
-<tr><td>Baby, Middle, Top</td><td>240,000</td><td>170,000</td><td>No Boarding</td></tr>
-<tr><td>P.1, P.2, P.3</td><td>255,000</td><td>185,000</td><td>335,000</td></tr>
-<tr><td>P.4, P.5, P.6, P.7</td><td>260,000</td><td>190,000</td><td>360,000</td></tr>
-</table>
+<div id="feesStructureBox" class="box"><h3>💰 Fees Structure - All Categories</h3>
+<div id="feesStructureTable"></div>
 <div class="item">
-<b>New learner:</b> Add admission 10,000. Uniform is included above.<br>
-<b>Continuing learner:</b> Uniform is removed: Nursery 45,000, P.1-P.3 50,000, P.4-P.7 55,000.<br><br>
+<b>New learner:</b> Uniform is included above. No registration fee.<br>
+<b>Continuing learner:</b> Uniform is removed above.<br><br>
 <b>Other Requirements:</b><br>1 hard and soft broom<br>2 rolls of toilet paper<br><br>
 <b>Optional:</b> T-shirt 15,000, Sport wear 30,000, Sweater 30,000, Ream of papers 25,000, Fasting fee 15,000
 </div></div>
@@ -296,6 +291,19 @@ Optional: T-shirt 15,000, Sport wear 30,000, Sweater 30,000, Ream of papers 25,0
 <button onclick="saveTheologyGrading()">Save Theology Grading</button><div id="theologyGrading"></div></div>
 
 <div id="sec-settings" class="box section"><h3>⚙️ Settings</h3>
+<div id="feesSettings"><h4>💰 Edit Fees Structure (Headteacher)</h4>
+<label>Nursery Day With Meal</label><input id="fNurseryMeal" type="number">
+<label>Nursery Day Without Meal</label><input id="fNurseryNoMeal" type="number">
+<label>P.1-P.3 Day With Meal</label><input id="fLowerMeal" type="number">
+<label>P.1-P.3 Day Without Meal</label><input id="fLowerNoMeal" type="number">
+<label>P.1-P.3 Boarding</label><input id="fLowerBoarding" type="number">
+<label>P.4-P.7 Day With Meal</label><input id="fUpperMeal" type="number">
+<label>P.4-P.7 Day Without Meal</label><input id="fUpperNoMeal" type="number">
+<label>P.4-P.7 Boarding</label><input id="fUpperBoarding" type="number">
+<label>Uniform Nursery</label><input id="fUniformNursery" type="number">
+<label>Uniform P.1-P.3</label><input id="fUniformLower" type="number">
+<label>Uniform P.4-P.7</label><input id="fUniformUpper" type="number">
+<button onclick="saveFeesStructure()">Save Fees Structure</button></div>
 <div id="paymentSettings"><h4>📱 Payment Numbers</h4>
 <input id="mtnNumber" placeholder="MTN MoMo number"><input id="mtnName" placeholder="MTN name">
 <input id="airtelNumber" placeholder="Airtel Money number"><input id="airtelName" placeholder="Airtel name">
@@ -327,6 +335,7 @@ Lower:["English Language","Mathematics","Literacy A (SCI)","Literacy B (SST)","R
 Upper:["English Language","Mathematics","Science","Social Studies","Religious Education"],
 Theology:["القرآن الكريم - Quran","الفقه - Fiqh","التربية الإسلامية - Islamic Education","اللغة العربية - Arabic Language","الخط والإملاء - Handwriting and Dictation"]};
 const UNEB_SUBJECTS=["English Language","Mathematics","Science","Social Studies"];
+let FEES={nurseryMeal:240000,nurseryNoMeal:170000,lowerMeal:255000,lowerNoMeal:185000,lowerBoarding:335000,upperMeal:260000,upperNoMeal:190000,upperBoarding:360000,uniformNursery:45000,uniformLower:50000,uniformUpper:55000};
 const TABS={
 Admin:[["register","📝 Register"],["admissions","✅ Admissions"],["edit","✏️ Edit"],["marks","📊 Marks"],["attendance","✅ Attendance"],["homework","📚 Homework"],["analysis","📈 Analysis"],["lessons","📝 Lessons"],["report","🎓 Reports"],["fees","💰 Fees"],["calendar","📅 Calendar"],["timetable","🕐 Timetable"],["staff","👥 Staff"],["clockin","⏰ Clock In"],["payroll","💵 Payroll"],["expenses","💸 Expenses"],["inventory","📦 Store"],["visitors","🏫 Visitors"],["discipline","⚠️ Discipline"],["permission","🤒 Permission"],["pickup","🚌 Pick-up"],["gallery","📸 Gallery"],["prayer","🕌 Prayer"],["birthdays","🎂 Birthdays"],["notices","📢 Notices"],["chat","💬 Messages"],["headchat","💬 Headteacher"],["theology","🕌 Theology"],["settings","⚙️ Settings"]],
 Headteacher:[["register","📝 Register"],["admissions","✅ Admissions"],["edit","✏️ Edit"],["attendance","✅ Attendance"],["homework","📚 Homework"],["analysis","📈 Analysis"],["lessons","📝 Lessons"],["report","🎓 Reports"],["fees","💰 Fees"],["calendar","📅 Calendar"],["timetable","🕐 Timetable"],["staff","👥 Staff"],["clockin","⏰ Clock In"],["expenses","💸 Expenses"],["visitors","🏫 Visitors"],["discipline","⚠️ Discipline"],["permission","🤒 Permission"],["pickup","🚌 Pick-up"],["gallery","📸 Gallery"],["prayer","🕌 Prayer"],["birthdays","🎂 Birthdays"],["notices","📢 Notices"],["chat","💬 Messages"],["headchat","💬 My Chats"],["theology","🕌 Theology"],["settings","⚙️ Settings"]],
@@ -339,14 +348,30 @@ Parents:[["admission","🎒 Admission"],["pay","💳 Pay"],["attendance","✅ At
 Student:[["attendance","✅ Attendance"],["homework","📚 Homework"],["report","🎓 Reports"],["fees","💰 Fees"],["calendar","📅 Calendar"],["timetable","🕐 Timetable"],["gallery","📸 Gallery"],["prayer","🕌 Prayer"],["birthdays","🎂 Birthdays"],["notices","📢 Notices"],["chat","💬 Messages"]]};
 function section(c){return ["Baby","Middle","Top"].includes(c)?"Nursery":["P.1","P.2","P.3"].includes(c)?"Lower":"Upper"}
 function calcFees(cls,learnerType,boarding,meal){
- let sec=section(cls),total=0,uniform=sec=="Nursery"?45000:sec=="Lower"?50000:55000;
- if(boarding=="Boarding"){if(sec=="Nursery")return 0;total=sec=="Lower"?335000:360000}
- else{if(sec=="Nursery")total=meal=="With Meal"?240000:170000;
- else if(sec=="Lower")total=meal=="With Meal"?255000:185000;
- else total=meal=="With Meal"?260000:190000}
+ let sec=section(cls),total=0;
+ let uniform=sec=="Nursery"?FEES.uniformNursery:sec=="Lower"?FEES.uniformLower:FEES.uniformUpper;
+ if(boarding=="Boarding"){if(sec=="Nursery")return 0;total=sec=="Lower"?FEES.lowerBoarding:FEES.upperBoarding}
+ else{if(sec=="Nursery")total=meal=="With Meal"?FEES.nurseryMeal:FEES.nurseryNoMeal;
+ else if(sec=="Lower")total=meal=="With Meal"?FEES.lowerMeal:FEES.lowerNoMeal;
+ else total=meal=="With Meal"?FEES.upperMeal:FEES.upperNoMeal}
  if(learnerType=="Continuing")total-=uniform;
- if(learnerType=="New")total+=10000;
  return total}
+function renderFeesStructure(){
+ let groups=[["Baby, Middle, Top","Baby"],["P.1, P.2, P.3","P.1"],["P.4, P.5, P.6, P.7","P.4"]];
+ let rows="";
+ groups.forEach(([label,cls])=>{
+  ["New","Continuing"].forEach(type=>{
+   let boarding=section(cls)=="Nursery"?"No Boarding":Number(calcFees(cls,type,"Boarding","")).toLocaleString();
+   rows+="<tr><td>"+label+"</td><td>"+type+"</td><td>"+Number(calcFees(cls,type,"Day","With Meal")).toLocaleString()+"</td><td>"+Number(calcFees(cls,type,"Day","Without Meal")).toLocaleString()+"</td><td>"+boarding+"</td></tr>"})});
+ feesStructureTable.innerHTML="<table><tr><th>Class</th><th>Category</th><th>Day With Meal</th><th>Day Without Meal</th><th>Boarding</th></tr>"+rows+"</table>"}
+function fillFeesInputs(){
+ fNurseryMeal.value=FEES.nurseryMeal;fNurseryNoMeal.value=FEES.nurseryNoMeal;
+ fLowerMeal.value=FEES.lowerMeal;fLowerNoMeal.value=FEES.lowerNoMeal;fLowerBoarding.value=FEES.lowerBoarding;
+ fUpperMeal.value=FEES.upperMeal;fUpperNoMeal.value=FEES.upperNoMeal;fUpperBoarding.value=FEES.upperBoarding;
+ fUniformNursery.value=FEES.uniformNursery;fUniformLower.value=FEES.uniformLower;fUniformUpper.value=FEES.uniformUpper}
+function saveFeesStructure(){
+ if(!can(["Headteacher","Admin"]))return;
+ put("settings/feesStructure",{nurseryMeal:+val("fNurseryMeal"),nurseryNoMeal:+val("fNurseryNoMeal"),lowerMeal:+val("fLowerMeal"),lowerNoMeal:+val("fLowerNoMeal"),lowerBoarding:+val("fLowerBoarding"),upperMeal:+val("fUpperMeal"),upperNoMeal:+val("fUpperNoMeal"),upperBoarding:+val("fUpperBoarding"),uniformNursery:+val("fUniformNursery"),uniformLower:+val("fUniformLower"),uniformUpper:+val("fUniformUpper")})}
 function fillOptionalAmount(){if(OPTIONAL[val("payPurpose")])payAmount.value=OPTIONAL[val("payPurpose")]}
 function waNumber(phone){let p=(phone||"").replace(/[^0-9]/g,"");if(p.startsWith("0"))p="256"+p.slice(1);return p}
 let PASS={Admin:"1111",DOS:"2222",Headteacher:"3333","Head of Theology":"7777","Class Teacher":"4444","Theology Teacher":"8888",Parents:"5555",Bursar:"6666",Student:""};
@@ -427,6 +452,7 @@ staffForm.style.display=isAdmin()?"block":"none";
 expenseForm.style.display=isAdmin()?"block":"none";
 galleryForm.style.display=isAdmin()?"block":"none";
 prayerForm.style.display=isAdmin()?"block":"none";
+feesSettings.style.display=["Headteacher","Admin"].includes(myRole)?"block":"none";
 attendanceForm.style.display=STAFF.includes(myRole)?"block":"none";
 homeworkForm.style.display=STAFF.includes(myRole)?"block":"none";
 lessonForm.style.display=STAFF.includes(myRole)?"block":"none";
@@ -596,6 +622,9 @@ function downloadWord(){
 async function load(){let st=await get("settings");
 if(st.passwords)Object.entries(st.passwords).forEach(([k,v])=>PASS[decodeURIComponent(k)]=v);
 if(st.theologyGrading)TG=st.theologyGrading;
+if(st.feesStructure)FEES={...FEES,...st.feesStructure};
+renderFeesStructure();
+if(document.activeElement&&!document.activeElement.id.startsWith("f"))fillFeesInputs();
 SCHOOL=st.school||{};LOGO=st.logo||"";
 if(SCHOOL.name)schoolName.innerText="🕌 "+SCHOOL.name;
 schoolInfo.innerText=[SCHOOL.motto,SCHOOL.address,SCHOOL.phone,SCHOOL.email].filter(Boolean).join(" | ");
@@ -700,5 +729,6 @@ if(myRole=="Headteacher"){
 }else if(myRole){
  headChatList.innerHTML=hc.filter(x=>x.thread==myThread()).map(x=>'<div class="item"><b>'+x.name+" ("+x.role+"):</b> "+x.text+"<br><small>"+(x.time||"")+"</small></div>").join("")||"No messages yet. Write to Headteacher below.";
 }}
+renderFeesStructure();fillFeesInputs();
 updateMarkClass();load();setInterval(load,4000);
 </script></body></html>
