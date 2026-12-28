@@ -16,6 +16,8 @@ button{background:#16a34a;color:white;border:0;font-weight:bold;border-radius:12
 .avatar{width:62px;height:62px;border-radius:50%;background:#16a34a;color:white;display:flex;align-items:center;justify-content:center;font-size:28px;font-weight:bold;flex-shrink:0;overflow:hidden}
 .avatar img{width:100%;height:100%;object-fit:contain;background:white}
 .welcome h3{margin:0;color:#111}.welcome p{margin:3px 0;color:#555}
+.searchBox{background:white;border-radius:20px;padding:14px;box-shadow:0 3px 12px rgba(0,0,0,.08);margin-bottom:14px}
+.searchBox input{border:2px solid #16a34a;font-size:18px}
 #homeGrid{display:grid;grid-template-columns:1fr 1fr;gap:14px}
 #homeGrid button{color:white;border:0;padding:18px 8px;font-size:16px;border-radius:20px;margin:0;min-height:112px;box-shadow:0 5px 12px rgba(0,0,0,.16)}
 #homeGrid .icon{display:block;font-size:36px;margin-bottom:8px}
@@ -52,7 +54,7 @@ img.gal{width:100%;border-radius:14px;margin:6px 0}
 #sidebar button{flex:1;background:white;color:#14532d;border:0;border-radius:14px;padding:7px 2px;margin:0;font-size:12px}
 #sidebar .bicon{display:block;font-size:22px;margin-bottom:2px}
 #main{padding-bottom:92px}.section{display:none}
-.markRow{display:flex;gap:10px;align-items:center;background:white;border:1px solid #e5e7eb;padding:12px;border-radius:14px;margin:8px 0;box-shadow:0 1px 5px rgba(0,0,0,.05)}
+.markRow{display:flex;gap:10px;align-items:center;background:white;border:1px solid #e5e7eb;padding:12px;border-radius:14px;margin:8px 0}
 .markRow label{flex:1;font-weight:bold}.markRow input{width:92px;text-align:center;font-size:19px;font-weight:bold;margin:0;border:2px solid #bbf7d0}
 label{font-weight:bold;color:#374151}
 canvas{width:100%;background:white;border:1px solid #e5e7eb;border-radius:14px}
@@ -107,16 +109,21 @@ Optional: T-shirt 15,000, Sport wear 30,000, Sweater 30,000, Ream of papers 25,0
 <div id="app">
 <div id="sidebar">
 <button onclick="showSection('home')"><span class="bicon">🏠</span>Home</button>
+<button onclick="goSearch()"><span class="bicon">🔍</span>Search</button>
 <button onclick="goTab('fees')"><span class="bicon">💰</span>Fees</button>
 <button onclick="goTab('report')"><span class="bicon">🎓</span>Reports</button>
 <button onclick="goTab('chat')"><span class="bicon">💬</span>Messages</button>
-<button onclick="showSection('home')"><span class="bicon">☰</span>More</button>
 </div>
 <div id="main">
 
 <div id="sec-home" class="section">
 <div class="welcome"><div class="avatar" id="avatar">👤</div>
 <div><h3 id="welcomeName">Welcome</h3><p id="welcomeRole"></p><p id="welcomeDate"></p></div></div>
+<div class="searchBox"><h3 style="margin:0;color:#0b6b2f">🔍 Search</h3>
+<input id="globalSearch" placeholder="Search learner, parent, phone, class, staff, fees, marks..." oninput="searchAll()">
+<button onclick="searchAll()">🔍 Search</button>
+<button class="red" onclick="clearSearch()">Clear Search</button>
+<div id="searchResults"></div></div>
 <div id="homeGrid"></div>
 <div class="box" style="margin:14px 0"><h3>⬇️ Downloads</h3>
 <button onclick="downloadLearners()">Download Learners List</button>
@@ -127,6 +134,7 @@ Optional: T-shirt 15,000, Sport wear 30,000, Sweater 30,000, Ream of papers 25,0
 </div>
 
 <div id="sec-enrollment" class="box section"><h3>📊 Pupils Enrollment - DOS Dashboard</h3>
+<input id="searchEnrollment" placeholder="🔍 Search class e.g. P.4" oninput="searchSection('enrollment',this.value)">
 <div id="enrollmentCards" class="cards"></div>
 <h4>By Section</h4><div id="enrollmentSections"></div>
 <h4>By Secular Class</h4><div id="enrollmentClasses"></div>
@@ -135,6 +143,7 @@ Optional: T-shirt 15,000, Sport wear 30,000, Sweater 30,000, Ream of papers 25,0
 <button onclick="downloadEnrollment()">⬇️ Download Enrollment</button></div>
 
 <div id="sec-staffenroll" class="box section"><h3>👥 Staff Enrollment</h3>
+<input placeholder="🔍 Search staff name / role" oninput="filterItems('staffEnrollList',this.value)">
 <div id="staffEnrollCards" class="cards"></div>
 <h4>By Role</h4><div id="staffEnrollRoles"></div>
 <div id="staffEnrollForm">
@@ -154,6 +163,7 @@ Optional: T-shirt 15,000, Sport wear 30,000, Sweater 30,000, Ream of papers 25,0
 
 <div id="sec-cleared" class="box section"><h3>✅ Cleared / ⚠️ Defaulters Per Class</h3>
 <label>Select Class</label><select id="cdClass" onchange="renderClearedDefaulters()"></select>
+<input placeholder="🔍 Search learner in cleared/defaulters" oninput="filterItems('clearedList',this.value);filterItems('defaultersClassList',this.value)">
 <div id="cdCards" class="cards"></div>
 <h4>✅ Cleared Learners</h4>
 <button onclick="downloadCleared()">⬇️ Download Cleared List (Word)</button>
@@ -176,6 +186,7 @@ Optional: T-shirt 15,000, Sport wear 30,000, Sweater 30,000, Ream of papers 25,0
 <button onclick="window.print()">Print Chart</button></div>
 
 <div id="sec-register" class="box section"><h3>📝 Register Learner (once)</h3>
+<input placeholder="🔍 Search registered learner" oninput="filterItems('students',this.value)">
 <p>Register once. Learner will appear in enrollment, marks, fees, attendance, reports and class list automatically.</p>
 <input id="sname" placeholder="Learner name">
 <select id="sgender"><option>Boy</option><option>Girl</option></select>
@@ -198,6 +209,7 @@ Optional: T-shirt 15,000, Sport wear 30,000, Sweater 30,000, Ream of papers 25,0
 
 <div id="sec-classlist" class="box section"><h3>👥 Class List with Photos</h3>
 <label>Class</label><select id="clClass" onchange="renderClassList()"></select>
+<input placeholder="🔍 Search learner in class list" oninput="filterItems('classList',this.value)">
 <button onclick="downloadClassList()">⬇️ Download Class List (Word with Photos)</button>
 <button onclick="printClassList()">Print Class List</button>
 <div id="classList"></div></div>
@@ -215,7 +227,9 @@ Optional: T-shirt 15,000, Sport wear 30,000, Sweater 30,000, Ream of papers 25,0
 <input id="aparent" placeholder="Parent name"><input id="aphone" placeholder="Parent phone">
 <button onclick="submitAdmission()">Submit Admission</button></div>
 
-<div id="sec-admissions" class="box section"><h3>✅ Admissions to Approve</h3><div id="admissionsList"></div></div>
+<div id="sec-admissions" class="box section"><h3>✅ Admissions to Approve</h3>
+<input placeholder="🔍 Search admission" oninput="filterItems('admissionsList',this.value)">
+<div id="admissionsList"></div></div>
 
 <div id="sec-pay" class="box section"><h3>💳 Pay Fees / Uniform / Optional</h3>
 <div id="paymentInfo" class="item">Payment numbers not added yet</div>
@@ -229,6 +243,7 @@ Optional: T-shirt 15,000, Sport wear 30,000, Sweater 30,000, Ream of papers 25,0
 <button onclick="submitPaymentClaim()">I Have Paid - Submit</button></div>
 
 <div id="sec-edit" class="box section"><h3>✏️ Edit / Delete Learner</h3>
+<input placeholder="🔍 Search learner name, then select below" oninput="searchEditLearner(this.value)">
 <select id="editStudent" onchange="fillEdit()"></select>
 <input id="ename">
 <select id="egender"><option>Boy</option><option>Girl</option></select>
@@ -250,11 +265,13 @@ Optional: T-shirt 15,000, Sport wear 30,000, Sweater 30,000, Ream of papers 25,0
 <select id="term" onchange="renderMarkLearners()"><option>Term One</option><option>Term Two</option><option>Term Three</option></select>
 <label>Subject</label><select id="markSubject" onchange="renderMarkLearners()"></select>
 <input id="initial" placeholder="Teacher Initial">
+<input placeholder="🔍 Search learner for marks" oninput="filterItems('marksInputs',this.value)">
 <div id="marksInputs"></div>
 <button onclick="saveAllMarks()">💾 Save All Marks</button>
 <div id="marksList"></div></div>
 
 <div id="sec-report" class="box section"><h3>🎓 Report Card</h3>
+<input placeholder="🔍 Search learner for report" oninput="searchSelectLearner('reportStudent',this.value)">
 <select id="reportType"><option>Secular</option><option>Theology</option></select>
 <select id="reportStudent"></select>
 <button onclick="showReport()">View Report Card</button>
@@ -262,6 +279,7 @@ Optional: T-shirt 15,000, Sport wear 30,000, Sweater 30,000, Ream of papers 25,0
 <button onclick="window.print()">Print / Save PDF</button><div id="report"></div></div>
 
 <div id="sec-fees" class="box section"><h3>💰 Fees</h3>
+<input placeholder="🔍 Search learner / parent / phone in fees" oninput="filterItems('feesList',this.value);filterItems('defaultersList',this.value)">
 <div id="defaultersBox"><h4>⚠️ Fees Defaulters</h4><div id="defaultersList"></div></div>
 <div id="claimsBox"><h4>Payments to Confirm</h4><div id="claimsList"></div></div>
 <div id="bursarForm"><select id="feeStudent"></select>
@@ -272,6 +290,7 @@ Optional: T-shirt 15,000, Sport wear 30,000, Sweater 30,000, Ream of papers 25,0
 <div id="feesList"></div></div>
 
 <div id="sec-attendance" class="box section"><h3>✅ Attendance</h3>
+<input placeholder="🔍 Search attendance" oninput="filterItems('attendanceList',this.value)">
 <div id="attendanceForm"><select id="attStudent"></select>
 <label>Date</label><input id="attDate" type="date">
 <select id="attStatus"><option>Present</option><option>Absent</option><option>Late</option><option>Sick</option></select>
@@ -279,6 +298,7 @@ Optional: T-shirt 15,000, Sport wear 30,000, Sweater 30,000, Ream of papers 25,0
 <div id="attendanceList"></div></div>
 
 <div id="sec-homework" class="box section"><h3>📚 Homework</h3>
+<input placeholder="🔍 Search homework" oninput="filterItems('homeworkList',this.value)">
 <div id="homeworkForm"><label>Class</label><select id="hwClass"></select>
 <input id="hwSubject" placeholder="Subject"><input id="hwText" placeholder="Homework">
 <label>Due Date</label><input id="hwDue" type="date">
@@ -288,9 +308,11 @@ Optional: T-shirt 15,000, Sport wear 30,000, Sweater 30,000, Ream of papers 25,0
 <div id="sec-analysis" class="box section"><h3>📈 Results Analysis</h3>
 <label>Class</label><select id="analysisClass" onchange="load()"></select>
 <select id="analysisExam" onchange="load()"><option>Beginning of Term</option><option>Mid Term</option><option>End of Term</option></select>
+<input placeholder="🔍 Search learner in analysis" oninput="filterItems('analysisList',this.value)">
 <div id="analysisList"></div></div>
 
 <div id="sec-lessons" class="box section"><h3>📝 Lesson / Scheme</h3>
+<input placeholder="🔍 Search lesson" oninput="filterItems('lessonList',this.value)">
 <div id="lessonForm"><label>Class</label><select id="lessonClass"></select>
 <input id="lessonSubject" placeholder="Subject"><input id="lessonTitle" placeholder="Topic / Title">
 <input id="lessonText" placeholder="Notes / Scheme details">
@@ -298,6 +320,7 @@ Optional: T-shirt 15,000, Sport wear 30,000, Sweater 30,000, Ream of papers 25,0
 <div id="lessonList"></div></div>
 
 <div id="sec-pickup" class="box section"><h3>🚌 Transport / Pick-up Person</h3>
+<input placeholder="🔍 Search pick-up" oninput="filterItems('pickupList',this.value)">
 <div id="pickupForm"><select id="pickupStudent"></select>
 <input id="pickupName" placeholder="Pick-up person name">
 <input id="pickupPhone" placeholder="Pick-up phone">
@@ -306,6 +329,7 @@ Optional: T-shirt 15,000, Sport wear 30,000, Sweater 30,000, Ream of papers 25,0
 <div id="pickupList"></div></div>
 
 <div id="sec-permission" class="box section"><h3>🤒 Sick / Permission Request</h3>
+<input placeholder="🔍 Search permission" oninput="filterItems('permissionList',this.value)">
 <div id="permissionForm"><select id="permStudent"></select>
 <label>Date</label><input id="permDate" type="date">
 <input id="permReason" placeholder="Reason">
@@ -313,6 +337,7 @@ Optional: T-shirt 15,000, Sport wear 30,000, Sweater 30,000, Ream of papers 25,0
 <div id="permissionList"></div></div>
 
 <div id="sec-payroll" class="box section"><h3>👥 Staff Salary / Payroll (Admin Only)</h3>
+<input placeholder="🔍 Search payroll" oninput="filterItems('payrollList',this.value)">
 <input id="payrollName" placeholder="Staff name"><input id="payrollMonth" placeholder="Month e.g. January">
 <input id="payrollAmount" type="number" placeholder="Salary amount">
 <select id="payrollStatus"><option>Paid</option><option>Not Paid</option><option>Part Paid</option></select>
@@ -320,23 +345,27 @@ Optional: T-shirt 15,000, Sport wear 30,000, Sweater 30,000, Ream of papers 25,0
 <p><b>Total:</b> <span id="payrollTotal"></span></p><div id="payrollList"></div></div>
 
 <div id="sec-inventory" class="box section"><h3>📦 Store / Inventory</h3>
+<input placeholder="🔍 Search store item" oninput="filterItems('inventoryList',this.value)">
 <input id="invItem" placeholder="Item e.g. Exercise books, Maize flour">
 <input id="invQty" type="number" placeholder="Quantity">
 <select id="invCategory"><option>Books</option><option>Uniform</option><option>Food</option><option>Stationery</option><option>Other</option></select>
 <button onclick="addInventory()">Add Item</button><div id="inventoryList"></div></div>
 
 <div id="sec-visitors" class="box section"><h3>🏫 Visitors Book</h3>
+<input placeholder="🔍 Search visitor" oninput="filterItems('visitorList',this.value)">
 <input id="visName" placeholder="Visitor name"><input id="visPhone" placeholder="Phone">
 <input id="visPurpose" placeholder="Purpose of visit">
 <button onclick="addVisitor()">Add Visitor</button><div id="visitorList"></div></div>
 
 <div id="sec-discipline" class="box section"><h3>⚠️ Discipline Records</h3>
+<input placeholder="🔍 Search discipline" oninput="filterItems('disciplineList',this.value)">
 <div id="disciplineForm"><select id="discStudent"></select>
 <input id="discIssue" placeholder="Issue"><input id="discAction" placeholder="Action taken">
 <button onclick="addDiscipline()">Save Record</button></div>
 <div id="disciplineList"></div></div>
 
 <div id="sec-gallery" class="box section"><h3>📸 School Gallery</h3>
+<input placeholder="🔍 Search gallery caption" oninput="filterItems('galleryList',this.value)">
 <div id="galleryForm"><input id="galCaption" placeholder="Caption">
 <input id="galFile" type="file" accept="image/*">
 <button onclick="addGallery()">Upload Photo (Admin)</button></div>
@@ -350,9 +379,12 @@ Optional: T-shirt 15,000, Sport wear 30,000, Sweater 30,000, Ream of papers 25,0
 <input id="pNote" placeholder="Islamic reminder">
 <button onclick="savePrayer()">Save Prayer Times (Admin)</button></div></div>
 
-<div id="sec-birthdays" class="box section"><h3>🎂 Birthdays</h3><div id="birthdayList"></div></div>
+<div id="sec-birthdays" class="box section"><h3>🎂 Birthdays</h3>
+<input placeholder="🔍 Search birthday" oninput="filterItems('birthdayList',this.value)">
+<div id="birthdayList"></div></div>
 
 <div id="sec-calendar" class="box section"><h3>📅 School Calendar / Events</h3>
+<input placeholder="🔍 Search event" oninput="filterItems('calendarList',this.value)">
 <div id="calendarForm"><label>Date</label><input id="calDate" type="date">
 <input id="calTitle" placeholder="Event title e.g. Opening Day">
 <input id="calDesc" placeholder="Description">
@@ -361,6 +393,7 @@ Optional: T-shirt 15,000, Sport wear 30,000, Sweater 30,000, Ream of papers 25,0
 
 <div id="sec-timetable" class="box section"><h3>🕐 Timetable</h3>
 <label>Class</label><select id="ttFilter" onchange="load()"></select>
+<input placeholder="🔍 Search timetable subject / teacher" oninput="filterItems('timetableList',this.value)">
 <div id="timetableForm"><label>Class</label><select id="ttClass"></select>
 <select id="ttDay"><option>Monday</option><option>Tuesday</option><option>Wednesday</option><option>Thursday</option><option>Friday</option><option>Saturday</option><option>Sunday</option></select>
 <input id="ttTime" placeholder="Time e.g. 8:00 - 8:40">
@@ -370,6 +403,7 @@ Optional: T-shirt 15,000, Sport wear 30,000, Sweater 30,000, Ream of papers 25,0
 <div id="timetableList"></div></div>
 
 <div id="sec-staff" class="box section"><h3>👥 Staff List</h3>
+<input placeholder="🔍 Search staff" oninput="filterItems('staffList',this.value)">
 <div id="staffForm"><input id="staffName" placeholder="Staff name">
 <select id="staffRole"><option>Headteacher</option><option>DOS</option><option>Head of Theology</option><option>Class Teacher</option><option>Theology Teacher</option><option>Bursar</option><option>Admin</option><option>Other Staff</option></select>
 <select id="staffClass"></select>
@@ -378,12 +412,14 @@ Optional: T-shirt 15,000, Sport wear 30,000, Sweater 30,000, Ream of papers 25,0
 <div id="staffList"></div></div>
 
 <div id="sec-clockin" class="box section"><h3>⏰ Staff Clock In / Out</h3>
+<input placeholder="🔍 Search clock record" oninput="filterItems('clockList',this.value)">
 <p id="clockWho"></p>
 <button onclick="clockInOut('Clock In')">✅ Clock In</button>
 <button class="red" onclick="clockInOut('Clock Out')">🚪 Clock Out</button>
 <h4>Records</h4><div id="clockList"></div></div>
 
 <div id="sec-expenses" class="box section"><h3>💸 Expenses</h3>
+<input placeholder="🔍 Search expense" oninput="filterItems('expenseList',this.value)">
 <div id="expenseForm"><label>Date</label><input id="expDate" type="date">
 <input id="expItem" placeholder="Item e.g. Chalk, Food, Transport">
 <select id="expCategory"><option>Food</option><option>Stationery</option><option>Transport</option><option>Utilities</option><option>Repairs</option><option>Salary</option><option>Other</option></select>
@@ -393,6 +429,7 @@ Optional: T-shirt 15,000, Sport wear 30,000, Sweater 30,000, Ream of papers 25,0
 <div id="expenseList"></div></div>
 
 <div id="sec-notices" class="box section"><h3>📢 Notices</h3>
+<input placeholder="🔍 Search notice" oninput="filterItems('generalNotices',this.value);filterItems('staffNotices',this.value)">
 <h4>General Notices</h4><div id="generalNotices"></div>
 <div id="staffNoticesBox"><h4>Staff Only Notices</h4><div id="staffNotices"></div></div>
 <div id="noticeForm"><select id="noticeAudience"><option>General</option><option>Staff Only</option></select>
@@ -400,12 +437,14 @@ Optional: T-shirt 15,000, Sport wear 30,000, Sweater 30,000, Ream of papers 25,0
 
 <div id="sec-chat" class="box section"><h3>💬 Parent - Class Teacher Messages</h3>
 <label>Class</label><select id="chatClass" onchange="load()"></select>
+<input placeholder="🔍 Search message" oninput="filterItems('chat',this.value)">
 <div id="chat"></div><input id="chatMsg" placeholder="Write message">
 <button onclick="postChat()">Send Message</button></div>
 
 <div id="sec-headchat" class="box section"><h3>💬 Chat with Headteacher</h3>
 <div id="headThreadBox"><label>Select person to reply</label>
 <select id="headThread" onchange="load()"></select></div>
+<input placeholder="🔍 Search headteacher message" oninput="filterItems('headChatList',this.value)">
 <div id="headChatList"></div>
 <input id="headChatMsg" placeholder="Write message to Headteacher">
 <button onclick="postHeadChat()">Send Message</button></div>
@@ -508,6 +547,7 @@ let PASS={Admin:"1111",DOS:"2222",Headteacher:"3333","Head of Theology":"7777","
 let TG={excellent:90,veryGood:80,good:70,acceptable:50},SCHOOL={},LOGO="",EXPENSES={},STAFFLIST={};
 try{SCHOOL=JSON.parse(localStorage.getItem("eleguSchool")||"{}");LOGO=localStorage.getItem("eleguLogo")||""}catch(e){}
 let myRole="",myName="",myClass="",myPhone="",STUDENTS={},MARKS={},PAYMENTS={},currentSection="home";
+let SEARCH_NOTICES=[],SEARCH_HOMEWORK=[],SEARCH_EVENTS=[];
 const val=id=>document.getElementById(id).value.trim(),money=n=>Number(n||0).toLocaleString()+" UGX";
 CLASSES.forEach(c=>["sclass","eclass","aclass","nclass","ttClass","ttFilter","hwClass","lessonClass","analysisClass","cdClass"].forEach(id=>document.getElementById(id).innerHTML+="<option>"+c+"</option>"));
 [...CLASSES,...THEOLOGY_CLASSES.slice(1)].forEach(c=>{document.getElementById("myClass").innerHTML+="<option>"+c+"</option>";chatClass.innerHTML+="<option>"+c+"</option>";staffClass.innerHTML+="<option>"+c+"</option>";seClass.innerHTML+="<option>"+c+"</option>";clClass.innerHTML+="<option>"+c+"</option>"});
@@ -522,6 +562,59 @@ document.querySelectorAll(".section").forEach(s=>{
 function setIfNotFocused(id,value){
  let el=document.getElementById(id);
  if(el&&document.activeElement!==el)el.value=value||""}
+function filterItems(containerId,q){
+ q=(q||"").toLowerCase();
+ let box=document.getElementById(containerId);if(!box)return;
+ box.querySelectorAll(".item,.markRow").forEach(x=>{
+  x.style.display=x.innerText.toLowerCase().includes(q)?"":"none"})}
+function searchSection(name,q){
+ let box=document.getElementById("sec-"+name);if(!box)return;
+ q=(q||"").toLowerCase();
+ box.querySelectorAll("tr").forEach((r,i)=>{
+  if(i==0)return;
+  r.style.display=r.innerText.toLowerCase().includes(q)?"":"none"})}
+function searchSelectLearner(selectId,q){
+ q=(q||"").toLowerCase();
+ let sel=document.getElementById(selectId);
+ for(let o of sel.options){
+  if(o.text.toLowerCase().includes(q)){sel.value=o.value;break}}}
+function searchEditLearner(q){searchSelectLearner("editStudent",q);fillEdit()}
+function goSearch(){showSection("home");setTimeout(()=>globalSearch.focus(),100)}
+function clearSearch(){globalSearch.value="";searchResults.innerHTML=""}
+function searchAll(){
+ let q=val("globalSearch").toLowerCase();
+ if(!q){searchResults.innerHTML="";return}
+ let html="";
+ if(myRole&&TABS[myRole]){
+  let menus=TABS[myRole].filter(t=>t[1].toLowerCase().includes(q)||t[0].includes(q));
+  if(menus.length)html+="<h4>Menu</h4>"+menus.map(t=>'<button onclick="showSection(\''+t[0]+'\')">'+t[1]+"</button>").join("")}
+ let learners=myLearners().filter(([id,s])=>
+  [s.name,s.class,s.theologyClass,s.parent,s.phone,s.gender,s.learnerType,s.boarding].join(" ").toLowerCase().includes(q));
+ if(learners.length)html+="<h4>Learners ("+learners.length+")</h4>"+
+  learners.slice(0,30).map(([id,s])=>{
+   let paid=paidFor(id),bal=(s.feesTotal||0)-paid;
+   return '<div class="item"><b>'+s.name+"</b> "+(s.gender||"")+"<br>Class: "+s.class+" | Theology: "+(s.theologyClass||"None")+
+   "<br>Parent: "+(s.parent||"")+" "+(s.phone||"")+
+   (isTeacher()?"":"<br>Fees: "+money(s.feesTotal)+" Paid: "+money(paid)+" Balance: <b>"+money(bal)+"</b>")+
+   '<br><button class="small" onclick="openLearnerReport(\''+id+'\')">🎓 Report</button> '+
+   '<button class="small" onclick="showSection(\'fees\')">💰 Fees</button> '+
+   '<button class="small" onclick="openLearnerEdit(\''+id+'\')">✏️ Edit</button></div>'}).join("");
+ let staff=Object.values(STAFFLIST).filter(x=>[x.name,x.role,x.class,x.phone,x.gender].join(" ").toLowerCase().includes(q));
+ if(staff.length)html+="<h4>Staff ("+staff.length+")</h4>"+
+  staff.map(x=>'<div class="item"><b>'+x.name+"</b><br>"+x.role+" "+(x.class||"")+"<br>"+(x.phone||"")+"</div>").join("");
+ let notices=SEARCH_NOTICES.filter(x=>[x.name,x.role,x.text,x.audience].join(" ").toLowerCase().includes(q));
+ if(notices.length)html+="<h4>Notices</h4>"+notices.slice(0,10).map(x=>'<div class="item"><b>'+x.name+":</b> "+x.text+"</div>").join("");
+ let hw=SEARCH_HOMEWORK.filter(x=>[x.class,x.subject,x.text,x.by].join(" ").toLowerCase().includes(q));
+ if(hw.length)html+="<h4>Homework</h4>"+hw.slice(0,10).map(x=>'<div class="item"><b>'+x.class+" "+x.subject+"</b><br>"+x.text+"</div>").join("");
+ let ev=SEARCH_EVENTS.filter(x=>[x.date,x.title,x.desc].join(" ").toLowerCase().includes(q));
+ if(ev.length)html+="<h4>Events</h4>"+ev.slice(0,10).map(x=>'<div class="item">📅 <b>'+x.date+" "+x.title+"</b><br>"+(x.desc||"")+"</div>").join("");
+ searchResults.innerHTML=html||'<div class="item">No result found for "'+val("globalSearch")+'"</div>'}
+function openLearnerReport(id){
+ if(!TABS[myRole].some(t=>t[0]=="report"))return alert("No report access");
+ showSection("report");reportStudent.value=id;showReport()}
+function openLearnerEdit(id){
+ if(!TABS[myRole].some(t=>t[0]=="edit"))return alert("No edit access");
+ showSection("edit");editStudent.value=id;fillEdit()}
 function renderGeneralInfo(payment,bank,prayer){
  let p=payment||{},b=bank||{},pr=prayer||{};
  generalInfo.innerHTML=
@@ -601,9 +694,11 @@ function renderStaffEnrollment(){
  staffEnrollRoles.innerHTML="<table><tr><th>Role</th><th>Total</th></tr>"+
  roles.map(r=>"<tr><td>"+r+"</td><td><b>"+all.filter(s=>s.role==r).length+"</b></td></tr>").join("")+"</table>";
  staffEnrollList.innerHTML=Object.entries(STAFFLIST).map(([id,x])=>'<div class="item"><b>'+x.name+"</b><br>"+x.role+" "+(x.class||"")+" "+(x.gender||"")+"<br>"+(x.phone||"")+(isAdmin()?'<br><button class="red small" onclick="deleteItem(\'staffList\',\''+id+'\')">Delete</button>':"")+"</div>").join("")||"No staff enrolled yet"}
-function addStaffEnroll(){
+async function addStaffEnroll(){
  if(!can(["Admin","Headteacher","DOS"]))return;
- send("staffList",{name:val("seName"),gender:val("seGender"),role:val("seRole"),class:val("seClass"),phone:val("sePhone")})}
+ if(!val("seName"))return alert("Enter staff name");
+ let ok=await send("staffList",{name:val("seName"),gender:val("seGender"),role:val("seRole"),class:val("seClass"),phone:val("sePhone")});
+ if(ok)alert("Staff saved: "+val("seName"))}
 function downloadStaff(){
  let rows=[["Name","Gender","Role","Class","Phone"]];
  Object.values(STAFFLIST).forEach(s=>rows.push([s.name,s.gender||"",s.role,s.class||"",s.phone||""]));
@@ -755,7 +850,7 @@ function isTeacher(){return ["Class Teacher","Theology Teacher"].includes(myRole
 function isAdmin(){return myRole=="Admin"}
 function myThread(){return myPhone?myPhone:(myRole+"-"+myName)}
 function myLearners(){
- let list=Object.entries(STUDENTS);
+ let list=Object.entries(STUDENTS).filter(([id,s])=>s&&s.name);
  if(myRole=="Class Teacher")return list.filter(([id,s])=>s.class===myClass);
  if(myRole=="Theology Teacher")return list.filter(([id,s])=>s.theologyClass===myClass);
  if(["Parents","Student"].includes(myRole))return list.filter(([id,s])=>waNumber(s.phone)===myPhone);
@@ -778,18 +873,34 @@ function previewFees(){feesPreview.innerText=section(val("sclass"))=="Nursery"&&
 function previewEditFees(){editFeesPreview.innerText=section(val("eclass"))=="Nursery"&&val("eboarding")=="Boarding"?"No boarding for Nursery":money(calcFees(val("eclass"),val("elearnerType"),val("eboarding"),val("emeal")))}
 function previewAdmissionFees(){admissionFees.innerText=section(val("aclass"))=="Nursery"&&val("aboarding")=="Boarding"?"No boarding for Nursery":money(calcFees(val("aclass"),val("alearnerType"),val("aboarding"),val("ameal")))}
 function previewNewAdmissionFees(){newAdmissionFees.innerText=section(val("nclass"))=="Nursery"&&val("nboarding")=="Boarding"?"No boarding for Nursery":money(calcFees(val("nclass"),val("nlearnerType"),val("nboarding"),val("nmeal")))}
-async function get(p){return await (await fetch(BASE+p+".json")).json()||{}}
+async function get(p){
+ try{let r=await fetch(BASE+p+".json");let d=await r.json();return d&&typeof d=="object"&&!d.error?d:{}}
+ catch(e){return {}}}
 async function put(p,d){
- let r=await fetch(BASE+p+".json",{method:"PUT",body:JSON.stringify(d)});
- if(!r.ok){alert("Save failed. Check internet and try again.");return}
- load();alert("Saved permanently")}
-async function patch(p,d){await fetch(BASE+p+".json",{method:"PATCH",body:JSON.stringify(d)});load()}
-async function send(p,d){await fetch(BASE+p+".json",{method:"POST",body:JSON.stringify(d)});load()}
+ try{
+  let r=await fetch(BASE+p+".json",{method:"PUT",body:JSON.stringify(d)});
+  if(!r.ok){alert("Save failed. Check internet and try again.");return false}
+  await load();alert("Saved permanently");return true}
+ catch(e){alert("Save failed: "+e.message);return false}}
+async function patch(p,d){
+ try{let r=await fetch(BASE+p+".json",{method:"PATCH",body:JSON.stringify(d)});
+ if(!r.ok)alert("Save failed. Check internet.");await load();return r.ok}
+ catch(e){alert("Save failed: "+e.message);return false}}
+async function send(p,d){
+ try{
+  let r=await fetch(BASE+p+".json",{method:"POST",body:JSON.stringify(d)});
+  if(!r.ok){alert("Save failed. Check internet and try again.");return false}
+  await load();return true}
+ catch(e){alert("Save failed: "+e.message);return false}}
 async function del(p){await fetch(BASE+p+".json",{method:"DELETE"});load()}
 function adminOnly(){if(!isAdmin()){alert("Admin only can edit this");return false}return true}
 function addCalendar(){if(adminOnly())send("calendar",{date:val("calDate"),title:val("calTitle"),desc:val("calDesc")})}
 function addTimetable(){if(adminOnly())send("timetable",{class:val("ttClass"),day:val("ttDay"),time:val("ttTime"),subject:val("ttSubject"),teacher:val("ttTeacher")})}
-function addStaff(){if(adminOnly())send("staffList",{name:val("staffName"),role:val("staffRole"),class:val("staffClass"),phone:val("staffPhone")})}
+async function addStaff(){
+ if(!adminOnly())return;
+ if(!val("staffName"))return alert("Enter staff name");
+ let ok=await send("staffList",{name:val("staffName"),role:val("staffRole"),class:val("staffClass"),phone:val("staffPhone")});
+ if(ok)alert("Staff saved: "+val("staffName"))}
 function addExpense(){if(adminOnly())send("expenses",{date:val("expDate"),item:val("expItem"),category:val("expCategory"),amount:+val("expAmount")})}
 function clockInOut(type){if(!STAFF.includes(myRole))return alert("Staff only");
 send("clockins",{name:myName,role:myRole,class:myClass,type,time:new Date().toLocaleString()});
@@ -907,12 +1018,17 @@ function saveSchoolInfo(){
  put("settings/school",SCHOOL)}
 function saveTheologyGrading(){if(!can(["Head of Theology","Headteacher","Admin"]))return;
 put("settings/theologyGrading",{excellent:+val("tExcellent")||90,veryGood:+val("tVeryGood")||80,good:+val("tGood")||70,acceptable:+val("tAcceptable")||50})}
-function registerStudent(){if(!can(PHOTO_ROLES))return;
-if(myRole=="Class Teacher"&&val("sclass")!==myClass)return alert("Only "+myClass);
-if(myRole=="Theology Teacher"&&val("stheology")!==myClass)return alert("Only "+myClass);
-let fees=calcFees(val("sclass"),val("slearnerType"),val("sboarding"),val("smeal"));
-if(!fees)return alert("No boarding for Nursery");
-fileData("photoFile",photo=>send("students",{name:val("sname"),gender:val("sgender"),dob:val("sdob"),class:val("sclass"),theologyClass:val("stheology"),learnerType:val("slearnerType"),boarding:val("sboarding"),meal:val("sboarding")=="Day"?val("smeal"):"",parent:val("parent"),phone:val("phone"),photo,feesTotal:fees}))}
+function registerStudent(){
+ if(!can(PHOTO_ROLES))return;
+ if(!val("sname"))return alert("Enter learner name");
+ if(myRole=="Class Teacher"&&val("sclass")!==myClass)return alert("Only "+myClass);
+ if(myRole=="Theology Teacher"&&val("stheology")!==myClass)return alert("Only "+myClass);
+ let fees=calcFees(val("sclass"),val("slearnerType"),val("sboarding"),val("smeal"));
+ if(!fees)return alert("No boarding for Nursery");
+ let learnerName=val("sname");
+ fileData("photoFile",async photo=>{
+  let ok=await send("students",{name:learnerName,gender:val("sgender"),dob:val("sdob"),class:val("sclass"),theologyClass:val("stheology"),learnerType:val("slearnerType"),boarding:val("sboarding"),meal:val("sboarding")=="Day"?val("smeal"):"",parent:val("parent"),phone:val("phone"),photo,feesTotal:fees});
+  if(ok)alert("Learner saved: "+learnerName)})}
 function submitAdmission(){let fees=calcFees(val("aclass"),val("alearnerType"),val("aboarding"),val("ameal"));
 if(!fees)return alert("No boarding for Nursery");
 send("admissions",{name:val("aname"),gender:val("agender"),class:val("aclass"),theologyClass:val("atheology"),learnerType:val("alearnerType"),boarding:val("aboarding"),meal:val("aboarding")=="Day"?val("ameal"):"",parent:val("aparent"),phone:val("aphone"),feesTotal:fees});
@@ -961,7 +1077,7 @@ function updateSubjects(){
  renderMarkLearners()}
 function classLearners(){
  let type=val("markType"),cls=val("markClass");
- return Object.entries(STUDENTS)
+ return Object.entries(STUDENTS).filter(([id,s])=>s&&s.name)
   .filter(([id,s])=>type=="Theology"?s.theologyClass===cls:s.class===cls)
   .sort((a,b)=>a[1].name.localeCompare(b[1].name))}
 function renderMarkLearners(){
@@ -1103,9 +1219,10 @@ attendanceList.innerHTML=att.slice(0,50).map(x=>'<div class="item"><b>'+x.name+"
 let hw=Object.values(await get("homework")).reverse();
 if(myRole=="Class Teacher")hw=hw.filter(x=>x.class==myClass);
 if(["Parents","Student"].includes(myRole))hw=hw.filter(x=>myClasses.includes(x.class));
+SEARCH_HOMEWORK=hw;
 homeworkList.innerHTML=hw.map(x=>'<div class="item"><b>'+x.class+" "+x.subject+"</b><br>"+x.text+"<br>Due: "+(x.due||"")+"<br>By: "+x.by+"</div>").join("")||"No homework yet";
 let oldExam=val("exam");exam.value=val("analysisExam");
-let ana=Object.entries(STUDENTS).filter(([id,s])=>s.class==val("analysisClass")).map(([id,s])=>({name:s.name,total:totalFor(id,"Secular")})).sort((a,b)=>b.total-a.total);
+let ana=Object.entries(STUDENTS).filter(([id,s])=>s&&s.name&&s.class==val("analysisClass")).map(([id,s])=>({name:s.name,total:totalFor(id,"Secular")})).sort((a,b)=>b.total-a.total);
 exam.value=oldExam;
 analysisList.innerHTML=ana.map((x,i)=>'<div class="item"><b>'+(i+1)+". "+x.name+"</b> - Total: "+x.total+"</div>").join("")||"No learners";
 let lessons=Object.values(await get("lessons")).reverse();
@@ -1131,6 +1248,7 @@ let today=new Date(),md=String(today.getMonth()+1).padStart(2,"0")+"-"+String(to
 let bdays=visible.filter(([id,s])=>s.dob);
 birthdayList.innerHTML=bdays.map(([id,s])=>'<div class="item">🎂 <b>'+s.name+"</b> "+s.class+"<br>"+s.dob+(s.dob.slice(5)==md?" <b>🎉 TODAY!</b>":"")+"</div>").join("")||"No birthdays added. Add date of birth when registering learner.";
 let cal=await get("calendar");
+SEARCH_EVENTS=Object.values(cal);
 let calHTML=Object.entries(cal).sort((a,b)=>(a[1].date||"").localeCompare(b[1].date||"")).map(([id,x])=>'<div class="item">📅 <b>'+x.date+" - "+x.title+"</b><br>"+(x.desc||"")+(isAdmin()?'<br><button class="red small" onclick="deleteItem(\'calendar\',\''+id+'\')">Delete</button>':"")+"</div>").join("")||"No events yet";
 calendarList.innerHTML=calHTML;
 generalEventsLogin.innerHTML=Object.values(cal).sort((a,b)=>(a.date||"").localeCompare(b.date||"")).slice(0,5).map(x=>'<div class="item">📅 <b>'+x.date+" - "+x.title+"</b><br>"+(x.desc||"")+"</div>").join("")||"No events yet";
@@ -1144,6 +1262,7 @@ clockList.innerHTML=clockEntries.slice(0,50).map(([id,x])=>'<div class="item"><b
 expTotal.innerText=money(Object.values(EXPENSES).reduce((a,x)=>a+ +x.amount,0));
 expenseList.innerHTML=Object.entries(EXPENSES).reverse().map(([id,x])=>'<div class="item"><b>'+x.item+"</b> "+money(x.amount)+"<br>"+x.date+" | "+x.category+(isAdmin()?'<br><button class="red small" onclick="deleteItem(\'expenses\',\''+id+'\')">Delete</button>':"")+"</div>").join("")||"No expenses yet";
 let allNotices=Object.values(await get("notices")).reverse();
+SEARCH_NOTICES=allNotices;
 let genNotices=allNotices.filter(x=>(x.audience||"General")=="General");
 generalNotices.innerHTML=genNotices.map(x=>'<div class="item"><b>'+x.name+" ("+x.role+"):</b> "+x.text+"</div>").join("")||"No general notices";
 generalNoticesLogin.innerHTML=genNotices.slice(0,5).map(x=>'<div class="item"><b>'+x.name+" ("+x.role+"):</b> "+x.text+"</div>").join("")||"No general notices yet";
@@ -1160,7 +1279,9 @@ if(myRole=="Headteacher"){
  headChatList.innerHTML=hc.filter(x=>x.thread==sel).map(x=>'<div class="item"><b>'+x.name+" ("+x.role+"):</b> "+x.text+"<br><small>"+(x.time||"")+"</small></div>").join("")||"No messages yet";
 }else if(myRole){
  headChatList.innerHTML=hc.filter(x=>x.thread==myThread()).map(x=>'<div class="item"><b>'+x.name+" ("+x.role+"):</b> "+x.text+"<br><small>"+(x.time||"")+"</small></div>").join("")||"No messages yet. Write to Headteacher below.";
-}}
+}
+if(val("globalSearch"))searchAll();
+}
 renderFeesStructure();fillFeesInputs();
 updateMarkClass();load();setInterval(load,4000);
 </script></body></html>
