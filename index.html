@@ -37,8 +37,8 @@ a.wa{display:block;background:#25D366;color:white;text-align:center;padding:12px
 .card:nth-child(3){background:linear-gradient(135deg,#f97316,#fbbf24)}
 .card:nth-child(4){background:linear-gradient(135deg,#7c3aed,#c084fc)}
 table{width:100%;border-collapse:collapse;font-size:14px}td,th{padding:8px;border:1px solid #999;text-align:left}
-img.logo{width:62px;height:62px;object-fit:contain;background:white;border-radius:50%;padding:4px}
-#logoFallback{width:62px;height:62px;background:white;border-radius:50%;display:flex;align-items:center;justify-content:center;font-size:34px;margin:0 auto}
+img.logo{width:72px;height:72px;object-fit:contain;background:white;border-radius:50%;padding:4px}
+#logoFallback{width:72px;height:72px;background:white;border-radius:50%;display:flex;align-items:center;justify-content:center;font-size:38px;margin:0 auto}
 .sectionLogo{display:flex;align-items:center;gap:10px;margin-bottom:12px;color:#0b6b2f;font-weight:bold}
 .sectionLogo img{width:46px;height:46px;object-fit:contain;background:white;border-radius:50%;border:2px solid #bbf7d0}
 .sectionLogo .fallback{width:46px;height:46px;background:#dcfce7;border-radius:50%;display:flex;align-items:center;justify-content:center;font-size:24px}
@@ -434,6 +434,7 @@ Optional: T-shirt 15,000, Sport wear 30,000, Sweater 30,000, Ream of papers 25,0
 <input id="bankAccountNumber" placeholder="Account number"><input id="bankBranch" placeholder="Branch">
 <button onclick="saveBank()">Save Bank Account</button>
 <h4>🕌 School Information + Logo</h4>
+<p>Saved information remains. Edit only what you want to change.</p>
 <input id="schoolNameInput" placeholder="School name"><input id="schoolMotto" placeholder="Motto">
 <input id="schoolAddress" placeholder="Address"><input id="schoolPhone" placeholder="School phone">
 <input id="schoolEmail" placeholder="School email">
@@ -498,6 +499,7 @@ function fillOptionalAmount(){if(OPTIONAL[val("payPurpose")])payAmount.value=OPT
 function waNumber(phone){let p=(phone||"").replace(/[^0-9]/g,"");if(p.startsWith("0"))p="256"+p.slice(1);return p}
 let PASS={Admin:"1111",DOS:"2222",Headteacher:"3333","Head of Theology":"7777","Class Teacher":"4444","Theology Teacher":"8888",Parents:"5555",Bursar:"6666",Student:""};
 let TG={excellent:90,veryGood:80,good:70,acceptable:50},SCHOOL={},LOGO="",EXPENSES={},STAFFLIST={};
+try{SCHOOL=JSON.parse(localStorage.getItem("eleguSchool")||"{}");LOGO=localStorage.getItem("eleguLogo")||""}catch(e){}
 let myRole="",myName="",myClass="",myPhone="",STUDENTS={},MARKS={},PAYMENTS={},currentSection="home";
 const val=id=>document.getElementById(id).value.trim(),money=n=>Number(n||0).toLocaleString()+" UGX";
 CLASSES.forEach(c=>["sclass","eclass","aclass","nclass","ttClass","ttFilter","hwClass","lessonClass","analysisClass","cdClass"].forEach(id=>document.getElementById(id).innerHTML+="<option>"+c+"</option>"));
@@ -510,6 +512,24 @@ document.querySelectorAll(".section").forEach(s=>{
  if(s.id=="sec-home")return;
  let b=document.createElement("button");b.className="backBtn";b.innerText="⬅️ Back";b.onclick=goBack;
  s.prepend(b)});
+function setIfNotFocused(id,value){
+ let el=document.getElementById(id);
+ if(el&&document.activeElement!==el)el.value=value||""}
+function applySchoolInfo(){
+ if(SCHOOL.name)schoolName.innerText=SCHOOL.name;
+ if(SCHOOL.motto)schoolMottoTop.innerText=SCHOOL.motto;
+ schoolInfo.innerText=[SCHOOL.address,SCHOOL.phone,SCHOOL.email].filter(Boolean).join(" | ");
+ setIfNotFocused("schoolNameInput",SCHOOL.name);
+ setIfNotFocused("schoolMotto",SCHOOL.motto);
+ setIfNotFocused("schoolAddress",SCHOOL.address);
+ setIfNotFocused("schoolPhone",SCHOOL.phone);
+ setIfNotFocused("schoolEmail",SCHOOL.email);
+ syncLogoEverywhere()}
+function cacheSchoolLogo(){
+ try{
+  if(SCHOOL&&Object.keys(SCHOOL).length)localStorage.setItem("eleguSchool",JSON.stringify(SCHOOL));
+  if(LOGO)localStorage.setItem("eleguLogo",LOGO);
+ }catch(e){}}
 function syncLogoEverywhere(){
  let hasLogo=!!LOGO;
  logo.style.display=hasLogo?"inline-block":"none";
@@ -520,6 +540,7 @@ function syncLogoEverywhere(){
  document.querySelectorAll(".schoolNameSmall").forEach(x=>x.innerText=SCHOOL.name||"Elegu Islamic Primary School");
  if(hasLogo)avatar.innerHTML='<img src="'+LOGO+'">';
 }
+applySchoolInfo();
 function renderEnrollment(){
  let all=Object.values(STUDENTS);
  let boys=all.filter(s=>s.gender=="Boy").length,girls=all.filter(s=>s.gender=="Girl").length;
@@ -732,7 +753,10 @@ function previewEditFees(){editFeesPreview.innerText=section(val("eclass"))=="Nu
 function previewAdmissionFees(){admissionFees.innerText=section(val("aclass"))=="Nursery"&&val("aboarding")=="Boarding"?"No boarding for Nursery":money(calcFees(val("aclass"),val("alearnerType"),val("aboarding"),val("ameal")))}
 function previewNewAdmissionFees(){newAdmissionFees.innerText=section(val("nclass"))=="Nursery"&&val("nboarding")=="Boarding"?"No boarding for Nursery":money(calcFees(val("nclass"),val("nlearnerType"),val("nboarding"),val("nmeal")))}
 async function get(p){return await (await fetch(BASE+p+".json")).json()||{}}
-async function put(p,d){await fetch(BASE+p+".json",{method:"PUT",body:JSON.stringify(d)});load();alert("Saved")}
+async function put(p,d){
+ let r=await fetch(BASE+p+".json",{method:"PUT",body:JSON.stringify(d)});
+ if(!r.ok){alert("Save failed. Check internet and try again.");return}
+ load();alert("Saved permanently")}
 async function patch(p,d){await fetch(BASE+p+".json",{method:"PATCH",body:JSON.stringify(d)});load()}
 async function send(p,d){await fetch(BASE+p+".json",{method:"POST",body:JSON.stringify(d)});load()}
 async function del(p){await fetch(BASE+p+".json",{method:"DELETE"});load()}
@@ -802,7 +826,7 @@ welcomeName.innerText="Welcome, "+myName;
 welcomeRole.innerText=myRole+(myClass?" • "+myClass:"");
 welcomeDate.innerText=new Date().toDateString();
 if(!LOGO)avatar.innerText=myName.charAt(0).toUpperCase();
-syncLogoEverywhere();
+applySchoolInfo();
 loginBox.style.display="none";newAdmissionBox.style.display="none";feesStructureBox.style.display="none";app.style.display="block";
 homeGrid.innerHTML=TABS[myRole].map(t=>{
  let parts=t[1].split(" "),icon=parts[0],label=parts.slice(1).join(" ");
@@ -820,17 +844,40 @@ history.replaceState({section:"home"},"","#home");
 showSection("home",false);load()}
 function can(a){if(!myRole){alert("Login first");return false}if(!a.includes(myRole)){alert(myRole+" cannot do this");return false}return true}
 function resetPass(){if(can(["Headteacher","Admin"])&&val("newPass"))put("settings/passwords/"+encodeURIComponent(val("resetRole")),val("newPass"))}
-function fileData(id,cb){let f=document.getElementById(id).files[0];if(!f)return cb("");let r=new FileReader();r.onload=()=>cb(r.result);r.readAsDataURL(f)}
-function saveLogo(){if(can(["Admin"]))fileData("logoFile",d=>{if(d){LOGO=d;syncLogoEverywhere();put("settings/logo",d)}})}
+function fileData(id,cb){
+ let f=document.getElementById(id).files[0];if(!f)return cb("");
+ let r=new FileReader();
+ r.onload=()=>{
+  let img=new Image();
+  img.onload=()=>{
+   let max=id=="logoFile"?300:500;
+   let scale=Math.min(1,max/Math.max(img.width,img.height));
+   let canvas=document.createElement("canvas");
+   canvas.width=Math.round(img.width*scale);
+   canvas.height=Math.round(img.height*scale);
+   let ctx=canvas.getContext("2d");
+   ctx.fillStyle="white";ctx.fillRect(0,0,canvas.width,canvas.height);
+   ctx.drawImage(img,0,0,canvas.width,canvas.height);
+   cb(canvas.toDataURL("image/jpeg",0.82))};
+  img.onerror=()=>cb(r.result);
+  img.src=r.result};
+ r.readAsDataURL(f)}
+function saveLogo(){
+ if(!can(["Admin"]))return;
+ if(!document.getElementById("logoFile").files[0])return alert("Select logo photo first");
+ fileData("logoFile",d=>{if(d){LOGO=d;cacheSchoolLogo();applySchoolInfo();put("settings/logo",d)}})}
 function savePaymentNumbers(){if(can(["Admin","Bursar"]))put("settings/payment",{mtnNumber:val("mtnNumber"),mtnName:val("mtnName"),airtelNumber:val("airtelNumber"),airtelName:val("airtelName")})}
 function saveBank(){if(can(["Admin"]))put("settings/bank",{bankName:val("bankName"),accountName:val("bankAccountName"),accountNumber:val("bankAccountNumber"),branch:val("bankBranch")})}
-function saveSchoolInfo(){if(!can(["Admin"]))return;
-SCHOOL={name:val("schoolNameInput"),motto:val("schoolMotto"),address:val("schoolAddress"),phone:val("schoolPhone"),email:val("schoolEmail")};
-if(SCHOOL.name)schoolName.innerText=SCHOOL.name;
-if(SCHOOL.motto)schoolMottoTop.innerText=SCHOOL.motto;
-schoolInfo.innerText=[SCHOOL.address,SCHOOL.phone,SCHOOL.email].filter(Boolean).join(" | ");
-syncLogoEverywhere();
-put("settings/school",SCHOOL)}
+function saveSchoolInfo(){
+ if(!can(["Admin"]))return;
+ SCHOOL={
+  name:val("schoolNameInput")||SCHOOL.name||"Elegu Islamic Primary School",
+  motto:val("schoolMotto")||SCHOOL.motto||"",
+  address:val("schoolAddress")||SCHOOL.address||"",
+  phone:val("schoolPhone")||SCHOOL.phone||"",
+  email:val("schoolEmail")||SCHOOL.email||""};
+ cacheSchoolLogo();applySchoolInfo();
+ put("settings/school",SCHOOL)}
 function saveTheologyGrading(){if(!can(["Head of Theology","Headteacher","Admin"]))return;
 put("settings/theologyGrading",{excellent:+val("tExcellent")||90,veryGood:+val("tVeryGood")||80,good:+val("tGood")||70,acceptable:+val("tAcceptable")||50})}
 function registerStudent(){if(!can(PHOTO_ROLES))return;
@@ -966,19 +1013,25 @@ function downloadWord(){
  downloadWordHTML(((s?s.name:"Report")+" Report Card.doc").replace(/[^a-zA-Z0-9 .]/g,""),card.innerHTML)}
 async function load(){let st=await get("settings");
 if(st.passwords)Object.entries(st.passwords).forEach(([k,v])=>PASS[decodeURIComponent(k)]=v);
-if(st.theologyGrading)TG=st.theologyGrading;
+if(st.theologyGrading){TG=st.theologyGrading;
+ setIfNotFocused("tExcellent",TG.excellent);setIfNotFocused("tVeryGood",TG.veryGood);
+ setIfNotFocused("tGood",TG.good);setIfNotFocused("tAcceptable",TG.acceptable)}
 if(st.feesStructure)FEES={...FEES,...st.feesStructure};
 renderFeesStructure();
 if(document.activeElement&&!document.activeElement.id.startsWith("f"))fillFeesInputs();
-SCHOOL=st.school||{};LOGO=st.logo||"";
-if(SCHOOL.name)schoolName.innerText=SCHOOL.name;
-if(SCHOOL.motto)schoolMottoTop.innerText=SCHOOL.motto;
-schoolInfo.innerText=[SCHOOL.address,SCHOOL.phone,SCHOOL.email].filter(Boolean).join(" | ");
-syncLogoEverywhere();
+if(st.school&&(st.school.name||st.school.motto||st.school.address))SCHOOL=st.school;
+if(st.logo)LOGO=st.logo;
+cacheSchoolLogo();applySchoolInfo();
 theologyGrading.innerHTML="ممتاز "+TG.excellent+"+ | جيد جدا "+TG.veryGood+"+ | جيد "+TG.good+"+ | مقبول "+TG.acceptable+"+";
 let pr=st.prayer||{};
 prayerList.innerHTML="Fajr: "+(pr.fajr||"-")+"<br>Dhuhr: "+(pr.dhuhr||"-")+"<br>Asr: "+(pr.asr||"-")+"<br>Maghrib: "+(pr.maghrib||"-")+"<br>Isha: "+(pr.isha||"-")+(pr.note?"<br><br>🕌 "+pr.note:"");
+setIfNotFocused("pFajr",pr.fajr);setIfNotFocused("pDhuhr",pr.dhuhr);setIfNotFocused("pAsr",pr.asr);
+setIfNotFocused("pMaghrib",pr.maghrib);setIfNotFocused("pIsha",pr.isha);setIfNotFocused("pNote",pr.note);
 let p=st.payment||{},b=st.bank||{};
+setIfNotFocused("mtnNumber",p.mtnNumber);setIfNotFocused("mtnName",p.mtnName);
+setIfNotFocused("airtelNumber",p.airtelNumber);setIfNotFocused("airtelName",p.airtelName);
+setIfNotFocused("bankName",b.bankName);setIfNotFocused("bankAccountName",b.accountName);
+setIfNotFocused("bankAccountNumber",b.accountNumber);setIfNotFocused("bankBranch",b.branch);
 paymentInfo.innerHTML="<b>Pay to:</b><br>"+
 (p.mtnNumber?"MTN MoMo: "+p.mtnNumber+" ("+(p.mtnName||"")+")<br>":"")+
 (p.airtelNumber?"Airtel Money: "+p.airtelNumber+" ("+(p.airtelName||"")+")<br>":"")+
