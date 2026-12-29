@@ -7,21 +7,23 @@
 body{font-family:Arial;margin:0;background:#eef4ef}
 header{background:#0b6b35;color:#fff;padding:16px;font-size:20px;font-weight:bold}
 .card{background:#fff;margin:12px;padding:16px;border-radius:12px}
-input,select,button{width:100%;padding:12px;margin:6px 0;box-sizing:border-box;border-radius:8px}
+input,select,textarea,button{width:100%;padding:12px;margin:6px 0;box-sizing:border-box;border-radius:8px}
 button{background:#0b6b35;color:#fff;border:0;font-weight:bold}
-nav{display:flex;overflow:auto;gap:6px;padding:10px}
-nav button{width:auto;white-space:nowrap}
+.tiles{display:grid;grid-template-columns:1fr 1fr;gap:12px;padding:12px}
+.tile{height:110px;font-size:17px;border-radius:16px;line-height:1.4}
+.tile span{font-size:32px;display:block}
 .hidden{display:none}
 .item{border-bottom:1px solid #ddd;padding:10px 0}
 .small{width:auto;padding:7px 10px}
 .red{background:#b00020}
+@media print{.tiles,header,button{display:none}}
 </style>
 </head>
 <body>
-<header>Elegu Islamic School</header>
+<header>Elegu Islamic School<br><small id="userInfo"></small></header>
 
 <div id="loginBox" class="card">
-<h3>Teacher Login</h3>
+<h3>Login</h3>
 <input id="email" type="email" placeholder="Email">
 <input id="password" type="password" placeholder="Password">
 <button onclick="login()">Login</button>
@@ -29,16 +31,23 @@ nav button{width:auto;white-space:nowrap}
 </div>
 
 <div id="app" class="hidden">
-<nav>
-<button onclick="showPage('learnersPage')">Learners</button>
-<button onclick="showPage('attendancePage')">Attendance</button>
-<button onclick="showPage('marksPage')">Marks</button>
-<button onclick="showPage('feesPage')">Fees</button>
-<button onclick="logout()">Logout</button>
-</nav>
+<div class="tiles">
+<button class="tile" data-roles="admin,teacher" onclick="showPage('learnersPage')"><span>👨‍🎓</span>Learners</button>
+<button class="tile" data-roles="admin,teacher" onclick="showPage('attendancePage')"><span>✅</span>Attendance</button>
+<button class="tile" data-roles="admin,teacher,parent" onclick="showPage('marksPage')"><span>📝</span>Marks</button>
+<button class="tile" data-roles="admin,parent" onclick="showPage('feesPage')"><span>💰</span>Fees</button>
+<button class="tile" data-roles="admin,teacher,parent" onclick="showPage('reportPage')"><span>🎓</span>Report Card</button>
+<button class="tile" data-roles="admin,teacher,parent" onclick="showPage('annPage')"><span>📢</span>Announcements</button>
+<button class="tile" data-roles="admin,teacher,parent" onclick="showPage('msgPage')"><span>💬</span>Messages</button>
+<button class="tile" data-roles="admin,teacher" onclick="showPage('staffPage')"><span>👩‍🏫</span>Staff</button>
+<button class="tile" data-roles="admin,teacher,parent" onclick="showPage('timetablePage')"><span>🕒</span>Timetable</button>
+<button class="tile" data-roles="admin" onclick="showPage('usersPage')"><span>🔐</span>User Roles</button>
+<button class="tile" data-roles="admin" onclick="showPage('backupPage')"><span>⬇️</span>Backup</button>
+<button class="tile red" onclick="logout()"><span>🚪</span>Logout</button>
+</div>
 
 <div id="learnersPage" class="page card">
-<h3>Add Learner</h3>
+<h3>Register Learner Once</h3>
 <input id="learnerName" placeholder="Learner name">
 <select id="learnerClass">
 <option>Baby</option><option>Middle</option><option>Top</option>
@@ -46,20 +55,32 @@ nav button{width:auto;white-space:nowrap}
 <option>P.4</option><option>P.5</option><option>P.6</option><option>P.7</option>
 </select>
 <input id="parentPhone" placeholder="Parent phone">
+<input id="totalFees" type="number" placeholder="Total fees e.g. 150000">
 <button onclick="addLearner()">Save Learner</button>
-<h3>Learners</h3>
+<h3>Class List</h3>
+<input id="searchLearner" placeholder="Search name" oninput="renderLearners()">
+<select id="filterClass" onchange="renderLearners()">
+<option value="">All Classes</option><option>Baby</option><option>Middle</option><option>Top</option>
+<option>P.1</option><option>P.2</option><option>P.3</option><option>P.4</option>
+<option>P.5</option><option>P.6</option><option>P.7</option>
+</select>
 <div id="learnersList">Loading...</div>
 </div>
 
 <div id="attendancePage" class="page card hidden">
 <h3>Attendance Today</h3>
+<select id="attFilter" onchange="renderAttendance()">
+<option value="">All Classes</option><option>Baby</option><option>Middle</option><option>Top</option>
+<option>P.1</option><option>P.2</option><option>P.3</option><option>P.4</option>
+<option>P.5</option><option>P.6</option><option>P.7</option>
+</select>
 <div id="attendanceList">Loading...</div>
 </div>
 
 <div id="marksPage" class="page card hidden">
-<h3>Add Marks</h3>
-<input id="markLearner" placeholder="Learner name">
-<input id="markSubject" placeholder="Subject">
+<h3>Marksheet: Add Marks</h3>
+<select id="markLearner"></select>
+<input id="markSubject" placeholder="Subject e.g. Maths, Quran, Arabic">
 <input id="markScore" type="number" placeholder="Score">
 <button onclick="addMark()">Save Marks</button>
 <div id="marksList"></div>
@@ -67,11 +88,78 @@ nav button{width:auto;white-space:nowrap}
 
 <div id="feesPage" class="page card hidden">
 <h3>Add Fees Payment</h3>
-<input id="feeLearner" placeholder="Learner name">
+<select id="feeLearner"></select>
 <input id="feeAmount" type="number" placeholder="Amount paid">
 <input id="feeNote" placeholder="Note e.g. Term 1">
 <button onclick="addFee()">Save Payment</button>
+<h3>Fees Balance</h3>
+<div id="balanceList"></div>
+<h3>Payments</h3>
 <div id="feesList"></div>
+</div>
+
+<div id="reportPage" class="page card hidden">
+<h3>Report Card</h3>
+<select id="reportLearner"></select>
+<button onclick="makeReport()">Make Report</button>
+<div id="reportBox"></div>
+<button onclick="window.print()">Print / Save PDF</button>
+</div>
+
+<div id="annPage" class="page card hidden">
+<h3>Announcements</h3>
+<input id="annTitle" placeholder="Title">
+<textarea id="annText" placeholder="Write announcement"></textarea>
+<button onclick="addAnnouncement()">Post Announcement</button>
+<div id="annList"></div>
+</div>
+
+<div id="msgPage" class="page card hidden">
+<h3>Messages</h3>
+<input id="msgTo" placeholder="To e.g. P.5 Teacher / Parent name">
+<textarea id="msgText" placeholder="Write message"></textarea>
+<button onclick="addMessage()">Send Message</button>
+<div id="msgList"></div>
+</div>
+
+<div id="staffPage" class="page card hidden">
+<h3>Add Staff</h3>
+<input id="staffName" placeholder="Staff name">
+<input id="staffRole" placeholder="Role e.g. P.5 Teacher">
+<input id="staffPhone" placeholder="Phone">
+<button onclick="addStaff()">Save Staff</button>
+<div id="staffList"></div>
+</div>
+
+<div id="timetablePage" class="page card hidden">
+<h3>Add Timetable</h3>
+<select id="ttDay">
+<option>Monday</option><option>Tuesday</option><option>Wednesday</option>
+<option>Thursday</option><option>Friday</option><option>Saturday</option>
+</select>
+<input id="ttClass" placeholder="Class e.g. P.5">
+<input id="ttTime" placeholder="Time e.g. 8:00 - 9:00">
+<input id="ttSubject" placeholder="Subject">
+<button onclick="addTimetable()">Save Timetable</button>
+<div id="timetableList"></div>
+</div>
+
+<div id="usersPage" class="page card hidden">
+<h3>Set User Role</h3>
+<input id="roleEmail" type="email" placeholder="User email">
+<select id="roleSelect">
+<option value="admin">Admin</option><option value="teacher">Teacher</option><option value="parent">Parent</option>
+</select>
+<button onclick="saveRole()">Save Role</button>
+<div id="rolesList"></div>
+</div>
+
+<div id="backupPage" class="page card hidden">
+<h3>Backup / Export</h3>
+<button onclick="exportCSV('learners')">Export Learners</button>
+<button onclick="exportCSV('marks')">Export Marks</button>
+<button onclick="exportCSV('fees')">Export Fees</button>
+<button onclick="exportCSV('attendance')">Export Attendance</button>
 </div>
 </div>
 
@@ -88,101 +176,190 @@ const firebaseConfig = {
   appId: "1:57459066983:web:1c09a1d58294f86f38acc2"
 };
 firebase.initializeApp(firebaseConfig);
-const auth = firebase.auth();
-const db = firebase.firestore();
-let learners = [];
+const auth=firebase.auth(), db=firebase.firestore();
+let learners=[], marks=[], fees=[], currentUser=null, currentRole="teacher";
 
-function login(){
-  auth.signInWithEmailAndPassword(email.value.trim(), password.value)
-  .catch(e => loginMsg.textContent = e.message);
-}
+function login(){ auth.signInWithEmailAndPassword(email.value.trim(),password.value).catch(e=>loginMsg.textContent=e.message); }
 function logout(){ auth.signOut(); }
-
-auth.onAuthStateChanged(user => {
-  loginBox.classList.toggle("hidden", !!user);
-  app.classList.toggle("hidden", !user);
-  if(user) startRealtime();
-});
-
+function ts(){ return firebase.firestore.FieldValue.serverTimestamp(); }
 function showPage(id){
-  document.querySelectorAll(".page").forEach(p => p.classList.add("hidden"));
+  document.querySelectorAll(".page").forEach(p=>p.classList.add("hidden"));
   document.getElementById(id).classList.remove("hidden");
 }
 
-function startRealtime(){
-  db.collection("learners").orderBy("name").onSnapshot(snap => {
-    learners = snap.docs.map(d => ({id:d.id, ...d.data()}));
-    learnersList.innerHTML = learners.map(l =>
-      `<div class="item"><b>${l.name}</b> - ${l.className}<br>${l.parentPhone || ""}
-      <br><button class="small red" onclick="deleteLearner('${l.id}')">Delete</button></div>`
-    ).join("") || "No learners yet";
-    attendanceList.innerHTML = learners.map(l =>
-      `<div class="item"><b>${l.name}</b> - ${l.className}<br>
-      <button class="small" onclick="markAttendance('${l.id}','Present')">Present</button>
-      <button class="small red" onclick="markAttendance('${l.id}','Absent')">Absent</button>
-      <span id="att-${l.id}"></span></div>`
-    ).join("") || "Add learners first";
-    loadAttendance();
-  }, e => learnersList.textContent = e.message);
+auth.onAuthStateChanged(async user=>{
+  currentUser=user;
+  loginBox.classList.toggle("hidden",!!user);
+  app.classList.toggle("hidden",!user);
+  if(!user){userInfo.textContent="";return;}
+  const doc=await db.collection("users").doc(user.email.toLowerCase()).get();
+  currentRole=doc.exists?doc.data().role:(user.email.includes("admin")?"admin":"teacher");
+  userInfo.textContent=user.email+" ("+currentRole+")";
+  document.querySelectorAll("[data-roles]").forEach(el=>{
+    el.classList.toggle("hidden",!el.dataset.roles.split(",").includes(currentRole));
+  });
+  startRealtime();
+});
 
-  db.collection("marks").orderBy("createdAt","desc").onSnapshot(snap => {
-    marksList.innerHTML = snap.docs.map(d => {
-      const m = d.data();
-      return `<div class="item"><b>${m.learnerName}</b> - ${m.subject}: ${m.score}</div>`;
-    }).join("");
+function startRealtime(){
+  db.collection("learners").orderBy("name").onSnapshot(snap=>{
+    learners=snap.docs.map(d=>({id:d.id,...d.data()}));
+    fillLearnerSelects(); renderLearners(); renderAttendance(); renderBalances();
+  },e=>learnersList.textContent=e.message);
+
+  db.collection("marks").orderBy("createdAt","desc").onSnapshot(snap=>{
+    marks=snap.docs.map(d=>({id:d.id,...d.data()}));
+    marksList.innerHTML=marks.map(m=>
+      `<div class="item"><b>${m.learnerName}</b> (${m.className||""}) - ${m.subject}: ${m.score}</div>`).join("");
   });
 
-  db.collection("fees").orderBy("createdAt","desc").onSnapshot(snap => {
-    feesList.innerHTML = snap.docs.map(d => {
-      const f = d.data();
-      return `<div class="item"><b>${f.learnerName}</b> - UGX ${f.amount}<br>${f.note || ""}</div>`;
-    }).join("");
+  db.collection("fees").orderBy("createdAt","desc").onSnapshot(snap=>{
+    fees=snap.docs.map(d=>({id:d.id,...d.data()}));
+    feesList.innerHTML=fees.map(f=>
+      `<div class="item"><b>${f.learnerName}</b> (${f.className||""}) - UGX ${f.amount}<br>${f.note||""}</div>`).join("");
+    renderBalances();
+  });
+
+  db.collection("announcements").orderBy("createdAt","desc").onSnapshot(snap=>{
+    annList.innerHTML=snap.docs.map(d=>{const a=d.data();
+      return `<div class="item"><b>${a.title}</b><br>${a.text}<br><small>${a.by||""}</small></div>`;}).join("");
+  });
+  db.collection("messages").orderBy("createdAt","desc").onSnapshot(snap=>{
+    msgList.innerHTML=snap.docs.map(d=>{const m=d.data();
+      return `<div class="item"><b>To: ${m.to}</b><br>${m.text}<br><small>From ${m.from||""}</small></div>`;}).join("");
+  });
+  db.collection("staff").orderBy("name").onSnapshot(snap=>{
+    staffList.innerHTML=snap.docs.map(d=>{const s=d.data();
+      return `<div class="item"><b>${s.name}</b><br>${s.role||""}<br>${s.phone||""}</div>`;}).join("");
+  });
+  db.collection("timetable").orderBy("createdAt","desc").onSnapshot(snap=>{
+    timetableList.innerHTML=snap.docs.map(d=>{const t=d.data();
+      return `<div class="item"><b>${t.day} ${t.className}</b><br>${t.time} - ${t.subject}</div>`;}).join("");
+  });
+  db.collection("users").onSnapshot(snap=>{
+    rolesList.innerHTML=snap.docs.map(d=>`<div class="item"><b>${d.id}</b> - ${d.data().role}</div>`).join("");
   });
 }
 
+function fillLearnerSelects(){
+  const options = learners.length
+    ? learners.map(l=>`<option value="${l.id}">${l.name} - ${l.className}</option>`).join("")
+    : `<option value="">Register a learner first</option>`;
+  markLearner.innerHTML=options;
+  feeLearner.innerHTML=options;
+  reportLearner.innerHTML=options;
+}
+function selectedLearner(selectId){
+  return learners.find(l=>l.id===document.getElementById(selectId).value);
+}
+function renderLearners(){
+  const q=(searchLearner.value||"").toLowerCase(), c=filterClass.value;
+  learnersList.innerHTML=learners
+    .filter(l=>(!c||l.className===c)&&l.name.toLowerCase().includes(q))
+    .map(l=>`<div class="item"><b>${l.name}</b> - ${l.className}<br>${l.parentPhone||""}
+      <br>Total fees: UGX ${l.totalFees||0}
+      <br><button class="small red" onclick="deleteLearner('${l.id}')">Delete</button></div>`)
+    .join("")||"No learners found";
+}
+function renderAttendance(){
+  const c=attFilter.value;
+  attendanceList.innerHTML=learners.filter(l=>!c||l.className===c).map(l=>
+    `<div class="item"><b>${l.name}</b> - ${l.className}<br>
+    <button class="small" onclick="markAttendance('${l.id}','Present')">Present</button>
+    <button class="small red" onclick="markAttendance('${l.id}','Absent')">Absent</button>
+    <span id="att-${l.id}"></span></div>`).join("")||"No learners";
+  loadAttendance();
+}
+function renderBalances(){
+  balanceList.innerHTML=learners.map(l=>{
+    const paid=fees.filter(f=>f.learnerId===l.id||(!f.learnerId&&f.learnerName.toLowerCase()===l.name.toLowerCase()))
+      .reduce((s,f)=>s+Number(f.amount||0),0);
+    const total=Number(l.totalFees||0);
+    return `<div class="item"><b>${l.name}</b> - ${l.className}<br>
+      Total: UGX ${total} | Paid: UGX ${paid} | <b>Balance: UGX ${total-paid}</b></div>`;
+  }).join("");
+}
 function addLearner(){
   if(!learnerName.value.trim()) return alert("Write learner name");
   db.collection("learners").add({
-    name: learnerName.value.trim(),
-    className: learnerClass.value,
-    parentPhone: parentPhone.value.trim(),
-    createdAt: firebase.firestore.FieldValue.serverTimestamp()
-  }).then(() => { learnerName.value=""; parentPhone.value=""; })
-  .catch(e => alert(e.message));
+    name:learnerName.value.trim(),className:learnerClass.value,
+    parentPhone:parentPhone.value.trim(),totalFees:Number(totalFees.value||0),createdAt:ts()
+  }).then(()=>{learnerName.value="";parentPhone.value="";totalFees.value="";alert("Learner registered");})
+  .catch(e=>alert(e.message));
 }
-function deleteLearner(id){
-  if(confirm("Delete this learner?")) db.collection("learners").doc(id).delete();
-}
+function deleteLearner(id){ if(confirm("Delete learner?")) db.collection("learners").doc(id).delete(); }
 function today(){ return new Date().toISOString().slice(0,10); }
 function markAttendance(id,status){
-  const l = learners.find(x => x.id === id);
+  const l=learners.find(x=>x.id===id);
   db.collection("attendance").doc(today()+"_"+id).set({
-    date: today(), learnerId:id, name:l.name, className:l.className, status,
-    createdAt: firebase.firestore.FieldValue.serverTimestamp()
-  }).catch(e => alert(e.message));
+    date:today(),learnerId:id,name:l.name,className:l.className,status,createdAt:ts()
+  }).catch(e=>alert(e.message));
 }
 function loadAttendance(){
-  db.collection("attendance").where("date","==",today()).onSnapshot(snap => {
-    snap.docs.forEach(d => {
-      const a = d.data();
-      const el = document.getElementById("att-"+a.learnerId);
-      if(el) el.textContent = " " + a.status;
-    });
+  db.collection("attendance").where("date","==",today()).onSnapshot(snap=>{
+    snap.docs.forEach(d=>{const a=d.data(),el=document.getElementById("att-"+a.learnerId);
+      if(el) el.textContent=" "+a.status;});
   });
 }
 function addMark(){
+  const l=selectedLearner("markLearner");
+  if(!l) return alert("Register a learner first");
   db.collection("marks").add({
-    learnerName: markLearner.value.trim(), subject: markSubject.value.trim(),
-    score: Number(markScore.value),
-    createdAt: firebase.firestore.FieldValue.serverTimestamp()
-  }).catch(e => alert(e.message));
+    learnerId:l.id,learnerName:l.name,className:l.className,
+    subject:markSubject.value.trim(),score:Number(markScore.value),createdAt:ts()
+  }).then(()=>alert("Marks saved for "+l.name)).catch(e=>alert(e.message));
 }
 function addFee(){
+  const l=selectedLearner("feeLearner");
+  if(!l) return alert("Register a learner first");
   db.collection("fees").add({
-    learnerName: feeLearner.value.trim(), amount: Number(feeAmount.value),
-    note: feeNote.value.trim(),
-    createdAt: firebase.firestore.FieldValue.serverTimestamp()
-  }).catch(e => alert(e.message));
+    learnerId:l.id,learnerName:l.name,className:l.className,
+    amount:Number(feeAmount.value),note:feeNote.value.trim(),createdAt:ts()
+  }).then(()=>alert("Payment saved for "+l.name)).catch(e=>alert(e.message));
+}
+function makeReport(){
+  const l=selectedLearner("reportLearner");
+  if(!l) return alert("Register a learner first");
+  const my=marks.filter(m=>m.learnerId===l.id||(!m.learnerId&&m.learnerName.toLowerCase()===l.name.toLowerCase()));
+  const total=my.reduce((s,m)=>s+Number(m.score||0),0);
+  const avg=my.length?Math.round(total/my.length):0;
+  const paid=fees.filter(f=>f.learnerId===l.id).reduce((s,f)=>s+Number(f.amount||0),0);
+  reportBox.innerHTML=`<div class="item"><h3>Elegu Islamic School</h3>
+    <b>${l.name}</b> - ${l.className}<br><br>
+    ${my.map(m=>`${m.subject}: ${m.score}`).join("<br>")||"No marks yet"}<br><br>
+    <b>Total: ${total} | Average: ${avg}</b><br>
+    Fees balance: UGX ${Number(l.totalFees||0)-paid}</div>`;
+}
+function addAnnouncement(){
+  db.collection("announcements").add({title:annTitle.value.trim(),text:annText.value.trim(),
+    by:currentUser.email,createdAt:ts()}).catch(e=>alert(e.message));
+}
+function addMessage(){
+  db.collection("messages").add({to:msgTo.value.trim(),text:msgText.value.trim(),
+    from:currentUser.email,createdAt:ts()}).catch(e=>alert(e.message));
+}
+function addStaff(){
+  db.collection("staff").add({name:staffName.value.trim(),role:staffRole.value.trim(),
+    phone:staffPhone.value.trim(),createdAt:ts()}).catch(e=>alert(e.message));
+}
+function addTimetable(){
+  db.collection("timetable").add({day:ttDay.value,className:ttClass.value.trim(),
+    time:ttTime.value.trim(),subject:ttSubject.value.trim(),createdAt:ts()}).catch(e=>alert(e.message));
+}
+function saveRole(){
+  db.collection("users").doc(roleEmail.value.trim().toLowerCase())
+    .set({role:roleSelect.value,createdAt:ts()})
+    .then(()=>alert("Role saved")).catch(e=>alert(e.message));
+}
+async function exportCSV(name){
+  const snap=await db.collection(name).get();
+  const rows=snap.docs.map(d=>d.data());
+  if(!rows.length) return alert("No data");
+  const keys=[...new Set(rows.flatMap(r=>Object.keys(r)))].filter(k=>k!=="createdAt");
+  const csv=[keys.join(",")].concat(rows.map(r=>keys.map(k=>`"${r[k]||""}"`).join(","))).join("\n");
+  const a=document.createElement("a");
+  a.href=URL.createObjectURL(new Blob([csv],{type:"text/csv"}));
+  a.download=name+".csv";a.click();
 }
 </script>
 </body>
