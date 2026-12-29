@@ -1,487 +1,326 @@
-<!DOCTYPE html>
-<html>
-<head>
-<meta name="viewport" content="width=device-width,initial-scale=1">
-<title>Elegu Islamic School</title>
-<style>
-body{font-family:Arial;margin:0;background:#eef4ef}
-header{background:#0b6b35;color:#fff;padding:14px;font-size:20px;font-weight:bold;display:flex;gap:12px;align-items:center}
-.logo{width:58px;height:58px;object-fit:contain;background:#fff;border-radius:12px}
-.card{background:#fff;margin:12px;padding:16px;border-radius:12px}
-input,select,textarea,button{width:100%;padding:12px;margin:6px 0;box-sizing:border-box;border-radius:8px}
-button{background:#0b6b35;color:#fff;border:0;font-weight:bold}
-.tiles{display:grid;grid-template-columns:1fr 1fr;gap:12px;padding:12px}
-.tile{height:110px;font-size:17px;border-radius:16px;line-height:1.4}
-.tile span{font-size:32px;display:block}
-.hidden{display:none}
-.item{border-bottom:1px solid #ddd;padding:10px 0}
-.small{width:auto;padding:7px 10px}
-.red{background:#b00020}
+<!DOCTYPE html><html><head><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Elegu Islamic School</title><style>
+body{font-family:Arial;margin:0;background:#eef4ef}header{background:#0b6b35;color:#fff;padding:14px;font-size:20px;font-weight:bold;display:flex;gap:12px;align-items:center}
+.logo{width:58px;height:58px;object-fit:contain;background:#fff;border-radius:12px}.card{background:#fff;margin:12px;padding:16px;border-radius:12px}
+input,select,textarea,button{width:100%;padding:12px;margin:6px 0;box-sizing:border-box;border-radius:8px}button{background:#0b6b35;color:#fff;border:0;font-weight:bold}
+.tiles{display:grid;grid-template-columns:1fr 1fr;gap:12px;padding:12px}.tile{height:105px;font-size:17px;border-radius:16px}.tile span{font-size:32px;display:block}
+.hidden{display:none}.item{border-bottom:1px solid #ddd;padding:10px 0}.small{width:auto;padding:7px 10px}.red{background:#b00020}
 .photo{width:64px;height:64px;object-fit:cover;border-radius:50%;vertical-align:middle;margin-right:10px}
-.phoneBtn{display:inline-block;background:#0b6b35;color:#fff;padding:8px 10px;border-radius:8px;text-decoration:none;margin:3px;font-size:14px}
-.tableWrap{overflow:auto}
-table{border-collapse:collapse;min-width:700px}
-th,td{border:1px solid #ccc;padding:6px;text-align:left}
-td input{width:70px;padding:8px;margin:0}
-.center{text-align:center}
-.bigLogo{width:110px;height:110px;object-fit:contain}
+.phoneBtn{display:inline-block;background:#0b6b35;color:#fff;padding:8px;border-radius:8px;text-decoration:none;margin:3px;font-size:14px}
+.tableWrap{overflow:auto}table{border-collapse:collapse;width:100%;min-width:650px}th,td{border:1px solid #999;padding:7px;text-align:left}td input{width:70px;padding:8px;margin:0}
+.center{text-align:center}.bigLogo{width:110px;height:110px;object-fit:contain}.amountBox{background:#e8f5e9;padding:14px;border-radius:10px;font-weight:bold;text-align:center}
+.chatBox{max-height:340px;overflow:auto;background:#f1f1f1;padding:10px;border-radius:12px}.bubble{background:#fff;padding:10px;border-radius:12px;margin:8px 0;max-width:85%}.mine{background:#d9f2df;margin-left:auto}
 @media print{.tiles,header,button{display:none}}
-</style>
-</head>
-<body>
-<header>
-<img class="logo schoolLogo" alt="">
-<div><span class="schoolName">Elegu Islamic School</span><br><small id="userInfo"></small></div>
-</header>
+</style></head><body>
+<header><img class="logo schoolLogo"><div><span class="schoolName">Elegu Islamic School</span><br><small id="userInfo"></small></div></header>
 
 <div id="loginBox" class="card center">
-<img class="bigLogo schoolLogo" alt="">
-<h2 class="schoolName">Elegu Islamic School</h2>
-<p id="schoolMotto"></p>
-<p id="schoolContact"></p>
-<h3>Fees Structure</h3>
-<div id="publicFees" style="white-space:pre-line;text-align:left">Loading fees structure...</div>
-<hr>
-<h3>Login</h3>
-<input id="email" type="email" placeholder="Email">
-<input id="password" type="password" placeholder="Password">
-<button onclick="login()">Login</button>
-<p id="loginMsg"></p>
-</div>
+<img class="bigLogo schoolLogo"><h2 class="schoolName">Elegu Islamic School</h2>
+<p id="schoolMotto"></p><p id="schoolContact"></p><h3>Fees Structure</h3>
+<div id="publicFees" style="white-space:pre-line;text-align:left"></div><hr><h3>Login</h3>
+<input id="email" type="email" placeholder="Email"><input id="password" type="password" placeholder="Password">
+<button onclick="login()">Login</button><p id="loginMsg"></p></div>
 
 <div id="app" class="hidden">
 <div class="tiles">
 <button class="tile" data-roles="admin,teacher" onclick="showPage('learnersPage')"><span>👨‍🎓</span>Learners</button>
 <button class="tile" data-roles="admin,teacher" onclick="showPage('attendancePage')"><span>✅</span>Attendance</button>
-<button class="tile" data-roles="admin,teacher,parent" onclick="showPage('marksPage')"><span>📝</span>Marks</button>
+<button class="tile" data-roles="admin,teacher,parent" onclick="showPage('marksPage')"><span>📝</span>Marksheet</button>
 <button class="tile" data-roles="admin,parent" onclick="showPage('feesPage')"><span>💰</span>Fees</button>
 <button class="tile" data-roles="admin,teacher,parent" onclick="showPage('reportPage')"><span>🎓</span>Report Card</button>
+<button class="tile" data-roles="admin,teacher" onclick="showPage('chatPage')"><span>💬</span>Staff Chat</button>
 <button class="tile" data-roles="admin,teacher,parent" onclick="showPage('annPage')"><span>📢</span>Announcements</button>
-<button class="tile" data-roles="admin,teacher,parent" onclick="showPage('msgPage')"><span>💬</span>Messages</button>
 <button class="tile" data-roles="admin" onclick="showPage('staffPage')"><span>👩‍🏫</span>Staff</button>
-<button class="tile" data-roles="admin,teacher,parent" onclick="showPage('timetablePage')"><span>🕒</span>Timetable</button>
+<button class="tile" data-roles="admin,teacher,parent" onclick="showPage('ttPage')"><span>🕒</span>Timetable</button>
 <button class="tile" data-roles="admin" onclick="showPage('usersPage')"><span>🔐</span>User Roles</button>
-<button class="tile" data-roles="admin" onclick="showPage('settingsPage')"><span>🏫</span>School Info</button>
-<button class="tile" data-roles="admin" onclick="showPage('backupPage')"><span>⬇️</span>Backup</button>
+<button class="tile" data-roles="admin" onclick="showPage('settingsPage')"><span>🏫</span>School Settings</button>
 <button class="tile red" onclick="logout()"><span>🚪</span>Logout</button>
 </div>
 
-<div id="learnersPage" class="page card">
-<h3>Register Learner Once</h3>
-<input id="learnerName" placeholder="Learner name">
-<select id="learnerClass" class="classSelect"></select>
-<input id="parentPhone" placeholder="Parent phone e.g. 07xxxxxxxx">
-<input id="totalFees" type="number" placeholder="Total fees e.g. 150000">
-<label>Learner photo</label>
-<input id="learnerPhoto" type="file" accept="image/*">
-<button onclick="addLearner()">Save Learner</button>
-<h3>Class List</h3>
+<div id="learnersPage" class="page card"><h3>Register Learner</h3>
+<input id="learnerName" placeholder="Learner name"><label>Date of Birth</label><input id="learnerDob" type="date">
+<label>Class</label><select id="learnerClass" class="classSelect" onchange="updateFeePreview()"></select>
+<label>Day or Boarding</label><select id="learnerType" onchange="updateFeePreview()"><option>Day</option><option>Boarding</option></select>
+<label>Meal</label><select id="learnerMeal" onchange="updateFeePreview()"><option>With meal</option><option>Without meal</option></select>
+<label>New or Continuing</label><select id="learnerStatus" onchange="updateFeePreview()"><option>New</option><option>Continuing</option></select>
+<div class="amountBox" id="feePreview"></div>
+<input id="parentPhone" placeholder="Parent telephone"><label>Photo</label><input id="learnerPhoto" type="file" accept="image/*">
+<button onclick="addLearner()">Save Learner</button><h3>Class List</h3>
 <input id="searchLearner" placeholder="Search name" oninput="renderLearners()">
 <select id="filterClass" onchange="renderLearners()"></select>
-<div id="learnersList">Loading...</div>
-</div>
+<button onclick="downloadClassListExcel()">Download Class List Excel</button>
+<div id="learnersList"></div></div>
 
-<div id="attendancePage" class="page card hidden">
-<h3>Attendance Today</h3>
-<select id="attFilter" onchange="renderAttendance()"></select>
-<div id="attendanceList">Loading...</div>
-</div>
+<div id="attendancePage" class="page card hidden"><h3>Attendance Today</h3>
+<select id="attFilter" onchange="renderAttendance()"></select><div id="attendanceList"></div></div>
 
-<div id="marksPage" class="page card hidden">
-<h3>Marks Entry Like Excel</h3>
-<select id="marksClass" onchange="renderMarksGrid()"></select>
-<select id="marksExam" onchange="renderMarksGrid()">
-<option>BOT</option><option>MOT</option><option>EOT</option>
-</select>
-<p>Tap a box, enter marks, then save all.</p>
+<div id="marksPage" class="page card hidden"><h3>Marksheet</h3>
+<label>Class</label><select id="marksClass" onchange="renderMarksGrid()"></select>
+<label>Exam</label><select id="marksExam" onchange="renderMarksGrid()"><option>BOT</option><option>MOT</option><option>EOT</option></select>
+<p>Subjects for selected class appear automatically.</p>
 <div class="tableWrap" id="marksGrid"></div>
 <button onclick="saveAllMarks()">Save All Marks</button>
-</div>
+<button onclick="downloadMarksheetExcel()">Download Marksheet Excel</button></div>
 
-<div id="feesPage" class="page card hidden">
-<h3>Add Fees Payment</h3>
-<select id="feeLearner"></select>
-<input id="feeAmount" type="number" placeholder="Amount paid">
-<input id="feeNote" placeholder="Note e.g. Term 1">
-<button onclick="addFee()">Save Payment</button>
-<h3>Fees Balance</h3>
-<div id="balanceList"></div>
-<h3>Payments</h3>
-<div id="feesList"></div>
-</div>
+<div id="feesPage" class="page card hidden"><h3>Fees Payment</h3>
+<select id="feeLearner"></select><input id="feeAmount" type="number" placeholder="Amount paid">
+<input id="feeNote" placeholder="Note"><button onclick="addFee()">Save Payment</button>
+<h3>Balance</h3><div id="balanceList"></div><h3>Payments</h3><div id="feesList"></div></div>
 
-<div id="reportPage" class="page card hidden">
-<h3>Report Card</h3>
+<div id="reportPage" class="page card hidden"><h3>Report Card</h3>
 <select id="reportLearner"></select>
 <select id="reportExam"><option>BOT</option><option>MOT</option><option>EOT</option></select>
-<button onclick="makeReport()">Make Report</button>
-<div id="reportBox"></div>
-<button onclick="window.print()">Print / Save PDF</button>
-</div>
+<input id="termInput" placeholder="Term e.g. Term 1 2026">
+<input id="teacherComment" placeholder="Class teacher comment">
+<input id="headComment" placeholder="Headteacher comment">
+<button onclick="makeReport()">Make Report</button><div id="reportBox"></div>
+<button onclick="downloadReportWord()">Download Report Word</button>
+<button onclick="window.print()">Print / PDF</button></div>
 
-<div id="annPage" class="page card hidden">
-<h3>Announcements</h3>
-<input id="annTitle" placeholder="Title">
-<textarea id="annText" placeholder="Write announcement"></textarea>
-<button onclick="addAnnouncement()">Post Announcement</button>
-<div id="annList"></div>
-</div>
+<div id="chatPage" class="page card hidden"><h3>Staff Group Chat</h3>
+<div id="staffChatList" class="chatBox"></div>
+<textarea id="staffChatText" placeholder="Message to all staff"></textarea>
+<button onclick="sendStaffChat()">Send to Group</button><hr><h3>Private Chat</h3>
+<select id="privateChatUser" onchange="renderPrivateChat()"></select>
+<div id="privateChatList" class="chatBox"></div>
+<textarea id="privateChatText" placeholder="Private message"></textarea>
+<button onclick="sendPrivateChat()">Send Private</button></div>
 
-<div id="msgPage" class="page card hidden">
-<h3>Messages</h3>
-<input id="msgTo" placeholder="To e.g. P.5 Teacher / Parent name">
-<textarea id="msgText" placeholder="Write message"></textarea>
-<button onclick="addMessage()">Send Message</button>
-<div id="msgList"></div>
-</div>
+<div id="annPage" class="page card hidden"><h3>Announcements</h3>
+<input id="annTitle" placeholder="Title"><textarea id="annText" placeholder="Announcement"></textarea>
+<button onclick="addAnnouncement()">Post</button><div id="annList"></div></div>
 
-<div id="staffPage" class="page card hidden">
-<h3>Add Staff</h3>
-<input id="staffName" placeholder="Staff name">
-<input id="staffRole" placeholder="Role e.g. P.5 Teacher">
-<input id="staffPhone" placeholder="Phone">
-<button onclick="addStaff()">Save Staff</button>
-<div id="staffList"></div>
-</div>
+<div id="staffPage" class="page card hidden"><h3>Staff</h3>
+<input id="staffName" placeholder="Name"><input id="staffRole" placeholder="Role">
+<input id="staffPhone" placeholder="Telephone"><button onclick="addStaff()">Save Staff</button>
+<div id="staffList"></div></div>
 
-<div id="timetablePage" class="page card hidden">
-<h3>Timetable</h3>
+<div id="ttPage" class="page card hidden"><h3>Timetable</h3>
 <select id="ttDay"><option>Monday</option><option>Tuesday</option><option>Wednesday</option><option>Thursday</option><option>Friday</option><option>Saturday</option></select>
-<select id="ttClass" class="classSelect"></select>
-<input id="ttTime" placeholder="Time e.g. 8:00 - 9:00">
-<input id="ttSubject" placeholder="Subject">
-<button onclick="addTimetable()">Save Timetable</button>
-<div id="timetableList"></div>
-</div>
+<select id="ttClass" class="classSelect"></select><input id="ttTime" placeholder="Time">
+<input id="ttSubject" placeholder="Subject"><button onclick="addTimetable()">Save</button>
+<div id="timetableList"></div></div>
 
-<div id="usersPage" class="page card hidden">
-<h3>Set User Role and Class</h3>
-<p>Teacher will see only the class you choose here.</p>
+<div id="usersPage" class="page card hidden"><h3>User Roles</h3>
 <input id="roleEmail" type="email" placeholder="User email">
-<select id="roleSelect">
-<option value="admin">Admin</option><option value="teacher">Teacher</option><option value="parent">Parent</option>
-</select>
+<select id="roleSelect"><option value="admin">Admin</option><option value="teacher">Teacher</option><option value="parent">Parent</option></select>
 <select id="roleClass" class="classSelect"></select>
-<button onclick="saveRole()">Save Role</button>
-<div id="rolesList"></div>
-</div>
+<button onclick="saveRole()">Save Role</button><div id="rolesList"></div></div>
 
-<div id="settingsPage" class="page card hidden">
-<h3>School Basic Information</h3>
-<input id="setSchoolName" placeholder="School name">
-<input id="setMotto" placeholder="Motto">
-<input id="setPhone" placeholder="School phone">
-<input id="setAddress" placeholder="Address">
-<label>Fees structure shown before login</label>
-<textarea id="setFees" rows="6" placeholder="Baby Class: UGX ...&#10;P.1 - P.3: UGX ...&#10;P.4 - P.7: UGX ..."></textarea>
-<label>Subjects, separate with commas</label>
-<textarea id="setSubjects" rows="3"></textarea>
-<label>School logo</label>
-<input id="setLogo" type="file" accept="image/*">
-<button onclick="saveSettings()">Save School Info</button>
-</div>
-
-<div id="backupPage" class="page card hidden">
-<h3>Backup / Export</h3>
-<button onclick="exportCSV('learners')">Export Learners</button>
-<button onclick="exportCSV('marks')">Export Marks</button>
-<button onclick="exportCSV('fees')">Export Fees</button>
-<button onclick="exportCSV('attendance')">Export Attendance</button>
-</div>
+<div id="settingsPage" class="page card hidden"><h3>School Settings - Admin Only</h3>
+<input id="setSchoolName" placeholder="School name"><input id="setMotto" placeholder="Motto">
+<input id="setPhone" placeholder="School telephone"><input id="setAddress" placeholder="Address">
+<label>Logo</label><input id="setLogo" type="file" accept="image/*">
+<h3>Edit Fees Structure Amounts</h3>
+<label>K1-K3 Day with meal</label><input id="feeKWith" type="number">
+<label>K1-K3 Day without meal</label><input id="feeKWithout" type="number">
+<label>K1-K3 Uniform</label><input id="feeKUniform" type="number">
+<label>P.1-P.3 Day with meal</label><input id="feeP13With" type="number">
+<label>P.1-P.3 Day without meal</label><input id="feeP13Without" type="number">
+<label>P.1-P.3 Boarding</label><input id="feeP13Boarding" type="number">
+<label>P.1-P.3 Uniform</label><input id="feeP13Uniform" type="number">
+<label>P.4-P.7 Day with meal</label><input id="feeP47With" type="number">
+<label>P.4-P.7 Day without meal</label><input id="feeP47Without" type="number">
+<label>P.4-P.7 Boarding</label><input id="feeP47Boarding" type="number">
+<label>P.4-P.7 Uniform</label><input id="feeP47Uniform" type="number">
+<h3>Edit Subjects</h3>
+<label>K1-K3 subjects</label><textarea id="setSubjectsK"></textarea>
+<label>P.1-P.3 subjects</label><textarea id="setSubjectsP13"></textarea>
+<label>P.4-P.7 subjects</label><textarea id="setSubjectsP47"></textarea>
+<button onclick="saveSettings()">Save Settings</button></div>
 </div>
 
 <script src="https://www.gstatic.com/firebasejs/10.12.2/firebase-app-compat.js"></script>
 <script src="https://www.gstatic.com/firebasejs/10.12.2/firebase-auth-compat.js"></script>
 <script src="https://www.gstatic.com/firebasejs/10.12.2/firebase-firestore-compat.js"></script>
 <script>
-const firebaseConfig={
-  apiKey:"AIzaSyB5W8mWc1CgmkoHeI0_ocEytpH2hiZQxDs",
-  authDomain:"elegu-islamic-school-app1.firebaseapp.com",
-  projectId:"elegu-islamic-school-app1",
-  storageBucket:"elegu-islamic-school-app1.firebasestorage.app",
-  messagingSenderId:"57459066983",
-  appId:"1:57459066983:web:1c09a1d58294f86f38acc2"
-};
-firebase.initializeApp(firebaseConfig);
-const auth=firebase.auth(), db=firebase.firestore();
-const CLASSES=["Baby","Middle","Top","P.1","P.2","P.3","P.4","P.5","P.6","P.7"];
-let learners=[],marks=[],fees=[],currentUser=null,currentRole="teacher",myClass="";
-let school={name:"Elegu Islamic School",motto:"",phone:"",address:"",feesStructure:"",logo:"",
-  subjects:"English,Maths,Science,SST,Quran,Arabic,Islamic Studies"};
-
-function classOptions(all){
-  return (all?`<option value="">All Classes</option>`:"")+
-    CLASSES.map(c=>`<option>${c}</option>`).join("");
-}
-document.querySelectorAll(".classSelect").forEach(s=>s.innerHTML=classOptions(false));
-filterClass.innerHTML=classOptions(true);
-attFilter.innerHTML=classOptions(true);
-marksClass.innerHTML=classOptions(true);
-
-function subjects(){ return (school.subjects||"").split(",").map(s=>s.trim()).filter(Boolean); }
-function ts(){ return firebase.firestore.FieldValue.serverTimestamp(); }
-function showPage(id){
-  document.querySelectorAll(".page").forEach(p=>p.classList.add("hidden"));
-  document.getElementById(id).classList.remove("hidden");
-}
-function login(){ auth.signInWithEmailAndPassword(email.value.trim(),password.value).catch(e=>loginMsg.textContent=e.message); }
-function logout(){ auth.signOut(); }
-function visibleLearners(){
-  if(currentRole==="teacher" && myClass) return learners.filter(l=>l.className===myClass);
-  return learners;
-}
-function phoneButtons(phone){
-  if(!phone) return "";
-  let p=phone.replace(/\s/g,"");
-  let wa=p.startsWith("0")?"256"+p.slice(1):p.replace("+","");
-  return `<br><a class="phoneBtn" href="tel:${p}">📞 Call</a>
-  <a class="phoneBtn" href="sms:${p}">✉️ SMS</a>
-  <a class="phoneBtn" href="https://wa.me/${wa}" target="_blank">💬 WhatsApp</a>`;
-}
-function applySchool(){
-  document.querySelectorAll(".schoolName").forEach(e=>e.textContent=school.name||"Elegu Islamic School");
-  document.querySelectorAll(".schoolLogo").forEach(e=>e.src=school.logo||"");
-  schoolMotto.textContent=school.motto||"";
-  schoolContact.innerHTML=(school.address||"")+"<br>"+phoneButtons(school.phone);
-  publicFees.textContent=school.feesStructure||"Fees structure not added yet. Admin should add it in School Info.";
-  setSchoolName.value=school.name||""; setMotto.value=school.motto||"";
-  setPhone.value=school.phone||""; setAddress.value=school.address||"";
-  setFees.value=school.feesStructure||""; setSubjects.value=school.subjects||"";
-}
-db.collection("settings").doc("school").onSnapshot(doc=>{
-  if(doc.exists) school={...school,...doc.data()};
-  applySchool(); renderMarksGrid();
-},e=>{ publicFees.textContent="Fees structure will appear after admin saves School Info."; });
-
-auth.onAuthStateChanged(async user=>{
-  currentUser=user;
-  loginBox.classList.toggle("hidden",!!user);
-  app.classList.toggle("hidden",!user);
-  if(!user){userInfo.textContent="";return;}
-  const doc=await db.collection("users").doc(user.email.toLowerCase()).get();
-  currentRole=doc.exists?doc.data().role:(user.email.includes("admin")?"admin":"teacher");
-  myClass=doc.exists?(doc.data().className||""):"";
-  userInfo.textContent=user.email+" ("+currentRole+(myClass?" - "+myClass:"")+")";
-  document.querySelectorAll("[data-roles]").forEach(el=>{
-    el.classList.toggle("hidden",!el.dataset.roles.split(",").includes(currentRole));
-  });
-  if(currentRole==="teacher" && myClass){
-    learnerClass.value=myClass; learnerClass.disabled=true;
-    filterClass.value=myClass; filterClass.disabled=true;
-    attFilter.value=myClass; attFilter.disabled=true;
-    marksClass.value=myClass; marksClass.disabled=true;
-    ttClass.value=myClass; ttClass.disabled=true;
-  }
-  startRealtime();
-});
-
+firebase.initializeApp({apiKey:"AIzaSyB5W8mWc1CgmkoHeI0_ocEytpH2hiZQxDs",authDomain:"elegu-islamic-school-app1.firebaseapp.com",projectId:"elegu-islamic-school-app1",storageBucket:"elegu-islamic-school-app1.firebasestorage.app",messagingSenderId:"57459066983",appId:"1:57459066983:web:1c09a1d58294f86f38acc2"});
+const auth=firebase.auth(),db=firebase.firestore();
+const CLASSES=["K1","K2","K3","P.1","P.2","P.3","P.4","P.5","P.6","P.7"];
+let learners=[],marks=[],fees=[],users=[],privateMessages=[],currentUser=null,currentRole="teacher",myClass="",lastReportHTML="",lastReportName="report";
+let school={name:"Elegu Islamic School",motto:"",phone:"",address:"",logo:"",
+ subjectsK:"Language Development 1 (LA5),Number Concept (LA4),Health Habits (LA3),Language Development 2 (LA2),Social Development (LA1),Drawing",
+ subjectsP13:"English Language,Mathematics,Literacy A (SCI),Literacy B (SST),Reading,Writing,Religious Education",
+ subjectsP47:"English Language,Mathematics,Science,Social Studies,Religious Education",
+ feesAmounts:{kWith:240000,kWithout:170000,kUniform:45000,p13With:255000,p13Without:185000,p13Boarding:335000,p13Uniform:50000,p47With:260000,p47Without:190000,p47Boarding:360000,p47Uniform:55000}};
+const $=id=>document.getElementById(id);
+function ts(){return firebase.firestore.FieldValue.serverTimestamp()}
+function showPage(id){document.querySelectorAll(".page").forEach(p=>p.classList.add("hidden"));$(id).classList.remove("hidden")}
+function login(){auth.signInWithEmailAndPassword(email.value.trim(),password.value).catch(e=>loginMsg.textContent=e.message)}
+function logout(){auth.signOut()}
+function level(c){return["K1","K2","K3"].includes(c)?"K":["P.1","P.2","P.3"].includes(c)?"P13":"P47"}
+function subjectsForClass(c){let t=level(c)=="K"?school.subjectsK:level(c)=="P13"?school.subjectsP13:school.subjectsP47;return(t||"").split(",").map(s=>s.trim()).filter(Boolean)}
+function visibleLearners(){return currentRole=="teacher"&&myClass?learners.filter(l=>l.className==myClass):learners}
+function phoneButtons(p){if(!p)return"";let x=p.replace(/\s/g,""),wa=x.startsWith("0")?"256"+x.slice(1):x.replace("+","");return`<br><a class="phoneBtn" href="tel:${x}">📞 Call</a><a class="phoneBtn" href="sms:${x}">✉️ SMS</a><a class="phoneBtn" href="https://wa.me/${wa}">💬 WhatsApp</a>`}
+function calculateFees(c,type,meal,status){let f=school.feesAmounts,total,uniform;
+ if(level(c)=="K"){uniform=f.kUniform;total=type=="Boarding"?0:meal=="With meal"?f.kWith:f.kWithout}
+ else if(level(c)=="P13"){uniform=f.p13Uniform;total=type=="Boarding"?f.p13Boarding:meal=="With meal"?f.p13With:f.p13Without}
+ else{uniform=f.p47Uniform;total=type=="Boarding"?f.p47Boarding:meal=="With meal"?f.p47With:f.p47Without}
+ if(status=="Continuing")total-=uniform;return Number(total||0)}
+function updateFeePreview(){if(learnerType.value=="Boarding"){learnerMeal.value="With meal";learnerMeal.disabled=true}else learnerMeal.disabled=false;
+ let a=calculateFees(learnerClass.value,learnerType.value,learnerMeal.value,learnerStatus.value);
+ feePreview.textContent=a>0?`${learnerClass.value}, ${learnerType.value}, ${learnerMeal.value}, ${learnerStatus.value} = UGX ${a.toLocaleString()}`:"No boarding for K1-K3";return a}
+function feesText(){let f=school.feesAmounts;return`DAY WITH MEAL (New)\nK1-K3: UGX ${f.kWith.toLocaleString()}\nP.1-P.3: UGX ${f.p13With.toLocaleString()}\nP.4-P.7: UGX ${f.p47With.toLocaleString()}\n\nDAY WITHOUT MEAL (New)\nK1-K3: UGX ${f.kWithout.toLocaleString()}\nP.1-P.3: UGX ${f.p13Without.toLocaleString()}\nP.4-P.7: UGX ${f.p47Without.toLocaleString()}\n\nBOARDING (New)\nP.1-P.3: UGX ${f.p13Boarding.toLocaleString()}\nP.4-P.7: UGX ${f.p47Boarding.toLocaleString()}\n\nContinuing subtract uniform:\nK1-K3 ${f.kUniform.toLocaleString()}, P.1-P.3 ${f.p13Uniform.toLocaleString()}, P.4-P.7 ${f.p47Uniform.toLocaleString()}`}
+function applySchool(){document.querySelectorAll(".schoolName").forEach(e=>e.textContent=school.name);document.querySelectorAll(".schoolLogo").forEach(e=>e.src=school.logo||"");
+ schoolMotto.textContent=school.motto||"";schoolContact.innerHTML=(school.address||"")+"<br>"+phoneButtons(school.phone);publicFees.textContent=feesText();
+ setSchoolName.value=school.name||"";setMotto.value=school.motto||"";setPhone.value=school.phone||"";setAddress.value=school.address||"";
+ setSubjectsK.value=school.subjectsK;setSubjectsP13.value=school.subjectsP13;setSubjectsP47.value=school.subjectsP47;
+ let f=school.feesAmounts;feeKWith.value=f.kWith;feeKWithout.value=f.kWithout;feeKUniform.value=f.kUniform;
+ feeP13With.value=f.p13With;feeP13Without.value=f.p13Without;feeP13Boarding.value=f.p13Boarding;feeP13Uniform.value=f.p13Uniform;
+ feeP47With.value=f.p47With;feeP47Without.value=f.p47Without;feeP47Boarding.value=f.p47Boarding;feeP47Uniform.value=f.p47Uniform;
+ updateFeePreview();renderMarksGrid()}
+document.querySelectorAll(".classSelect").forEach(s=>s.innerHTML=CLASSES.map(c=>`<option>${c}</option>`).join(""));
+filterClass.innerHTML=`<option value="">All Classes</option>`+CLASSES.map(c=>`<option>${c}</option>`).join("");
+attFilter.innerHTML=filterClass.innerHTML;marksClass.innerHTML=CLASSES.map(c=>`<option>${c}</option>`).join("");
+db.collection("settings").doc("school").onSnapshot(d=>{if(d.exists){let x=d.data();school={...school,...x,feesAmounts:{...school.feesAmounts,...(x.feesAmounts||{})}}}applySchool()},e=>applySchool());
+auth.onAuthStateChanged(async user=>{currentUser=user;loginBox.classList.toggle("hidden",!!user);app.classList.toggle("hidden",!user);
+ if(!user)return;let d=await db.collection("users").doc(user.email.toLowerCase()).get();
+ currentRole=d.exists?d.data().role:user.email.includes("admin")?"admin":"teacher";myClass=d.exists?d.data().className||"":"";
+ userInfo.textContent=user.email+" ("+currentRole+(myClass?" - "+myClass:"")+")";
+ document.querySelectorAll("[data-roles]").forEach(e=>e.classList.toggle("hidden",!e.dataset.roles.split(",").includes(currentRole)));
+ if(currentRole=="teacher"&&myClass){[learnerClass,filterClass,attFilter,marksClass,ttClass].forEach(s=>{s.value=myClass;s.disabled=true})}
+ updateFeePreview();startRealtime()});
 function startRealtime(){
-  db.collection("learners").orderBy("name").onSnapshot(snap=>{
-    learners=snap.docs.map(d=>({id:d.id,...d.data()}));
-    fillLearnerSelects(); renderLearners(); renderAttendance(); renderBalances(); renderMarksGrid();
-  },e=>learnersList.textContent=e.message);
-
-  db.collection("marks").onSnapshot(snap=>{
-    marks=snap.docs.map(d=>({id:d.id,...d.data()}));
-    renderMarksGrid();
-  });
-  db.collection("fees").orderBy("createdAt","desc").onSnapshot(snap=>{
-    fees=snap.docs.map(d=>({id:d.id,...d.data()}));
-    feesList.innerHTML=fees.map(f=>
-      `<div class="item"><b>${f.learnerName}</b> (${f.className||""}) - UGX ${f.amount}<br>${f.note||""}</div>`).join("");
-    renderBalances();
-  });
-  db.collection("announcements").orderBy("createdAt","desc").onSnapshot(snap=>{
-    annList.innerHTML=snap.docs.map(d=>{const a=d.data();
-      return `<div class="item"><b>${a.title}</b><br>${a.text}<br><small>${a.by||""}</small></div>`;}).join("");
-  });
-  db.collection("messages").orderBy("createdAt","desc").onSnapshot(snap=>{
-    msgList.innerHTML=snap.docs.map(d=>{const m=d.data();
-      return `<div class="item"><b>To: ${m.to}</b><br>${m.text}<br><small>From ${m.from||""}</small></div>`;}).join("");
-  });
-  db.collection("staff").orderBy("name").onSnapshot(snap=>{
-    staffList.innerHTML=snap.docs.map(d=>{const s=d.data();
-      return `<div class="item"><b>${s.name}</b><br>${s.role||""}<br>${s.phone||""}${phoneButtons(s.phone)}</div>`;}).join("");
-  });
-  db.collection("timetable").orderBy("createdAt","desc").onSnapshot(snap=>{
-    let rows=snap.docs.map(d=>d.data());
-    if(currentRole==="teacher"&&myClass) rows=rows.filter(t=>t.className===myClass);
-    timetableList.innerHTML=rows.map(t=>
-      `<div class="item"><b>${t.day} ${t.className}</b><br>${t.time} - ${t.subject}</div>`).join("");
-  });
-  db.collection("users").onSnapshot(snap=>{
-    rolesList.innerHTML=snap.docs.map(d=>
-      `<div class="item"><b>${d.id}</b> - ${d.data().role} ${d.data().className||""}</div>`).join("");
-  });
-}
-
-function fillLearnerSelects(){
-  const list=visibleLearners();
-  const options=list.length
-    ? list.map(l=>`<option value="${l.id}">${l.name} - ${l.className}</option>`).join("")
-    : `<option value="">Register a learner first</option>`;
-  feeLearner.innerHTML=options;
-  reportLearner.innerHTML=options;
-}
-function selectedLearner(id){ return learners.find(l=>l.id===document.getElementById(id).value); }
-
-function renderLearners(){
-  const q=(searchLearner.value||"").toLowerCase(), c=filterClass.value;
-  learnersList.innerHTML=visibleLearners()
-    .filter(l=>(!c||l.className===c)&&l.name.toLowerCase().includes(q))
-    .map(l=>`<div class="item">
-      ${l.photo?`<img class="photo" src="${l.photo}">`:""}
-      <b>${l.name}</b> - ${l.className}<br>${l.parentPhone||""}${phoneButtons(l.parentPhone)}
-      <br><button class="small red" onclick="deleteLearner('${l.id}')">Delete</button></div>`)
-    .join("")||"No learners found";
-}
-function renderAttendance(){
-  const c=attFilter.value;
-  attendanceList.innerHTML=visibleLearners().filter(l=>!c||l.className===c).map(l=>
-    `<div class="item">${l.photo?`<img class="photo" src="${l.photo}">`:""}
-    <b>${l.name}</b> - ${l.className}<br>
-    <button class="small" onclick="markAttendance('${l.id}','Present')">Present</button>
-    <button class="small red" onclick="markAttendance('${l.id}','Absent')">Absent</button>
-    <span id="att-${l.id}"></span></div>`).join("")||"No learners";
-  loadAttendance();
-}
-function renderMarksGrid(){
-  if(!document.getElementById("marksGrid")) return;
-  const c=marksClass.value, exam=marksExam.value, subs=subjects();
-  const list=visibleLearners().filter(l=>!c||l.className===c);
-  if(!list.length){ marksGrid.innerHTML="No learners in this class"; return; }
-  marksGrid.innerHTML=`<table><tr><th>Learner</th>${subs.map(s=>`<th>${s}</th>`).join("")}</tr>`+
-    list.map(l=>`<tr><td><b>${l.name}</b><br>${l.className}</td>`+
-      subs.map((s,i)=>{
-        const m=marks.find(x=>x.learnerId===l.id&&x.subject===s&&x.exam===exam);
-        return `<td><input type="number" id="mk-${l.id}-${i}" value="${m?m.score:""}"></td>`;
-      }).join("")+"</tr>").join("")+"</table>";
-}
-async function saveAllMarks(){
-  const exam=marksExam.value, subs=subjects(), c=marksClass.value;
-  const list=visibleLearners().filter(l=>!c||l.className===c);
-  const batch=db.batch(); let count=0;
-  list.forEach(l=>subs.forEach((s,i)=>{
-    const v=document.getElementById(`mk-${l.id}-${i}`).value;
-    if(v!==""){
-      const ref=db.collection("marks").doc(`${l.id}_${exam}_${s.replace(/\W/g,"_")}`);
-      batch.set(ref,{learnerId:l.id,learnerName:l.name,className:l.className,
-        subject:s,exam,score:Number(v),createdAt:ts()});
-      count++;
-    }
-  }));
-  await batch.commit();
-  alert(count+" marks saved");
-}
-function renderBalances(){
-  balanceList.innerHTML=visibleLearners().map(l=>{
-    const paid=fees.filter(f=>f.learnerId===l.id).reduce((s,f)=>s+Number(f.amount||0),0);
-    const total=Number(l.totalFees||0);
-    return `<div class="item"><b>${l.name}</b> - ${l.className}<br>
-      Total: UGX ${total} | Paid: UGX ${paid} | <b>Balance: UGX ${total-paid}</b></div>`;
-  }).join("");
-}
-function imageToData(file,size){
-  return new Promise(resolve=>{
-    if(!file) return resolve("");
-    const img=new Image(), reader=new FileReader();
-    reader.onload=()=>{ img.src=reader.result; };
-    img.onload=()=>{
-      const canvas=document.createElement("canvas");
-      const scale=Math.min(1,size/Math.max(img.width,img.height));
-      canvas.width=img.width*scale; canvas.height=img.height*scale;
-      canvas.getContext("2d").drawImage(img,0,0,canvas.width,canvas.height);
-      resolve(canvas.toDataURL("image/jpeg",0.75));
-    };
-    reader.readAsDataURL(file);
-  });
-}
-async function addLearner(){
-  if(!learnerName.value.trim()) return alert("Write learner name");
-  const photo=await imageToData(learnerPhoto.files[0],300);
-  db.collection("learners").add({
-    name:learnerName.value.trim(),
-    className:(currentRole==="teacher"&&myClass)?myClass:learnerClass.value,
-    parentPhone:parentPhone.value.trim(),totalFees:Number(totalFees.value||0),
-    photo,createdAt:ts()
-  }).then(()=>{learnerName.value="";parentPhone.value="";totalFees.value="";learnerPhoto.value="";
-    alert("Learner registered");}).catch(e=>alert(e.message));
-}
-function deleteLearner(id){ if(confirm("Delete learner?")) db.collection("learners").doc(id).delete(); }
-function today(){ return new Date().toISOString().slice(0,10); }
-function markAttendance(id,status){
-  const l=learners.find(x=>x.id===id);
-  db.collection("attendance").doc(today()+"_"+id).set({
-    date:today(),learnerId:id,name:l.name,className:l.className,status,createdAt:ts()
-  }).catch(e=>alert(e.message));
-}
-function loadAttendance(){
-  db.collection("attendance").where("date","==",today()).onSnapshot(snap=>{
-    snap.docs.forEach(d=>{const a=d.data(),el=document.getElementById("att-"+a.learnerId);
-      if(el) el.textContent=" "+a.status;});
-  });
-}
-function addFee(){
-  const l=selectedLearner("feeLearner");
-  if(!l) return alert("Register a learner first");
-  db.collection("fees").add({learnerId:l.id,learnerName:l.name,className:l.className,
-    amount:Number(feeAmount.value),note:feeNote.value.trim(),createdAt:ts()})
-    .then(()=>alert("Payment saved")).catch(e=>alert(e.message));
-}
-function makeReport(){
-  const l=selectedLearner("reportLearner");
-  if(!l) return alert("Register a learner first");
-  const my=marks.filter(m=>m.learnerId===l.id&&m.exam===reportExam.value);
-  const total=my.reduce((s,m)=>s+Number(m.score||0),0);
-  const avg=my.length?Math.round(total/my.length):0;
-  reportBox.innerHTML=`<div class="item center">
-    <img class="bigLogo" src="${school.logo||""}">
-    <h3>${school.name}</h3><p>${school.motto||""}</p>
-    ${l.photo?`<img class="photo" src="${l.photo}">`:""}
-    <b>${l.name}</b> - ${l.className} - ${reportExam.value}<br><br>
-    <div style="text-align:left">${my.map(m=>`${m.subject}: ${m.score}`).join("<br>")||"No marks yet"}</div>
-    <br><b>Total: ${total} | Average: ${avg}</b></div>`;
-}
-function addAnnouncement(){
-  db.collection("announcements").add({title:annTitle.value.trim(),text:annText.value.trim(),
-    by:currentUser.email,createdAt:ts()}).catch(e=>alert(e.message));
-}
-function addMessage(){
-  db.collection("messages").add({to:msgTo.value.trim(),text:msgText.value.trim(),
-    from:currentUser.email,createdAt:ts()}).catch(e=>alert(e.message));
-}
-function addStaff(){
-  db.collection("staff").add({name:staffName.value.trim(),role:staffRole.value.trim(),
-    phone:staffPhone.value.trim(),createdAt:ts()}).catch(e=>alert(e.message));
-}
-function addTimetable(){
-  db.collection("timetable").add({day:ttDay.value,className:ttClass.value,
-    time:ttTime.value.trim(),subject:ttSubject.value.trim(),createdAt:ts()}).catch(e=>alert(e.message));
-}
-function saveRole(){
-  db.collection("users").doc(roleEmail.value.trim().toLowerCase())
-    .set({role:roleSelect.value,className:roleSelect.value==="teacher"?roleClass.value:"",createdAt:ts()})
-    .then(()=>alert("Role saved")).catch(e=>alert(e.message));
-}
-async function saveSettings(){
-  const logo=await imageToData(setLogo.files[0],400);
-  db.collection("settings").doc("school").set({
-    name:setSchoolName.value.trim(),motto:setMotto.value.trim(),phone:setPhone.value.trim(),
-    address:setAddress.value.trim(),feesStructure:setFees.value.trim(),
-    subjects:setSubjects.value.trim(),logo:logo||school.logo||"",updatedAt:ts()
-  },{merge:true}).then(()=>alert("School info saved")).catch(e=>alert(e.message));
-}
-async function exportCSV(name){
-  const snap=await db.collection(name).get();
-  const rows=snap.docs.map(d=>d.data());
-  if(!rows.length) return alert("No data");
-  const keys=[...new Set(rows.flatMap(r=>Object.keys(r)))].filter(k=>k!=="createdAt"&&k!=="photo");
-  const csv=[keys.join(",")].concat(rows.map(r=>keys.map(k=>`"${r[k]||""}"`).join(","))).join("\n");
-  const a=document.createElement("a");
-  a.href=URL.createObjectURL(new Blob([csv],{type:"text/csv"}));
-  a.download=name+".csv";a.click();
-}
-applySchool();
-</script>
-</body>
-</html>
+ db.collection("learners").orderBy("name").onSnapshot(s=>{learners=s.docs.map(d=>({id:d.id,...d.data()}));fillSelects();renderLearners();renderAttendance();renderBalances();renderMarksGrid()});
+ db.collection("marks").onSnapshot(s=>{marks=s.docs.map(d=>({id:d.id,...d.data()}));renderMarksGrid()});
+ db.collection("fees").orderBy("createdAt","desc").onSnapshot(s=>{fees=s.docs.map(d=>({id:d.id,...d.data()}));
+  feesList.innerHTML=fees.map(f=>`<div class="item"><b>${f.learnerName}</b> ${f.className} - UGX ${Number(f.amount).toLocaleString()} ${f.note||""}
+  ${currentRole=="admin"?`<button class="small red" onclick="delDoc('fees','${f.id}')">Delete</button>`:""}</div>`).join("");renderBalances()});
+ db.collection("staffChat").orderBy("createdAt").onSnapshot(s=>{staffChatList.innerHTML=s.docs.map(d=>{let m=d.data();
+  return`<div class="bubble ${m.from==currentUser.email?"mine":""}"><b>${m.from}</b> <small>${m.role} ${m.className||""}</small><br>${m.text}</div>`}).join("")||"No messages";
+  staffChatList.scrollTop=999999});
+ db.collection("privateMessages").where("participants","array-contains",currentUser.email.toLowerCase()).onSnapshot(s=>{
+  privateMessages=s.docs.map(d=>d.data()).sort((a,b)=>(a.createdAt?.seconds||0)-(b.createdAt?.seconds||0));renderPrivateChat()});
+ db.collection("announcements").orderBy("createdAt","desc").onSnapshot(s=>{annList.innerHTML=s.docs.map(d=>{let a=d.data();
+  return`<div class="item"><b>${a.title}</b><br>${a.text}<br><small>${a.by}</small>
+  ${currentRole=="admin"?`<button class="small red" onclick="delDoc('announcements','${d.id}')">Delete</button>`:""}</div>`}).join("")});
+ db.collection("staff").orderBy("name").onSnapshot(s=>{staffList.innerHTML=s.docs.map(d=>{let x=d.data();
+  return`<div class="item"><b>${x.name}</b><br>${x.role}<br>${x.phone}${phoneButtons(x.phone)}
+  <button class="small red" onclick="delDoc('staff','${d.id}')">Delete</button></div>`}).join("")});
+ db.collection("timetable").orderBy("createdAt","desc").onSnapshot(s=>{let r=s.docs.map(d=>({id:d.id,...d.data()}));
+  if(currentRole=="teacher"&&myClass)r=r.filter(t=>t.className==myClass);
+  timetableList.innerHTML=r.map(t=>`<div class="item"><b>${t.day} ${t.className}</b><br>${t.time} - ${t.subject}
+  ${currentRole=="admin"?`<button class="small red" onclick="delDoc('timetable','${t.id}')">Delete</button>`:""}</div>`).join("")});
+ db.collection("users").onSnapshot(s=>{users=s.docs.map(d=>({email:d.id,...d.data()}));
+  rolesList.innerHTML=users.map(u=>`<div class="item"><b>${u.email}</b> - ${u.role} ${u.className||""}</div>`).join("");
+  let st=users.filter(u=>["admin","teacher"].includes(u.role)&&u.email!=currentUser.email.toLowerCase());
+  privateChatUser.innerHTML=st.length?st.map(u=>`<option value="${u.email}">${u.email} (${u.role} ${u.className||""})</option>`).join(""):`<option value="">No other staff yet</option>`;
+  renderPrivateChat()})}
+function delDoc(c,id){if(confirm("Delete?"))db.collection(c).doc(id).delete()}
+function fillSelects(){let o=visibleLearners().length?visibleLearners().map(l=>`<option value="${l.id}">${l.name} - ${l.className}</option>`).join(""):`<option value="">Register learner first</option>`;
+ feeLearner.innerHTML=o;reportLearner.innerHTML=o}
+function selected(id){return learners.find(l=>l.id==$(id).value)}
+function renderLearners(){let q=searchLearner.value.toLowerCase(),c=filterClass.value;
+ learnersList.innerHTML=visibleLearners().filter(l=>(!c||l.className==c)&&l.name.toLowerCase().includes(q)).map(l=>`<div class="item">
+ ${l.photo?`<img class="photo" src="${l.photo}">`:`<span class="photo" style="display:inline-block;background:#ddd;text-align:center;line-height:64px">👨‍🎓</span>`}
+ <b>${l.name}</b><br>📞 ${l.parentPhone||"No telephone"}${phoneButtons(l.parentPhone)}<br>🎂 DOB: ${l.dob||"Not added"}
+ ${currentRole=="admin"?`<br><button class="small" onclick="editLearner('${l.id}')">Edit</button>
+ <button class="small red" onclick="delDoc('learners','${l.id}')">Delete</button>`:""}</div>`).join("")||"No learners"}
+async function editLearner(id){let l=learners.find(x=>x.id==id);
+ let name=prompt("Name",l.name);if(!name)return;let dob=prompt("DOB YYYY-MM-DD",l.dob||"");
+ let phone=prompt("Telephone",l.parentPhone||"");let cls=prompt("Class K1,K2,K3,P.1...P.7",l.className);
+ let type=prompt("Day or Boarding",l.learnerType||"Day");let meal=prompt("With meal or Without meal",l.learnerMeal||"With meal");
+ let status=prompt("New or Continuing",l.learnerStatus||"New");
+ await db.collection("learners").doc(id).update({name,dob,parentPhone:phone,className:cls,learnerType:type,learnerMeal:meal,learnerStatus:status,
+ totalFees:calculateFees(cls,type,meal,status)});alert("Learner updated")}
+function renderAttendance(){let c=attFilter.value;
+ attendanceList.innerHTML=visibleLearners().filter(l=>!c||l.className==c).map(l=>`<div class="item">
+ ${l.photo?`<img class="photo" src="${l.photo}">`:""}<b>${l.name}</b> - ${l.className}<br>
+ <button class="small" onclick="markAttendance('${l.id}','Present')">Present</button>
+ <button class="small red" onclick="markAttendance('${l.id}','Absent')">Absent</button>
+ <span id="att-${l.id}"></span></div>`).join("")||"No learners";
+ db.collection("attendance").where("date","==",new Date().toISOString().slice(0,10)).onSnapshot(s=>s.docs.forEach(d=>{
+  let a=d.data(),e=$("att-"+a.learnerId);if(e)e.textContent=" "+a.status}))}
+function markAttendance(id,status){let l=learners.find(x=>x.id==id),today=new Date().toISOString().slice(0,10);
+ db.collection("attendance").doc(today+"_"+id).set({date:today,learnerId:id,name:l.name,className:l.className,status,createdAt:ts()})}
+function learnerMarks(l,exam){return subjectsForClass(l.className).map(s=>{let m=marks.find(x=>x.learnerId==l.id&&x.subject==s&&x.exam==exam);
+ return{subject:s,score:m?Number(m.score):null}})}
+function renderMarksGrid(){if(!$("marksGrid"))return;let c=marksClass.value,exam=marksExam.value,subs=subjectsForClass(c);
+ let list=visibleLearners().filter(l=>l.className==c);
+ if(!list.length){marksGrid.innerHTML="No learners in "+c;return}
+ marksGrid.innerHTML=`<table><tr><th>Learner</th>${subs.map(s=>`<th>${s}</th>`).join("")}<th>Total</th></tr>`+
+ list.map(l=>{let rows=learnerMarks(l,exam),total=rows.reduce((a,r)=>a+(r.score||0),0);
+ return`<tr><td><b>${l.name}</b></td>${rows.map((r,i)=>`<td><input type="number" id="mk-${l.id}-${i}" value="${r.score??""}"></td>`).join("")}<td><b>${total}</b></td></tr>`}).join("")+"</table>"}
+async function saveAllMarks(){let c=marksClass.value,exam=marksExam.value,subs=subjectsForClass(c),batch=db.batch(),n=0;
+ visibleLearners().filter(l=>l.className==c).forEach(l=>subs.forEach((s,i)=>{let v=$(`mk-${l.id}-${i}`).value;
+ if(v!==""){batch.set(db.collection("marks").doc(`${l.id}_${exam}_${s.replace(/\W/g,"_")}`),
+ {learnerId:l.id,learnerName:l.name,className:l.className,subject:s,exam,score:Number(v),createdAt:ts()});n++}}));
+ await batch.commit();alert(n+" marks saved")}
+function renderBalances(){balanceList.innerHTML=visibleLearners().map(l=>{let paid=fees.filter(f=>f.learnerId==l.id).reduce((a,f)=>a+Number(f.amount||0),0),t=Number(l.totalFees||0);
+ return`<div class="item"><b>${l.name}</b> - ${l.className}<br>${l.learnerType||""} ${l.learnerMeal||""} ${l.learnerStatus||""}<br>
+ Total UGX ${t.toLocaleString()} | Paid UGX ${paid.toLocaleString()} | <b>Balance UGX ${(t-paid).toLocaleString()}</b></div>`}).join("")}
+function imageToData(file,size){return new Promise(r=>{if(!file)return r("");let img=new Image(),rd=new FileReader();
+ rd.onload=()=>img.src=rd.result;img.onload=()=>{let cv=document.createElement("canvas"),sc=Math.min(1,size/Math.max(img.width,img.height));
+ cv.width=img.width*sc;cv.height=img.height*sc;cv.getContext("2d").drawImage(img,0,0,cv.width,cv.height);r(cv.toDataURL("image/jpeg",.75))};rd.readAsDataURL(file)})}
+async function addLearner(){if(!learnerName.value.trim())return alert("Write name");
+ let cls=currentRole=="teacher"&&myClass?myClass:learnerClass.value,total=calculateFees(cls,learnerType.value,learnerMeal.value,learnerStatus.value);
+ if(total<=0)return alert("No boarding for K1-K3");let photo=await imageToData(learnerPhoto.files[0],300);
+ await db.collection("learners").add({name:learnerName.value.trim(),dob:learnerDob.value,className:cls,learnerType:learnerType.value,
+ learnerMeal:learnerMeal.value,learnerStatus:learnerStatus.value,parentPhone:parentPhone.value.trim(),totalFees:total,photo,createdAt:ts()});
+ learnerName.value="";learnerDob.value="";parentPhone.value="";learnerPhoto.value="";alert("Registered. UGX "+total.toLocaleString())}
+function addFee(){let l=selected("feeLearner");if(!l)return alert("Register learner first");
+ db.collection("fees").add({learnerId:l.id,learnerName:l.name,className:l.className,amount:Number(feeAmount.value),note:feeNote.value,createdAt:ts()}).then(()=>alert("Payment saved"))}
+function remark(s){return s==null?"":s>=80?"Excellent":s>=70?"Very Good":s>=60?"Good":s>=50?"Fair":"Needs Improvement"}
+function uneb(s){return s>=90?["D1",1]:s>=80?["D2",2]:s>=70?["C3",3]:s>=60?["C4",4]:s>=55?["C5",5]:s>=50?["C6",6]:s>=45?["P7",7]:s>=35?["P8",8]:["F9",9]}
+function makeReport(){let l=selected("reportLearner");if(!l)return alert("Register learner first");
+ let exam=reportExam.value,rows=learnerMarks(l,exam),total=rows.reduce((a,r)=>a+(r.score||0),0);
+ let classmates=learners.filter(x=>x.className==l.className);
+ let totals=classmates.map(x=>({id:x.id,total:learnerMarks(x,exam).reduce((a,r)=>a+(r.score||0),0)})).sort((a,b)=>b.total-a.total);
+ let pos=totals.findIndex(x=>x.id==l.id)+1,lv=level(l.className),extra="",table="";
+ let head=`<div style="font-family:Arial;text-align:center">${school.logo?`<img src="${school.logo}" style="width:100px">`:""}
+ <h2>${school.name}</h2><p>${school.motto||""}<br>${school.address||""} ${school.phone||""}</p>
+ <h3>LEARNER'S REPORT CARD</h3>${l.photo?`<img src="${l.photo}" style="width:90px;height:90px;object-fit:cover;border-radius:50%">`:""}
+ <p><b>Name:</b> ${l.name} &nbsp; <b>Class:</b> ${l.className} &nbsp; <b>Exam:</b> ${exam} &nbsp; <b>Term:</b> ${termInput.value||""}<br>
+ <b>DOB:</b> ${l.dob||""} &nbsp; <b>Position:</b> ${pos} &nbsp; <b>No. of Pupils:</b> ${classmates.length}</p>`;
+ if(lv=="K"){let g=total>=440?"A":total>=350?"B":"C";extra=`<p><b>Total: ${total} / 600 &nbsp; Grade: ${g}</b></p>`;
+  table=`<table border="1" cellspacing="0" cellpadding="6" width="100%"><tr><th>Learning Areas</th><th>Full Marks</th><th>Marks Obtained</th><th>Remarks</th><th>Initials</th></tr>
+  ${rows.map(r=>`<tr><td>${r.subject}</td><td>100</td><td>${r.score??"-"}</td><td>${remark(r.score)}</td><td></td></tr>`).join("")}</table>`}
+ else if(lv=="P13"){extra=`<p><b>Total: ${total} / ${rows.length*100} &nbsp; Position from Total: ${pos}</b></p>`;
+  table=`<table border="1" cellspacing="0" cellpadding="6" width="100%"><tr><th>Learning Areas</th><th>Full Marks</th><th>Marks Obtained</th><th>Remarks</th><th>Initials</th></tr>
+  ${rows.map(r=>`<tr><td>${r.subject}</td><td>100</td><td>${r.score??"-"}</td><td>${remark(r.score)}</td><td></td></tr>`).join("")}</table>`}
+ else{let core=rows.filter(r=>r.subject!="Religious Education"),agg=core.reduce((a,r)=>a+uneb(r.score||0)[1],0);
+  let div=agg<=12?"I":agg<=24?"II":agg<=32?"III":agg<=35?"IV":"U";
+  extra=`<p><b>Total: ${total} &nbsp; Aggregates: ${agg} &nbsp; Division: ${div}</b></p>`;
+  table=`<table border="1" cellspacing="0" cellpadding="6" width="100%"><tr><th>Learning Areas</th><th>Full Marks</th><th>Mark Obtained</th><th>Grade</th><th>Remarks</th><th>Initial</th></tr>
+  ${rows.map(r=>`<tr><td>${r.subject}</td><td>100</td><td>${r.score??"-"}</td><td>${r.score==null?"-":uneb(r.score)[0]}</td><td>${remark(r.score)}</td><td></td></tr>`).join("")}</table>`}
+ lastReportHTML=head+table+extra+`<p style="text-align:left">Class teacher comment: ${teacherComment.value||""}</p>
+ <p style="text-align:left">Headteacher comment: ${headComment.value||""}</p></div>`;
+ lastReportName=l.name.replace(/\W/g,"_")+"_Report";reportBox.innerHTML=lastReportHTML}
+function downloadFile(name,content,type){let a=document.createElement("a");a.href=URL.createObjectURL(new Blob([content],{type}));a.download=name;a.click()}
+function downloadReportWord(){if(!lastReportHTML)makeReport();
+ downloadFile(lastReportName+".doc",`<html><head><meta charset="utf-8"></head><body>${lastReportHTML}</body></html>`,"application/msword")}
+function downloadClassListExcel(){let c=filterClass.value||myClass||"All";
+ let rows=visibleLearners().filter(l=>!filterClass.value||l.className==filterClass.value);
+ let html=`<table border="1"><tr><th>Name</th><th>Telephone</th><th>DOB</th><th>Class</th></tr>
+ ${rows.map(l=>`<tr><td>${l.name}</td><td>${l.parentPhone||""}</td><td>${l.dob||""}</td><td>${l.className}</td></tr>`).join("")}</table>`;
+ downloadFile(c+"_Class_List.xls",html,"application/vnd.ms-excel")}
+function downloadMarksheetExcel(){let c=marksClass.value,exam=marksExam.value,subs=subjectsForClass(c);
+ let list=visibleLearners().filter(l=>l.className==c).map(l=>{let rows=learnerMarks(l,exam);
+ return{name:l.name,rows,total:rows.reduce((a,r)=>a+(r.score||0),0)}}).sort((a,b)=>b.total-a.total);
+ let html=`<h3>${school.name} - ${c} Marksheet - ${exam}</h3><table border="1">
+ <tr><th>Position</th><th>Name</th>${subs.map(s=>`<th>${s}</th>`).join("")}<th>Total</th></tr>
+ ${list.map((x,i)=>`<tr><td>${i+1}</td><td>${x.name}</td>${x.rows.map(r=>`<td>${r.score??""}</td>`).join("")}<td>${x.total}</td></tr>`).join("")}</table>`;
+ downloadFile(c+"_"+exam+"_Marksheet.xls",html,"application/vnd.ms-excel")}
+function sendStaffChat(){if(!staffChatText.value.trim())return;
+ db.collection("staffChat").add({text:staffChatText.value.trim(),from:currentUser.email,role:currentRole,className:myClass,createdAt:ts()}).then(()=>staffChatText.value="")}
+function renderPrivateChat(){let other=privateChatUser.value;if(!other){privateChatList.innerHTML="No other staff yet";return}
+ let list=privateMessages.filter(m=>m.participants.includes(other));
+ privateChatList.innerHTML=list.map(m=>`<div class="bubble ${m.from==currentUser.email.toLowerCase()?"mine":""}"><b>${m.from}</b><br>${m.text}</div>`).join("")||"No private messages";
+ privateChatList.scrollTop=999999}
+function sendPrivateChat(){let other=privateChatUser.value;if(!other||!privateChatText.value.trim())return;
+ let mine=currentUser.email.toLowerCase();
+ db.collection("privateMessages").add({text:privateChatText.value.trim(),from:mine,to:other,participants:[mine,other],createdAt:ts()}).then(()=>privateChatText.value="")}
+function addAnnouncement(){db.collection("announcements").add({title:annTitle.value,text:annText.value,by:currentUser.email,createdAt:ts()})}
+function addStaff(){db.collection("staff").add({name:staffName.value,role:staffRole.value,phone:staffPhone.value,createdAt:ts()})}
+function addTimetable(){db.collection("timetable").add({day:ttDay.value,className:ttClass.value,time:ttTime.value,subject:ttSubject.value,createdAt:ts()})}
+function saveRole(){db.collection("users").doc(roleEmail.value.trim().toLowerCase()).set(
+ {role:roleSelect.value,className:roleSelect.value=="teacher"?roleClass.value:"",createdAt:ts()}).then(()=>alert("Role saved"))}
+async function saveSettings(){let logo=await imageToData(setLogo.files[0],400);
+ await db.collection("settings").doc("school").set({name:setSchoolName.value,motto:setMotto.value,phone:setPhone.value,
+ address:setAddress.value,logo:logo||school.logo||"",subjectsK:setSubjectsK.value,subjectsP13:setSubjectsP13.value,subjectsP47:setSubjectsP47.value,
+ feesAmounts:{kWith:+feeKWith.value,kWithout:+feeKWithout.value,kUniform:+feeKUniform.value,
+ p13With:+feeP13With.value,p13Without:+feeP13Without.value,p13Boarding:+feeP13Boarding.value,p13Uniform:+feeP13Uniform.value,
+ p47With:+feeP47With.value,p47Without:+feeP47Without.value,p47Boarding:+feeP47Boarding.value,p47Uniform:+feeP47Uniform.value},
+ updatedAt:ts()},{merge:true});alert("Settings saved")}
+applySchool();updateFeePreview();
+</script></body></html>
