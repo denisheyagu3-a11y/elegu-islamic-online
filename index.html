@@ -1,5 +1,5 @@
 <!DOCTYPE html><html><head><meta name="viewport" content="width=device-width,initial-scale=1">
-<meta name="theme-color" content="#0b6b35"><link rel="manifest" href="manifest.json"><title>Elegu Islamic School</title>
+<meta name="theme-color" content="#0b6b35"><link rel="manifest" href="manifest.json"><link rel="icon" href="IMG-20260912-WA0014.jpg"><link rel="apple-touch-icon" href="IMG-20260912-WA0014.jpg"><title>Elegu Islamic School App</title>
 <style>body{font-family:Arial;margin:0;background:#eef4ef}header{background:#0b6b35;color:#fff;padding:14px;font-size:20px;font-weight:bold;display:flex;gap:12px;align-items:center}
 .logo{width:58px;height:58px;object-fit:contain;background:#fff;border-radius:12px}.card{background:#fff;margin:12px;padding:16px;border-radius:12px}
 input,select,textarea,button{width:100%;padding:12px;margin:6px 0;box-sizing:border-box;border-radius:8px}button{background:#0b6b35;color:#fff;border:0;font-weight:bold}
@@ -12,8 +12,8 @@ input,select,textarea,button{width:100%;padding:12px;margin:6px 0;box-sizing:bor
 .chatBox{max-height:320px;overflow:auto;background:#f1f1f1;padding:10px;border-radius:12px}.bubble{background:#fff;padding:10px;border-radius:12px;margin:8px 0;max-width:85%}.mine{background:#d9f2df;margin-left:auto}
 .idcard{border:3px solid #0b6b35;border-radius:16px;padding:14px;margin:12px 0;text-align:center}.sectionTitle{margin:14px 12px 0;color:#0b6b35}
 @media print{.tiles,header,button,.sectionTitle{display:none}}</style></head><body>
-<header><img class="logo schoolLogo"><div><span class="schoolName">Elegu Islamic School</span><br><small class="schoolMottoText"></small><br><small id="userInfo"></small></div></header>
-<div id="loginBox" class="card center"><img class="bigLogo schoolLogo"><h2 class="schoolName"></h2><p class="schoolMottoText"></p><p id="schoolContact"></p>
+<header><img class="logo schoolLogo" src="IMG-20260912-WA0014.jpg"><div><span class="schoolName">Elegu Islamic School</span><br><small class="schoolMottoText"></small><br><small id="userInfo"></small></div></header>
+<div id="loginBox" class="card center"><img class="bigLogo schoolLogo" src="IMG-20260912-WA0014.jpg"><h2 class="schoolName"></h2><p class="schoolMottoText"></p><p id="schoolContact"></p>
 <h3>Fees Structure</h3><div id="publicFees" style="white-space:pre-line;text-align:left"></div><hr><h3>Login</h3>
 <input id="email" type="email" placeholder="Email"><input id="password" type="password" placeholder="Password">
 <button onclick="login()">Login</button><p id="loginMsg"></p>
@@ -116,7 +116,7 @@ input,select,textarea,button{width:100%;padding:12px;margin:6px 0;box-sizing:bor
 <label>School name</label><input id="setSchoolName"><label>Motto</label><input id="setMotto">
 <label>School telephone</label><input id="setPhone"><label>Address</label><input id="setAddress">
 <label>School logo</label><input id="setLogo" type="file" accept="image/*">
-<div class="center"><img id="logoPreview" class="bigLogo"></div><h3>Edit Fees Amounts</h3>
+<div class="center"><img id="logoPreview" class="bigLogo" src="IMG-20260912-WA0014.jpg"></div><h3>Edit Fees Amounts</h3>
 <label>K1-K3 Day with meal</label><input id="feeKWith" type="number"><label>K1-K3 Day without meal</label><input id="feeKWithout" type="number">
 <label>K1-K3 Uniform</label><input id="feeKUniform" type="number"><label>P.1-P.3 Day with meal</label><input id="feeP13With" type="number">
 <label>P.1-P.3 Day without meal</label><input id="feeP13Without" type="number"><label>P.1-P.3 Boarding</label><input id="feeP13Boarding" type="number">
@@ -135,9 +135,9 @@ const auth=firebase.auth(),db=firebase.firestore();db.enablePersistence().catch(
 if("serviceWorker" in navigator)navigator.serviceWorker.register("sw.js").catch(()=>{});
 let installPrompt=null;window.addEventListener("beforeinstallprompt",e=>{e.preventDefault();installPrompt=e});
 function installApp(){installPrompt?installPrompt.prompt():alert("Tap browser menu ⋮ then Add to Home screen / Install app")}
-const CLASSES=["K1","K2","K3","P.1","P.2","P.3","P.4","P.5","P.6","P.7"];
+const CLASSES=["K1","K2","K3","P.1","P.2","P.3","P.4","P.5","P.6","P.7"],LOGO="IMG-20260912-WA0014.jpg";
 let learners=[],marks=[],fees=[],users=[],privateMessages=[],attendance=[],currentUser=null,currentRole="teacher",myClass="",myLearnerId="",lastReportHTML="",lastReportName="report";
-let school={name:"Elegu Islamic School",motto:"",phone:"",address:"",logo:"",
+let school={name:"Elegu Islamic School",motto:"",phone:"",address:"",logo:LOGO,
 subjectsK:"Language Development 1 (LA5),Number Concept (LA4),Health Habits (LA3),Language Development 2 (LA2),Social Development (LA1),Drawing",
 subjectsP13:"English Language,Mathematics,Literacy A (SCI),Literacy B (SST),Reading,Writing,Religious Education",
 subjectsP47:"English Language,Mathematics,Science,Social Studies,Religious Education",
@@ -162,9 +162,10 @@ function updateFeePreview(){if(learnerType.value=="Boarding"){learnerMeal.value=
 let a=calculateFees(learnerClass.value,learnerType.value,learnerMeal.value,learnerStatus.value);
 feePreview.textContent=a>0?`${learnerClass.value}, ${learnerType.value}, ${learnerMeal.value}, ${learnerStatus.value} = UGX ${a.toLocaleString()}`:"No boarding for K1-K3";return a}
 function feesText(){let f=school.feesAmounts;return`DAY WITH MEAL (New)\nK1-K3: UGX ${f.kWith.toLocaleString()}\nP.1-P.3: UGX ${f.p13With.toLocaleString()}\nP.4-P.7: UGX ${f.p47With.toLocaleString()}\n\nDAY WITHOUT MEAL (New)\nK1-K3: UGX ${f.kWithout.toLocaleString()}\nP.1-P.3: UGX ${f.p13Without.toLocaleString()}\nP.4-P.7: UGX ${f.p47Without.toLocaleString()}\n\nBOARDING (New)\nP.1-P.3: UGX ${f.p13Boarding.toLocaleString()}\nP.4-P.7: UGX ${f.p47Boarding.toLocaleString()}\n\nContinuing subtract uniform:\nK1-K3 ${f.kUniform.toLocaleString()}, P.1-P.3 ${f.p13Uniform.toLocaleString()}, P.4-P.7 ${f.p47Uniform.toLocaleString()}`}
-function applySchool(){document.querySelectorAll(".schoolName").forEach(e=>e.textContent=school.name);
+function applySchool(){if(!school.logo)school.logo=LOGO;document.title="Elegu Islamic School App";
+document.querySelectorAll(".schoolName").forEach(e=>e.textContent=school.name);
 document.querySelectorAll(".schoolMottoText").forEach(e=>e.textContent=school.motto||"");
-document.querySelectorAll(".schoolLogo").forEach(e=>e.src=school.logo||"");logoPreview.src=school.logo||"";
+document.querySelectorAll(".schoolLogo").forEach(e=>e.src=school.logo||LOGO);logoPreview.src=school.logo||LOGO;
 schoolContact.innerHTML=(school.address||"")+"<br>"+phoneButtons(school.phone);publicFees.textContent=feesText();
 setSchoolName.value=school.name||"";setMotto.value=school.motto||"";setPhone.value=school.phone||"";setAddress.value=school.address||"";
 setSubjectsK.value=school.subjectsK;setSubjectsP13.value=school.subjectsP13;setSubjectsP47.value=school.subjectsP47;
@@ -176,7 +177,7 @@ document.querySelectorAll(".classSelect").forEach(s=>s.innerHTML=CLASSES.map(c=>
 let allOpt=`<option value="">All Classes</option>`+CLASSES.map(c=>`<option>${c}</option>`).join("");
 filterClass.innerHTML=allOpt;attFilter.innerHTML=allOpt;
 marksClass.innerHTML=CLASSES.map(c=>`<option>${c}</option>`).join("");idClass.innerHTML=marksClass.innerHTML;analysisClass.innerHTML=marksClass.innerHTML;
-db.collection("settings").doc("school").onSnapshot(d=>{if(d.exists){let x=d.data();school={...school,...x,feesAmounts:{...school.feesAmounts,...(x.feesAmounts||{})}}}applySchool()},()=>applySchool());
+db.collection("settings").doc("school").onSnapshot(d=>{if(d.exists){let x=d.data();school={...school,...x,feesAmounts:{...school.feesAmounts,...(x.feesAmounts||{})}};if(!school.logo)school.logo=LOGO}applySchool()},()=>applySchool());
 auth.onAuthStateChanged(async user=>{currentUser=user;loginBox.classList.toggle("hidden",!!user);app.classList.toggle("hidden",!user);if(!user)return;
 let d=await db.collection("users").doc(user.email.toLowerCase()).get();
 currentRole=d.exists?d.data().role:user.email.includes("admin")?"admin":"teacher";
@@ -223,7 +224,7 @@ function selected(id){return learners.find(l=>l.id==$(id).value)}
 function renderParent(){let l=learners.find(x=>x.id==myLearnerId);if(!l){parentBox.innerHTML="Admin has not linked your account to a child yet.";return}
 let paid=fees.filter(f=>f.learnerId==l.id).reduce((a,f)=>a+Number(f.amount||0),0);
 let att=attendance.filter(a=>a.learnerId==l.id),present=att.filter(a=>a.status=="Present").length;
-parentBox.innerHTML=`<div class="center">${school.logo?`<img class="bigLogo" src="${school.logo}">`:""}<h3>${school.name}</h3>${l.photo?`<img class="photo" src="${l.photo}">`:""}<h3>${l.name}</h3><p>Class: ${l.className}<br>DOB: ${l.dob||""}<br>Attendance: ${present} present out of ${att.length}<br>Fees Total: UGX ${Number(l.totalFees||0).toLocaleString()}<br>Paid: UGX ${paid.toLocaleString()}<br><b>Balance: UGX ${(l.totalFees-paid).toLocaleString()}</b></p></div>`}
+parentBox.innerHTML=`<div class="center"><img class="bigLogo" src="${school.logo||LOGO}"><h3>${school.name}</h3>${l.photo?`<img class="photo" src="${l.photo}">`:""}<h3>${l.name}</h3><p>Class: ${l.className}<br>DOB: ${l.dob||""}<br>Attendance: ${present} present out of ${att.length}<br>Fees Total: UGX ${Number(l.totalFees||0).toLocaleString()}<br>Paid: UGX ${paid.toLocaleString()}<br><b>Balance: UGX ${(l.totalFees-paid).toLocaleString()}</b></p></div>`}
 function renderLearners(){let q=searchLearner.value.toLowerCase(),c=filterClass.value;
 learnersList.innerHTML=visibleLearners().filter(l=>(!c||l.className==c)&&l.name.toLowerCase().includes(q)).map(l=>`<div class="item">
 ${l.photo?`<img class="photo" src="${l.photo}">`:`<span class="photo" style="display:inline-block;background:#ddd;text-align:center;line-height:64px">👨‍🎓</span>`}
@@ -286,7 +287,7 @@ function makeReport(){let l=selected("reportLearner");if(!l)return alert("Regist
 let exam=reportExam.value,rows=learnerMarks(l,exam),total=rows.reduce((a,r)=>a+(r.score||0),0),classmates=learners.filter(x=>x.className==l.className);
 let totals=classmates.map(x=>({id:x.id,total:learnerMarks(x,exam).reduce((a,r)=>a+(r.score||0),0)})).sort((a,b)=>b.total-a.total);
 let pos=totals.findIndex(x=>x.id==l.id)+1,lv=level(l.className),extra="",table="";
-let head=`<div style="font-family:Arial;text-align:center">${school.logo?`<img src="${school.logo}" style="width:100px">`:""}<h2>${school.name}</h2>
+let head=`<div style="font-family:Arial;text-align:center"><img src="${school.logo||LOGO}" style="width:100px"><h2>${school.name}</h2>
 <p>${school.motto||""}<br>${school.address||""} ${school.phone||""}</p><h3>LEARNER'S REPORT CARD</h3>
 ${l.photo?`<img src="${l.photo}" style="width:90px;height:90px;object-fit:cover;border-radius:50%">`:""}
 <p><b>Name:</b> ${l.name} &nbsp; <b>Class:</b> ${l.className} &nbsp; <b>Exam:</b> ${exam} &nbsp; <b>Term:</b> ${termInput.value||""}<br>
@@ -302,7 +303,7 @@ lastReportHTML=head+table+extra+`<p style="text-align:left">Class teacher commen
 lastReportName=l.name.replace(/\W/g,"_")+"_Report";reportBox.innerHTML=lastReportHTML}
 function downloadFile(name,content,type){let a=document.createElement("a");a.href=URL.createObjectURL(new Blob([content],{type}));a.download=name;a.click()}
 function downloadReportWord(){if(!lastReportHTML)makeReport();downloadFile(lastReportName+".doc",`<html><head><meta charset="utf-8"></head><body>${lastReportHTML}</body></html>`,"application/msword")}
-function docHead(title){return`<div style="text-align:center">${school.logo?`<img src="${school.logo}" style="width:90px">`:""}<h2>${school.name}</h2><p>${school.motto||""}<br>${school.address||""} ${school.phone||""}</p><h3>${title}</h3></div>`}
+function docHead(title){return`<div style="text-align:center"><img src="${school.logo||LOGO}" style="width:90px"><h2>${school.name}</h2><p>${school.motto||""}<br>${school.address||""} ${school.phone||""}</p><h3>${title}</h3></div>`}
 function downloadClassListExcel(){let rows=visibleLearners().filter(l=>!filterClass.value||l.className==filterClass.value);
 downloadFile((filterClass.value||"All")+"_Class_List.xls",docHead("Class List")+"<table border='1'><tr><th>Name</th><th>Telephone</th><th>DOB</th><th>Class</th></tr>"+
 rows.map(l=>`<tr><td>${l.name}</td><td>${l.parentPhone||""}</td><td>${l.dob||""}</td><td>${l.className}</td></tr>`).join("")+"</table>","application/vnd.ms-excel")}
@@ -311,7 +312,7 @@ let list=visibleLearners().filter(l=>l.className==c).map(l=>{let rows=learnerMar
 downloadFile(c+"_"+exam+"_Marksheet.xls",docHead(c+" Marksheet - "+exam)+`<table border="1"><tr><th>Position</th><th>Name</th>${subs.map(s=>`<th>${s}</th>`).join("")}<th>Total</th></tr>
 ${list.map((x,i)=>`<tr><td>${i+1}</td><td>${x.name}</td>${x.rows.map(r=>`<td>${r.score??""}</td>`).join("")}<td>${x.total}</td></tr>`).join("")}</table>`,"application/vnd.ms-excel")}
 function renderIdCards(){let c=idClass.value;idList.innerHTML=visibleLearners().filter(l=>l.className==c).map(l=>`<div class="idcard">
-${school.logo?`<img src="${school.logo}" style="width:70px">`:""}<h3>${school.name}</h3><p>${school.motto||""}</p>
+<img src="${school.logo||LOGO}" style="width:70px"><h3>${school.name}</h3><p>${school.motto||""}</p>
 ${l.photo?`<img class="photo" src="${l.photo}">`:""}<h3>${l.name}</h3><p>Class: ${l.className}<br>DOB: ${l.dob||""}<br>Parent Tel: ${l.parentPhone||""}</p></div>`).join("")||"No learners"}
 async function promoteClass(){let from=promoFrom.value,to=promoTo.value,list=learners.filter(l=>l.className==from);
 if(!list.length)return alert("No learners in "+from);if(!confirm(`Promote ${list.length} learners from ${from} to ${to}?`))return;
@@ -345,7 +346,7 @@ function addTimetable(){db.collection("timetable").add({day:ttDay.value,classNam
 function saveRole(){db.collection("users").doc(roleEmail.value.trim().toLowerCase()).set({role:roleSelect.value,className:roleSelect.value=="teacher"?roleClass.value:"",learnerId:roleSelect.value=="parent"?roleLearner.value:"",createdAt:ts()}).then(()=>alert("Role saved"))}
 async function saveSettings(){let logo=await imageToData(setLogo.files[0],400);
 await db.collection("settings").doc("school").set({name:setSchoolName.value,motto:setMotto.value,phone:setPhone.value,address:setAddress.value,
-logo:logo||school.logo||"",subjectsK:setSubjectsK.value,subjectsP13:setSubjectsP13.value,subjectsP47:setSubjectsP47.value,
+logo:logo||school.logo||LOGO,subjectsK:setSubjectsK.value,subjectsP13:setSubjectsP13.value,subjectsP47:setSubjectsP47.value,
 feesAmounts:{kWith:+feeKWith.value,kWithout:+feeKWithout.value,kUniform:+feeKUniform.value,p13With:+feeP13With.value,p13Without:+feeP13Without.value,
 p13Boarding:+feeP13Boarding.value,p13Uniform:+feeP13Uniform.value,p47With:+feeP47With.value,p47Without:+feeP47Without.value,
 p47Boarding:+feeP47Boarding.value,p47Uniform:+feeP47Uniform.value},updatedAt:ts()},{merge:true});
